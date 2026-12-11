@@ -1,6 +1,6 @@
 # Day 2 – AWS EC2, Spot Instances and Linux Fundamentals
 
-**Internship:** DevSecOps Level-1 – DSOVCE  
+**Internship:** DevSecOps Level-1 –  
 **Date:** 2 December 2026  
 **Focus:** EC2 pricing models, Spot Instances, launching an EC2 instance, SSH basics and Linux fundamentals.
 
