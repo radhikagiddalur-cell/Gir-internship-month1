@@ -1,6 +1,6 @@
 # Day 2 – AWS EC2, Spot Instances and Linux Fundamentals
 
-**Workshop:** DevSecOps Level-1 – DSOVCE  
+**Internship:** DevSecOps Level-1 – DSOVCE  
 **Date:** 2 December 2026  
 **Focus:** EC2 pricing models, Spot Instances, launching an EC2 instance, SSH basics and Linux fundamentals.
 
@@ -16,7 +16,7 @@ Amazon Elastic Compute Cloud (Amazon EC2) provides virtual servers, called insta
 
 ## 3. EC2 Pricing Models
 
-The workshop covered four pricing models:
+This class covered four pricing models:
 
 | Pricing model | Description | Important point |
 |---|---|---|
@@ -25,7 +25,7 @@ The workshop covered four pricing models:
 | Reserved Instances | A commitment for one or three years. | Payment options covered in class were All Upfront, Partial Upfront and No Upfront. |
 | Savings Plans | A commitment to a specified hourly spend for one or three years. | Compute Savings Plans can cover EC2, Fargate and Lambda; EC2 Instance Savings Plans cover EC2. |
 
-The workshop material described potential discounts of up to 90% for Spot and up to 72% for Reserved Instances and Savings Plans. Actual savings depend on AWS pricing, Region, instance type and usage.
+The class described potential discounts of up to 90% for Spot and up to 72% for Reserved Instances and Savings Plans. Actual savings depend on AWS pricing, Region, instance type and usage.
 
 ## 4. What is an EC2 Spot Instance?
 
@@ -176,7 +176,7 @@ cat file_name         # Displays file contents
 
 ### Editing with vi/vim
 
-The workshop introduced the following basic editor actions:
+This class introduced the following basic editor actions:
 
 | Key/command | Action |
 |---|---|
@@ -266,4 +266,4 @@ This session provided practical exposure to Amazon EC2 pricing and Spot Instance
 
 ---
 
-**Note:** Screenshots in this folder document the EC2 Spot Instance practical included in my workshop report. The SSH and Linux command sections record the commands and concepts covered in the Day 2 training material.
+**Note:** Screenshots in this folder document the EC2 Spot Instance practical included in my workshop report. The SSH and Linux command sections record the commands and concepts covered in the Day 2 training class.
