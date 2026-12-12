@@ -115,6 +115,8 @@ The presentation and report cover the following S3 protection features:
 The following practical steps combine the AWS Console walkthrough from the presentation with the report screenshots.
 
 1. Sign in to the AWS Management Console.
+<img width="904" height="426" alt="image" src="https://github.com/user-attachments/assets/e4eaca27-40ad-4330-9c3f-4a4f3313a2a8" />
+
 2. Search for **S3** and open the Amazon S3 service.
 3. Select **Create bucket**.
 4. Choose the bucket type and namespace option shown for the exercise.
