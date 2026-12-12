@@ -1,6 +1,8 @@
-# Day 2 – AWS EC2, Spot Instances and Linux Fundamentals
-
-**Internship:** DevSecOps Level-1  
+# Day 2 – AWS EC2, Spot Instances and Linux Fundamentals 
+**Name:** Giddalur Radhika 
+**Student ID:** STU-00059  
+**Internship:** DevSecOps 
+**Organization:** GIR Technologies  
 **Date:** 2 December 2026  
 **Focus:** EC2 pricing models, Spot Instances, launching an EC2 instance, SSH basics and Linux fundamentals.
 
