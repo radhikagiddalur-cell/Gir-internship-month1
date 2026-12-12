@@ -1,6 +1,9 @@
 # Day 3 – AWS S3 Bucket (Buckets and Objects)
 
-**Workshop:** DevSecOps Level-1 – DSOVCE  
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
 **Date:** 3 December 2026  
 **Topic:** Amazon Simple Storage Service (S3)
 
@@ -37,24 +40,25 @@ An object is the data stored in S3. It consists of the file data, an object key 
 - Static website content
 - Application logs and analytics data
 
-## 4. Bucket Namespace Options
+## 4. Bucket Creation
 
-The workshop demonstrated the namespace choices available while creating a general purpose bucket:
+The trainer demonstrated the namespace choices available while creating a general purpose bucket:
 
 - **Global namespace:** bucket names are unique across the S3 global namespace.
 - **Account regional namespace:** bucket names are scoped to an AWS account and Region, rather than being globally unique across all accounts.
 
 Choose the namespace appropriate to the use case and follow the naming rules displayed by the AWS Console. The practical screenshots include the namespace selection screens.
 
-![S3 service in AWS Console](screenshots/01-open-s3-console.png)
-
-![Choose bucket namespace](screenshots/02-choose-bucket-namespace.png)
-
 ## 5. Creating an S3 Bucket
 
 1. Sign in to the AWS Management Console.
+<img width="904" height="426" alt="image" src="https://github.com/user-attachments/assets/e4eaca27-40ad-4330-9c3f-4a4f3313a2a8" />
+
 2. Search for **S3** and open the Amazon S3 service.
 3. Select **Create bucket**.
+## Using Account regional name-space
+<img width="904" height="378" alt="image" src="https://github.com/user-attachments/assets/c9da1206-339b-45e2-9721-0b9bab8f7c40" />
+
 4. Choose the bucket type and namespace used for the exercise.
 5. Enter a bucket name that meets the naming rules and select the required AWS Region.
 6. Review the ownership, public access, versioning and encryption settings.
