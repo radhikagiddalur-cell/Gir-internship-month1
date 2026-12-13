@@ -1,8 +1,12 @@
 # Day 6 — Git Branching & Merging
 
-> **Goal:** Learn how Git branches support parallel development, how to merge work, and how to recognize and resolve a basic merge conflict.
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Topics:** Git Branching, Merging and Conflict  
 
-## By the end of this day, I learned
+## We can understand the following :-
 
 - Create, list, rename, and switch branches.
 - Understand why teams use branches for parallel development.
@@ -46,7 +50,7 @@ A branch does not make a second full copy of the repository. It is a lightweight
 | `git branch -d <name>` | Delete a branch that Git considers merged |
 | `git branch -D <name>` | Force-delete a branch (use carefully) |
 
-Older tutorials may use `git checkout`. The modern, clearer command for switching branches is `git switch`.
+We may use `git checkout`. The modern, clearer command for switching branches is `git switch`.
 
 ## 3. Practical session: `git-demo`, `main`, and `dev`
 
@@ -385,7 +389,7 @@ git merge -s ort dev
 git merge --abort
 ```
 
-## 10. Short viva / interview questions
+## 10. Short notes
 
 **1. What is a branch in Git?**  
 A branch is a lightweight, movable pointer to a commit that provides an independent line of development.
@@ -444,4 +448,3 @@ Use `git merge --abort`.
 
 **Day 6 complete — Git Branching & Merging**
 
-*Tip for your repository:* Keep this file named exactly `README.md` inside a folder such as `Day-06-Git-Branching-Merging/`. The image paths are relative, so keep the `images` folder beside the README.
