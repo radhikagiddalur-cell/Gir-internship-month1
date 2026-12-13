@@ -1,0 +1,1 @@
+Add your own git-demo practical screenshots to this folder. See README.md for suggested screenshots and filenames.
