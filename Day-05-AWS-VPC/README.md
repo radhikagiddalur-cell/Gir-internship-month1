@@ -1,10 +1,10 @@
 # Day-5 AWS VPC and Networking Essentials — 
 
-**Name:** Giddalur Radhika
-**Student ID:** STU-00059
-**Internship:** DevSecOps
-**Organization:** GIR Technologies
-**Topics:** VPC and Networking,Subnets and CIDR,Routing and Gateways,Hands-on VPC Setup
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Topics:** VPC and Networking,Subnets and CIDR,Routing and Gateways,Hands-on VPC Setup  
 
 ## 1. What is a network?
 
