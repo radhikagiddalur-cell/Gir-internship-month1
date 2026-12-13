@@ -1,5 +1,12 @@
 # Day 4 · Git Fundamentals — Four Stages and Version Control
 
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 4 December 2026  
+**Topic:** Git Basics  
+
 ## Overview
 This session introduced version control and the fundamental Git workflow. During the practical, we created a repository named `git-demo`, added files, committed the changes, and pushed them to `origin main`.
 
@@ -12,6 +19,9 @@ This session introduced version control and the fundamental Git workflow. During
 ## 1. What is version control?
 Version control records changes to project files over time. It helps developers track progress, review history, recover earlier committed work, and collaborate with others.
 
+<img width="1000" height="500" alt="IMG_20261213_235628" src="https://github.com/user-attachments/assets/ba9e7127-4116-4599-a708-4d0e3da0dd56" />
+<img width="1000" height="600" alt="IMG_20261213_235647" src="https://github.com/user-attachments/assets/203e7a52-edb6-413a-9e39-19500319c6e0" />
+
 ### Why version control is useful
 - **History:** review how a project changed over time.
 - **Recovery:** return to an earlier committed version when needed.
@@ -20,6 +30,9 @@ Version control records changes to project files over time. It helps developers 
 
 ## 2. What is Git?
 Git is a distributed version control system. It tracks changes in a project and stores commits in a local repository. Developers can exchange commits with a remote repository such as GitHub.
+
+<img width="800" height="1000" alt="IMG_20261213_235601" src="https://github.com/user-attachments/assets/f30d2a9b-d8b2-4209-8b70-51db87198f8a" />
+
 
 ## 3. The four stages of Git
 
@@ -185,21 +198,23 @@ Open your GitHub repository and confirm that the files and commit are visible.
 - **`origin`:** the conventional name often given to the main remote.
 - **`main`:** the branch used in this practical.
 
-## 7. What I learned
-During the practical, I created a repository named `git-demo`, added project files, staged the changes, committed them, and pushed the commits to `origin main`. This helped me understand how changes move through the four stages and how Git supports version control.
 
-## 8. Practical screenshots
-
-Add your own screenshots from the actual `git-demo` practical to the `screenshots/` folder. Suggested screenshots:
+## 7. Practical steps :-
 
 1. Creating or opening the `git-demo` folder.
+<img width="1470" height="956" alt="Screenshot 2026-12-04 at 10 37 54 PM" src="https://github.com/user-attachments/assets/240781a5-5118-44a3-8895-f5405b17de36" />
+
 2. Running `git init`.
 3. Creating or adding project files.
 4. Running `git status` before staging.
+<img width="1470" height="956" alt="Screenshot 2026-12-04 at 10 38 00 PM" src="https://github.com/user-attachments/assets/3f8f0470-81ef-4f1e-bd7b-8b58cbc8bdd0" />
+
 5. Running `git add` and checking staged changes.
 6. Successful `git commit`.
 7. Viewing history with `git log --oneline`.
 8. Checking the remote with `git remote -v`.
+
+
 9. Successful `git push origin main`.
 10. GitHub repository showing the pushed files and commit.
 
@@ -212,4 +227,6 @@ Suggested filenames:
 - `06-git-push-success.png`
 - `07-github-repository.png`
 
-**Screenshot note:** The `screenshots/` folder is intentionally left ready for your own practical screenshots. The included workflow diagram is an explanatory illustration, not a screenshot of your actual terminal or GitHub account.
+## 8. What I learned
+During the practical, I created a repository named `git-demo`, added project files, staged the changes, committed them, and pushed the commits to `origin main`. This helped me understand how changes move through the four stages and how Git supports version control.
+
