@@ -1,8 +1,10 @@
-# AWS VPC and Networking Essentials — Practical Documentation
+# Day-5 AWS VPC and Networking Essentials — 
 
-**Workshop:** GIR Technologies DevSecOps Internship  
-**Source alignment:** The uploaded presentation is titled **Day 5 – Amazon VPC and Networking Essentials**. The uploaded report is titled **Report 4 / Period covered: Day 5**, although its topic line says Amazon S3 and its practical screenshots actually document **VPC creation, subnetting, route tables, and EC2 launch**. This README follows the actual VPC content in the presentation and screenshots.  
-**Screenshot note:** The report contains **49 embedded practical screenshot images**, all included below. The source does not contain 50 separate embedded images, so no extra/fabricated screenshot has been added.
+**Name:** Giddalur Radhika
+**Student ID:** STU-00059
+**Internship:** DevSecOps
+**Organization:** GIR Technologies
+**Topics:** VPC and Networking,Subnets and CIDR,Routing and Gateways,Hands-on VPC Setup
 
 ## 1. What is a network?
 
@@ -69,7 +71,7 @@ A public subnet is therefore identified by its route table having a default rout
 
 A route table acts like a direction guide for network traffic. Every route table has a local route for the VPC's address range. The public route table in this lab sends `0.0.0.0/0` to the Internet Gateway.
 
-## 6. Practical lab: Build a custom VPC
+## 6. Practical : Build a custom VPC
 
 > The names and address ranges below follow the presentation. The report screenshots show the AWS Console workflow; some visible resource names and CIDR values in screenshots may differ from the presentation's sample plan. Follow your trainer's assigned values if they differ.
 
@@ -149,308 +151,304 @@ After the instance reaches the running state, open its connection details. Use t
 - If testing with ping, check that ICMP is allowed in the Security Group, as noted in the presentation.
 - AWS Console labels and layouts can change over time; the screenshots are evidence from the uploaded report, not a guarantee that every screen will look identical today.
 
-## 8. Practical screenshots from the report
+## 8. Practical step-by-step Report :-
 
-The following are all 49 image files extracted from the uploaded report, kept as individual files. They are arranged in the order they appear in the document. Each image is linked so it can be viewed directly in the GitHub README.
 
-### Screenshot 01 — Opening the VPC service and dashboard
+### Step 01 — Opening the VPC service and dashboard
 
 The report begins by locating the VPC service in the AWS Console and opening the VPC dashboard.
 
 ![Screenshot 01](screenshots/01-vpc-practical.png)
 
-### Screenshot 02 — Opening the VPC service and dashboard
+### Step 02 — Opening the VPC service and dashboard
 
 The report begins by locating the VPC service in the AWS Console and opening the VPC dashboard.
 
 ![Screenshot 02](screenshots/02-vpc-practical.png)
 
-### Screenshot 03 — Creating the custom VPC
+### Step 03 — Creating the custom VPC
 
 The screenshots show the Create VPC workflow, choosing VPC only, entering a VPC name, and setting the IPv4 CIDR range.
 
 ![Screenshot 03](screenshots/03-vpc-practical.png)
 
-### Screenshot 04 — Creating the custom VPC
+### Step 04 — Creating the custom VPC
 
 The screenshots show the Create VPC workflow, choosing VPC only, entering a VPC name, and setting the IPv4 CIDR range.
 
 ![Screenshot 04](screenshots/04-vpc-practical.png)
 
-### Screenshot 05 — Reviewing VPC settings and creation
+### Step 05 — Reviewing VPC settings and creation
 
 These images document the remaining VPC settings and the console confirmation after creation.
 
 ![Screenshot 05](screenshots/05-vpc-practical.png)
 
-### Screenshot 06 — Reviewing VPC settings and creation
+### Step 06 — Reviewing VPC settings and creation
 
 These images document the remaining VPC settings and the console confirmation after creation.
 
 ![Screenshot 06](screenshots/06-vpc-practical.png)
 
-### Screenshot 07 — Opening Internet gateways
+### Step 07 — Opening Internet gateways
 
 The report moves to the Internet gateways section of the VPC console.
 
 ![Screenshot 07](screenshots/07-vpc-practical.png)
 
-### Screenshot 08 — Opening Internet gateways
+### Step 08 — Opening Internet gateways
 
 The report moves to the Internet gateways section of the VPC console.
 
 ![Screenshot 08](screenshots/08-vpc-practical.png)
 
-### Screenshot 09 — Creating an Internet Gateway
+### Step 09 — Creating an Internet Gateway
 
 The screenshots show naming and creating an Internet Gateway.
 
 ![Screenshot 09](screenshots/09-vpc-practical.png)
 
-### Screenshot 10 — Creating an Internet Gateway
+### Step 10 — Creating an Internet Gateway
 
 The screenshots show naming and creating an Internet Gateway.
 
 ![Screenshot 10](screenshots/10-vpc-practical.png)
 
-### Screenshot 11 — Attaching the Internet Gateway
+### Step 11 — Attaching the Internet Gateway
 
 The report shows selecting the VPC and attaching the Internet Gateway.
 
 ![Screenshot 11](screenshots/11-vpc-practical.png)
 
-### Screenshot 12 — Opening Subnets and starting subnet creation
+### Step 12 — Opening Subnets and starting subnet creation
 
 The screenshots show the Subnets section and the Create subnet workflow.
 
 ![Screenshot 12](screenshots/12-vpc-practical.png)
 
-### Screenshot 13 — Opening Subnets and starting subnet creation
+### Step 13 — Opening Subnets and starting subnet creation
 
 The screenshots show the Subnets section and the Create subnet workflow.
 
 ![Screenshot 13](screenshots/13-vpc-practical.png)
 
-### Screenshot 14 — Configuring subnet details
+### Step 14 — Configuring subnet details
 
 The images document selecting the VPC, entering subnet names, choosing Availability Zones, and specifying subnet CIDR blocks.
 
 ![Screenshot 14](screenshots/14-vpc-practical.png)
 
-### Screenshot 15 — Configuring subnet details
+### Step 15 — Configuring subnet details
 
 The images document selecting the VPC, entering subnet names, choosing Availability Zones, and specifying subnet CIDR blocks.
 
 ![Screenshot 15](screenshots/15-vpc-practical.png)
 
-### Screenshot 16 — Adding the remaining subnets
+### Step 16 — Adding the remaining subnets
 
 The report shows adding additional subnet entries and completing the subnet creation workflow.
 
 ![Screenshot 16](screenshots/16-vpc-practical.png)
 
-### Screenshot 17 — Adding the remaining subnets
+### Step 17 — Adding the remaining subnets
 
 The report shows adding additional subnet entries and completing the subnet creation workflow.
 
 ![Screenshot 17](screenshots/17-vpc-practical.png)
 
-### Screenshot 18 — Checking the created subnets
+### Step 18 — Checking the created subnets
 
 The screenshots show the resulting subnet list in the VPC console.
 
 ![Screenshot 18](screenshots/18-vpc-practical.png)
 
-### Screenshot 19 — Checking the created subnets
+### Step 19 — Checking the created subnets
 
 The screenshots show the resulting subnet list in the VPC console.
 
 ![Screenshot 19](screenshots/19-vpc-practical.png)
 
-### Screenshot 20 — Creating the route table
+### Step 20 — Creating the route table
 
 The report opens Route tables and documents creating a route table for the custom VPC.
 
 ![Screenshot 20](screenshots/20-vpc-practical.png)
 
-### Screenshot 21 — Naming and selecting the VPC for the route table
+### Step 21 — Naming and selecting the VPC for the route table
 
 The images show the route table name and VPC selection.
 
 ![Screenshot 21](screenshots/21-vpc-practical.png)
 
-### Screenshot 22 — Naming and selecting the VPC for the route table
+### Step 22 — Naming and selecting the VPC for the route table
 
 The images show the route table name and VPC selection.
 
 ![Screenshot 22](screenshots/22-vpc-practical.png)
 
-### Screenshot 23 — Editing route table routes
+### Step 23 — Editing route table routes
 
 The report shows opening the Routes tab and editing route entries.
 
 ![Screenshot 23](screenshots/23-vpc-practical.png)
 
-### Screenshot 24 — Editing route table routes
+### Step 24 — Editing route table routes
 
 The report shows opening the Routes tab and editing route entries.
 
 ![Screenshot 24](screenshots/24-vpc-practical.png)
 
-### Screenshot 25 — Adding the Internet Gateway route
+### Step 25 — Adding the Internet Gateway route
 
 The screenshots show selecting an Internet Gateway target for the default route and saving the route.
 
 ![Screenshot 25](screenshots/25-vpc-practical.png)
 
-### Screenshot 26 — Adding the Internet Gateway route
+### Step 26 — Adding the Internet Gateway route
 
 The screenshots show selecting an Internet Gateway target for the default route and saving the route.
 
 ![Screenshot 26](screenshots/26-vpc-practical.png)
 
-### Screenshot 27 — Verifying route entries
+### Step 27 — Verifying route entries
 
 The report shows the route table after the route configuration.
 
 ![Screenshot 27](screenshots/27-vpc-practical.png)
 
-### Screenshot 28 — Verifying route entries
+### Step 28 — Verifying route entries
 
 The report shows the route table after the route configuration.
 
 ![Screenshot 28](screenshots/28-vpc-practical.png)
 
-### Screenshot 29 — Associating subnets with the route table
+### Step 29 — Associating subnets with the route table
 
 The images show opening Subnet associations and selecting the intended public subnets.
 
 ![Screenshot 29](screenshots/29-vpc-practical.png)
 
-### Screenshot 30 — Associating subnets with the route table
+### Step 30 — Associating subnets with the route table
 
 The images show opening Subnet associations and selecting the intended public subnets.
 
 ![Screenshot 30](screenshots/30-vpc-practical.png)
 
-### Screenshot 31 — Saving subnet associations
+### Step 31 — Saving subnet associations
 
 The report shows saving and confirming the subnet associations.
 
 ![Screenshot 31](screenshots/31-vpc-practical.png)
 
-### Screenshot 32 — Opening EC2
+### Step 32 — Opening EC2
 
 The practical workflow moves to the EC2 service to launch a virtual machine.
 
 ![Screenshot 32](screenshots/32-vpc-practical.png)
 
-### Screenshot 33 — Opening EC2
+### Step 33 — Opening EC2
 
 The practical workflow moves to the EC2 service to launch a virtual machine.
 
 ![Screenshot 33](screenshots/33-vpc-practical.png)
 
-### Screenshot 34 — Starting the EC2 launch wizard
+### Step 34 — Starting the EC2 launch wizard
 
 The screenshots show selecting Launch instance and entering the instance name.
 
 ![Screenshot 34](screenshots/34-vpc-practical.png)
 
-### Screenshot 35 — Starting the EC2 launch wizard
+### Step 35 — Starting the EC2 launch wizard
 
 The screenshots show selecting Launch instance and entering the instance name.
 
 ![Screenshot 35](screenshots/35-vpc-practical.png)
 
-### Screenshot 36 — Choosing the Ubuntu AMI
+### Step 36 — Choosing the Ubuntu AMI
 
 The report shows selecting Ubuntu from the available machine images.
 
 ![Screenshot 36](screenshots/36-vpc-practical.png)
 
-### Screenshot 37 — Choosing the Ubuntu AMI
+### Step 37 — Choosing the Ubuntu AMI
 
 The report shows selecting Ubuntu from the available machine images.
 
 ![Screenshot 37](screenshots/37-vpc-practical.png)
 
-### Screenshot 38 — Selecting instance type and key pair
+### Step 38 — Selecting instance type and key pair
 
 The images show the instance type section and key pair selection.
 
 ![Screenshot 38](screenshots/38-vpc-practical.png)
 
-### Screenshot 39 — Selecting instance type and key pair
+### Step 39 — Selecting instance type and key pair
 
 The images show the instance type section and key pair selection.
 
 ![Screenshot 39](screenshots/39-vpc-practical.png)
 
-### Screenshot 40 — Configuring EC2 network settings
+### Step 40 — Configuring EC2 network settings
 
 The report shows editing network settings and selecting the custom VPC.
 
 ![Screenshot 40](screenshots/40-vpc-practical.png)
 
-### Screenshot 41 — Selecting the public subnet
+### Step 41 — Selecting the public subnet
 
 The screenshots show choosing the public subnet for the EC2 instance.
 
 ![Screenshot 41](screenshots/41-vpc-practical.png)
 
-### Screenshot 42 — Selecting the public subnet
+### Step 42 — Selecting the public subnet
 
 The screenshots show choosing the public subnet for the EC2 instance.
 
 ![Screenshot 42](screenshots/42-vpc-practical.png)
 
-### Screenshot 43 — Enabling a public IP
+### Step 43 — Enabling a public IP
 
 The report shows enabling auto-assign public IP for the instance.
 
 ![Screenshot 43](screenshots/43-vpc-practical.png)
 
-### Screenshot 44 — Enabling a public IP
+### Step 44 — Enabling a public IP
 
 The report shows enabling auto-assign public IP for the instance.
 
 ![Screenshot 44](screenshots/44-vpc-practical.png)
 
-### Screenshot 45 — Reviewing storage and launching
+### Step 45 — Reviewing storage and launching
 
 The final launch settings and Launch instance action are shown.
 
 ![Screenshot 45](screenshots/45-vpc-practical.png)
 
-### Screenshot 46 — Reviewing storage and launching
+### Step 46 — Reviewing storage and launching
 
 The final launch settings and Launch instance action are shown.
 
 ![Screenshot 46](screenshots/46-vpc-practical.png)
 
-### Screenshot 47 — Confirming instance launch
+### Step 47 — Confirming instance launch
 
 The report shows the successful launch notification and the instance list.
 
 ![Screenshot 47](screenshots/47-vpc-practical.png)
 
-### Screenshot 48 — Confirming instance launch
+### Step 48 — Confirming instance launch
 
 The report shows the successful launch notification and the instance list.
 
 ![Screenshot 48](screenshots/48-vpc-practical.png)
 
-### Screenshot 49 — Opening EC2 connection details
+### Step 49 — Opening EC2 connection details
 
 The last practical screenshots show the instance connection page and SSH connection instructions.
 
 ![Screenshot 49](screenshots/49-vpc-practical.png)
 
-## 9. Source files
 
-The `reference-material/` folder contains the original uploaded PowerPoint and Word report for reference. The PowerPoint is retained unchanged so its diagrams and any visual content not represented as selectable text are preserved. The screenshots folder contains the individual practical images extracted from the report.
-
-## 10. Cleanup
+## 09. Cleanup
 
 When the lab is complete, follow your trainer's cleanup instructions. Review the EC2 instance and networking resources created for the exercise before deleting anything. Remove only workshop resources that are no longer needed and that you are authorized to delete.
