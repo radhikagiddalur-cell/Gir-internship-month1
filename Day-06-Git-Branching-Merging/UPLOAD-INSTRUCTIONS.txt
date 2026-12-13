@@ -1,0 +1,15 @@
+DAY 6 ZIP CONTENTS
+- README.md: complete Day 6 notes and practical commands
+- images/: three diagrams referenced by README.md
+
+PUSH TO GITHUB
+1. Extract this ZIP.
+2. Copy the whole Day-6-Git-Branching-Merging folder into your repository.
+3. Keep README.md and images/ together.
+4. From the repository root, run:
+   git add Day-6-Git-Branching-Merging/
+   git commit -m "Add Day 6 Git branching and merging notes"
+   git push
+5. On GitHub, open README.md in the folder and confirm the diagrams render.
+
+If your repository uses a different folder naming convention, rename the folder but do not rename or move the images folder unless you also update the image paths in README.md.
