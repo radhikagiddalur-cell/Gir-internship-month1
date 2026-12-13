@@ -15,7 +15,7 @@
 - Understand Git's `ort` merge strategy at a practical level.
 - Create and resolve a simple merge conflict safely.
 
-## Topics
+## Focus
 
 `git branch` · `git switch` · `git merge` · Merge conflicts · Fast-forward · Three-way merge · `ort`
 
