@@ -1,11 +1,12 @@
 # Day 3 – Amazon S3 (Buckets and Objects)
 
-**Workshop:** GIR Technologies – DevSecOps Internship  
-**Day:** 3  
-**Topic:** Amazon Simple Storage Service (Amazon S3)  
-**Practical evidence:** 29 screenshots from the Day 3 report
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 3 December 2026  
+**Topic:** Amazon Simple Storage Service (Amazon S3),Buckets and Objects 
 
-> This documentation brings together the topics from all 8 slides of the Day 3 presentation and the written explanations and practical evidence from the Day 3 report. The original PPTX and DOCX are also retained in `reference-material/`.
 
 ## Contents
 - [1. What is Amazon S3?](#1-what-is-amazon-s3)
@@ -15,13 +16,12 @@
 - [5. Write Once, Read Many (WORM)](#5-write-once-read-many-worm)
 - [6. Access Control Lists (ACLs)](#6-access-control-lists-acls)
 - [7. Security and data protection](#7-security-and-data-protection)
-- [8. Practical: create a bucket](#8-practical-create-a-bucket)
+- [8. Practical: Bucket Creation](#8-practical-create-a-bucket)
 - [9. Upload a file](#9-upload-a-file)
 - [10. Check object access and permissions](#10-check-object-access-and-permissions)
 - [11. Empty and delete the bucket](#11-empty-and-delete-the-bucket)
-- [12. Learning outcomes](#12-learning-outcomes)
-- [13. Full practical screenshot walkthrough](#13-full-practical-screenshot-walkthrough)
-- [14. Source files](#14-source-files)
+- [12. Full practical steps walkthrough](#13-full-practical-screenshot-walkthrough)
+- [13. Learning outcomes](#12-learning-outcomes)
 
 ## 1. What is Amazon S3?
 Amazon S3 stands for **Amazon Simple Storage Service**. It is object-level storage that we access over the internet. Files are stored as objects inside buckets and can be accessed over HTTPS through the AWS Management Console, AWS CLI or API.
@@ -38,7 +38,7 @@ S3 is **not a traditional disk**. It is object storage, so we do not install an 
 - Backups and archives
 - Data used for analytics
 
-### Key figures shown in the class material
+### Key figures shown in the class 
 | Item | Figure / description |
 |---|---|
 | Designed durability | 11 nines (99.999999999%) |
@@ -111,25 +111,42 @@ The presentation and report cover the following S3 protection features:
 - It keeps versions of an object in the same bucket.
 - It can help recover from overwrites and deletes.
 
-## 8. Practical: create an S3 bucket
-The following practical steps combine the AWS Console walkthrough from the presentation with the report screenshots.
+## 8. Practical: Creating an S3 bucket using Account regional name-space
+The following practical steps combine the AWS Console walkthrough from the class  report screenshots.
 
 1. Sign in to the AWS Management Console.
-<img width="904" height="426" alt="image" src="https://github.com/user-attachments/assets/e4eaca27-40ad-4330-9c3f-4a4f3313a2a8" />
-
 2. Search for **S3** and open the Amazon S3 service.
+<img width="904" height="426" alt="image" src="https://github.com/user-attachments/assets/2e76da05-eb9e-4628-b848-097c5f21493b" />
+
+
+
+
 3. Select **Create bucket**.
+<img width="1600" height="763" alt="image" src="https://github.com/user-attachments/assets/7e9127c0-c841-4065-b2ed-102959a16cd7" />
+
+
 4. Choose the bucket type and namespace option shown for the exercise.
+<img width="904" height="378" alt="image" src="https://github.com/user-attachments/assets/9f6e6d6c-f509-490d-b333-751f58defdc1" />
+
+
+
 5. Enter a bucket name that follows the naming rules and is available in the selected namespace.
 6. Choose the AWS Region (the presentation gives `us-east-1` as an example).
 7. Review Object Ownership and ACL settings.
+<img width="904" height="274" alt="image" src="https://github.com/user-attachments/assets/bea3398f-5b99-4129-8502-5d40705461b6" />
+
+
 8. Keep **Block all public access** enabled for the private-bucket exercise.
 9. Review Bucket Versioning.
 10. Review Default Encryption.
+<img width="904" height="464" alt="image" src="https://github.com/user-attachments/assets/05cfca6d-6596-4c3a-9c67-561bb25404d4" />
+
+
 11. Review the remaining configuration and select **Create bucket**.
 
 ## 9. Upload a file
 After creating the bucket, the presentation and report describe this upload flow:
+<img width="904" height="296" alt="image" src="https://github.com/user-attachments/assets/78fac0ef-36c5-4ea7-ba48-18810e76c2c9" />
 
 1. Open the newly created bucket.
 2. Open the **Objects** tab.
@@ -163,7 +180,122 @@ The presentation says to clean up by emptying the bucket and then deleting it. T
 
 > **Cleanup reminder from the presentation:** Stored objects keep incurring charges. Delete only the workshop test resources that are no longer needed. If versioning was enabled, check for retained object versions and delete markers as part of cleanup.
 
-## 12. Learning outcomes
+
+## 12. Full practical step-by-step walkthrough 
+## Bucket Creation using Global Namespace Steps:-
+
+### Step 01 – Opening Amazon S3 from the AWS Management Console
+The report begins by locating the S3 service from the AWS Console.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/49406e0d-04f4-4b02-8d37-60641021dd51" />
+
+
+### Step 02 – Selecting the bucket namespace option
+The screenshot shows the namespace selection area, including the Account Regional Namespace option.
+<img width="1034" height="566" alt="image" src="https://github.com/user-attachments/assets/a9328f23-468e-4176-923e-f5dc93ef9b20" />
+<img width="904" height="506" alt="image" src="https://github.com/user-attachments/assets/8954c4bf-663b-48ee-890e-29f74394a565" />
+
+
+
+### Step 03 – Reviewing Block Public Access and versioning settings
+The screenshot records the public-access protection and versioning choices in the bucket configuration.
+![Screenshot 03: Reviewing Block Public Access and versioning settings](screenshots/03-aws-s3-practical.png)
+
+### Step 04 – Reviewing bucket permission settings
+The bucket Permissions area is opened to inspect the available controls.
+<img width="904" height="568" alt="image" src="https://github.com/user-attachments/assets/5c833926-bb55-4bed-b9ca-1a84bbed963e" />
+
+### Step 05 – Create Bucket
+<img width="904" height="426" alt="image" src="https://github.com/user-attachments/assets/f82d29d4-5413-4b3c-b3b8-d3a54dccd5e1" />
+
+
+### Step 6 – Opening the upload workflow
+The Upload action is selected to add a file to the bucket.
+<img width="904" height="296" alt="image" src="https://github.com/user-attachments/assets/39da6fa7-fa7f-4323-9426-76028c55e213" />
+
+
+### Step 7 – Selecting a local file for upload
+The file selection and upload configuration are shown.
+<img width="904" height="198" alt="image" src="https://github.com/user-attachments/assets/02af9852-0809-4d7e-9e36-1a88d2b58603" />
+
+
+### Step 8 – Checking the upload status
+The console displays the upload progress or result.
+<img width="904" height="496" alt="image" src="https://github.com/user-attachments/assets/e3ac9393-8288-41b1-b675-9df6f9b1873d" />
+
+
+### Step 9 – Verifying the uploaded object
+The uploaded file is visible in the bucket Objects list.
+<img width="904" height="218" alt="image" src="https://github.com/user-attachments/assets/b0836133-dd6b-4d06-a2a5-cf9938ae48ac" />
+
+
+### Step 10 – Opening bucket permissions
+The Permissions tab is used to inspect bucket-level access.
+<img width="904" height="422" alt="image" src="https://github.com/user-attachments/assets/eba95c81-47ad-4731-9006-4471d84c6f1f" />
+
+
+### Step 11 – Editing Block Public Access settings
+The screenshot shows the Block Public Access configuration interface.
+<img width="904" height="314" alt="image" src="https://github.com/user-attachments/assets/31bc5578-6ef2-43cd-9bc2-7736564211b9" />
+
+
+
+### Step 12 – Confirming a Block Public Access change
+The console asks for confirmation before applying the access-setting change.
+<img width="904" height="440" alt="image" src="https://github.com/user-attachments/assets/4e67474d-a7d2-4e86-9109-36461cf6e02f" />
+
+
+### Step 13 – Opening Object Ownership configuration
+The Object Ownership settings are opened for review.
+<img width="904" height="398" alt="image" src="https://github.com/user-attachments/assets/2249ee2d-3217-4dc2-af68-2e5ac9dfd3ce" />
+<img width="904" height="386" alt="image" src="https://github.com/user-attachments/assets/169aeecd-4b71-4717-ace5-e358cb88c0ca" />
+
+
+### Step 14 – Reviewing ACL-related options
+The screenshot shows the ACL-related configuration and available choices.
+<img width="904" height="410" alt="image" src="https://github.com/user-attachments/assets/d294e23f-c69c-465b-8511-ac204b18f3bb" />
+
+
+### Step 15 – Saving the ACL-related configuration
+The configuration is reviewed and saved in the console.
+<img width="904" height="482" alt="image" src="https://github.com/user-attachments/assets/b4107344-430d-4a8e-a3cc-85e52602697c" />
+
+
+### Step 16 – Checking the uploaded object after permission changes
+The uploaded object is visible after the permission configuration steps.
+<img width="904" height="354" alt="image" src="https://github.com/user-attachments/assets/1640adfa-30e0-4aee-8fd0-887b87fd2da6" />
+
+
+
+### Step 17 – Reviewing object-level permission controls,Opening the object ACL editor
+The object ACL edit interface is opened and confirming, the console displays the confirmation step for the ACL-related change.
+<img width="904" height="324" alt="image" src="https://github.com/user-attachments/assets/925ceb7d-4048-4a46-a990-c3532788d9a2" />
+
+
+### Step 18 – Saving object permission settings
+The object permission configuration is saved.
+<img width="904" height="436" alt="image" src="https://github.com/user-attachments/assets/ecc6051b-7a88-45ad-92b2-40f7fa66e974" />
+
+
+### Step 19 – Checking the successful object permission update
+The console displays the result of the object permission operation.
+<img width="904" height="420" alt="image" src="https://github.com/user-attachments/assets/f80ec643-3e6e-414f-a5ea-b6b8a16a0447" />
+
+
+### Step 20 – Viewing object properties and Object URL
+The object details page displays object information and its Object URL.
+<img width="904" height="544" alt="image" src="https://github.com/user-attachments/assets/d79d4fb3-a2bf-4389-b316-450e8285fb0c" />
+
+<img width="904" height="78" alt="image" src="https://github.com/user-attachments/assets/38686550-8196-4c3b-a805-ec2d92d8f007" />
+
+<img width="904" height="360" alt="image" src="https://github.com/user-attachments/assets/5267da08-3d47-45ea-9911-7af47b440139" />
+
+
+
+### Step 21 – Reviewing the bucket list for cleanup
+The bucket list is shown as part of the empty-and-delete cleanup activity.
+<img width="904" height="374" alt="image" src="https://github.com/user-attachments/assets/d02594ea-156a-4fd7-aada-ff40d0c404fa" />
+
+## 13. Learning outcomes
 From the Day 3 presentation and practical session, I learned:
 - The meaning and purpose of Amazon S3.
 - The difference between object storage and a traditional disk.
@@ -177,133 +309,8 @@ From the Day 3 presentation and practical session, I learned:
 - How to inspect bucket permissions, object permissions and an Object URL.
 - How to empty and delete a test bucket.
 
-## 13. Full practical screenshot walkthrough
-The following are **all 29 practical screenshots** extracted from the Day 3 report. They are kept in the report image order and placed alongside the corresponding procedure topics. The screenshot files are stored in `screenshots/`.
-
-### Screenshot 01 – Opening Amazon S3 from the AWS Management Console
-The report begins by locating the S3 service from the AWS Console.
-![Screenshot 01: Opening Amazon S3 from the AWS Management Console](screenshots/01-aws-s3-practical.png)
-
-### Screenshot 02 – Selecting the bucket namespace option
-The screenshot shows the namespace selection area, including the Account Regional Namespace option.
-![Screenshot 02: Selecting the bucket namespace option](screenshots/02-aws-s3-practical.png)
-
-### Screenshot 03 – Reviewing Block Public Access and versioning settings
-The screenshot records the public-access protection and versioning choices in the bucket configuration.
-![Screenshot 03: Reviewing Block Public Access and versioning settings](screenshots/03-aws-s3-practical.png)
-
-### Screenshot 04 – Reviewing bucket permission settings
-The bucket Permissions area is opened to inspect the available controls.
-![Screenshot 04: Reviewing bucket permission settings](screenshots/04-aws-s3-practical.png)
-
-### Screenshot 05 – Opening Object Ownership settings
-The Object Ownership configuration is reviewed.
-![Screenshot 05: Opening Object Ownership settings](screenshots/05-aws-s3-practical.png)
-
-### Screenshot 06 – Reviewing bucket creation configuration
-The screenshot continues the bucket setup and configuration review.
-![Screenshot 06: Reviewing bucket creation configuration](screenshots/06-aws-s3-practical.png)
-
-### Screenshot 07 – Reviewing bucket configuration before creation
-The remaining bucket settings are checked before creating the bucket.
-![Screenshot 07: Reviewing bucket configuration before creation](screenshots/07-aws-s3-practical.png)
-
-### Screenshot 08 – Confirming the bucket creation result
-The console displays the bucket creation result.
-![Screenshot 08: Confirming the bucket creation result](screenshots/08-aws-s3-practical.png)
-
-### Screenshot 09 – Opening the created bucket
-The created bucket is selected from the S3 bucket list.
-![Screenshot 09: Opening the created bucket](screenshots/09-aws-s3-practical.png)
-
-### Screenshot 10 – Viewing the bucket contents
-The Objects area is opened to inspect the bucket contents.
-![Screenshot 10: Viewing the bucket contents](screenshots/10-aws-s3-practical.png)
-
-### Screenshot 11 – Opening the upload workflow
-The Upload action is selected to add a file to the bucket.
-![Screenshot 11: Opening the upload workflow](screenshots/11-aws-s3-practical.png)
-
-### Screenshot 12 – Selecting a local file for upload
-The file selection and upload configuration are shown.
-![Screenshot 12: Selecting a local file for upload](screenshots/12-aws-s3-practical.png)
-
-### Screenshot 13 – Checking the upload status
-The console displays the upload progress or result.
-![Screenshot 13: Checking the upload status](screenshots/13-aws-s3-practical.png)
-
-### Screenshot 14 – Verifying the uploaded object
-The uploaded file is visible in the bucket Objects list.
-![Screenshot 14: Verifying the uploaded object](screenshots/14-aws-s3-practical.png)
-
-### Screenshot 15 – Opening bucket permissions
-The Permissions tab is used to inspect bucket-level access.
-![Screenshot 15: Opening bucket permissions](screenshots/15-aws-s3-practical.png)
-
-### Screenshot 16 – Editing Block Public Access settings
-The screenshot shows the Block Public Access configuration interface.
-![Screenshot 16: Editing Block Public Access settings](screenshots/16-aws-s3-practical.png)
-
-### Screenshot 17 – Confirming a Block Public Access change
-The console asks for confirmation before applying the access-setting change.
-![Screenshot 17: Confirming a Block Public Access change](screenshots/17-aws-s3-practical.png)
-
-### Screenshot 18 – Opening Object Ownership configuration
-The Object Ownership settings are opened for review.
-![Screenshot 18: Opening Object Ownership configuration](screenshots/18-aws-s3-practical.png)
-
-### Screenshot 19 – Reviewing ACL-related options
-The screenshot shows the ACL-related configuration and available choices.
-![Screenshot 19: Reviewing ACL-related options](screenshots/19-aws-s3-practical.png)
-
-### Screenshot 20 – Saving the ACL-related configuration
-The configuration is reviewed and saved in the console.
-![Screenshot 20: Saving the ACL-related configuration](screenshots/20-aws-s3-practical.png)
-
-### Screenshot 21 – Checking the uploaded object after permission changes
-The uploaded object is visible after the permission configuration steps.
-![Screenshot 21: Checking the uploaded object after permission changes](screenshots/21-aws-s3-practical.png)
-
-### Screenshot 22 – Reviewing object-level permission controls
-The object-level access settings are inspected.
-![Screenshot 22: Reviewing object-level permission controls](screenshots/22-aws-s3-practical.png)
-
-### Screenshot 23 – Opening the object ACL editor
-The object ACL edit interface is opened.
-![Screenshot 23: Opening the object ACL editor](screenshots/23-aws-s3-practical.png)
-
-### Screenshot 24 – Confirming the object ACL change
-The console displays the confirmation step for the ACL-related change.
-![Screenshot 24: Confirming the object ACL change](screenshots/24-aws-s3-practical.png)
-
-### Screenshot 25 – Reviewing the object permission configuration
-The object permission controls and selected options are reviewed.
-![Screenshot 25: Reviewing the object permission configuration](screenshots/25-aws-s3-practical.png)
-
-### Screenshot 26 – Saving object permission settings
-The object permission configuration is saved.
-![Screenshot 26: Saving object permission settings](screenshots/26-aws-s3-practical.png)
-
-### Screenshot 27 – Checking the successful object permission update
-The console displays the result of the object permission operation.
-![Screenshot 27: Checking the successful object permission update](screenshots/27-aws-s3-practical.png)
-
-### Screenshot 28 – Viewing object properties and Object URL
-The object details page displays object information and its Object URL.
-![Screenshot 28: Viewing object properties and Object URL](screenshots/28-aws-s3-practical.png)
-
-### Screenshot 29 – Reviewing the bucket list for cleanup
-The bucket list is shown as part of the empty-and-delete cleanup activity.
-![Screenshot 29: Reviewing the bucket list for cleanup](screenshots/29-aws-s3-practical.png)
-
-## 14. Source files
-The original workshop files are included for reference:
-- `reference-material/Day3_AWS_S3.pptx` – original Day 3 presentation (8 slides).
-- `reference-material/DevSecOps-Internship-Report-Day3.docx` – original Day 3 report containing the written notes and practical screenshots.
-- `reference-material/devops-workshop-logo.png` – logo image included at the end of the report; it is retained separately and is not counted as one of the 29 practical screenshots.
 
 ## Conclusion
 Day 3 introduced Amazon S3, its buckets and objects, namespace options, WORM and ACL terminology, and the security features used to protect stored data. The practical work covered creating a bucket, reviewing its settings, uploading a file, checking access and permissions, viewing object details and cleaning up the test bucket. The 29 report screenshots and the original PPTX and DOCX are included so that the documentation and evidence remain together in this repository.
 
 ---
-**Documentation prepared from the Day 3 presentation and the Day 3 internship report.**
