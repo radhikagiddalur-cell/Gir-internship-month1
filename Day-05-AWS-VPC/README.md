@@ -449,7 +449,16 @@ The last practical screenshots show the instance connection page and SSH connect
 
 ![Screenshot 49](screenshots/49-vpc-practical.png)
 
+### Step 50 — Connection
+
+<img width="1470" height="956" alt="Screenshot 2026-12-08 at 11 16 26 AM" src="https://github.com/user-attachments/assets/b8ce18a1-7abf-4596-91ea-1a83b15019e3" />
+<img width="1470" height="956" alt="Screenshot 2026-12-08 at 11 21 25 AM" src="https://github.com/user-attachments/assets/5100d92f-9c5f-4440-a4f0-5031a2dc2a70" />
+
+### Step 51 - Stop Instance
+
+<img width="1470" height="956" alt="Screenshot 2026-12-08 at 11 25 48 AM" src="https://github.com/user-attachments/assets/370af67a-723c-4e16-aaf1-48bd47b2d03b" />
+
 
 ## 09. Cleanup
 
-When the lab is complete, follow your trainer's cleanup instructions. Review the EC2 instance and networking resources created for the exercise before deleting anything. Remove only workshop resources that are no longer needed and that you are authorized to delete.
+When the practical is complete, follow the cleanup instructions. Review the EC2 instance and networking resources created for the exercise before deleting anything. Remove only workshop resources that are no longer needed and that you are authorized to delete.
