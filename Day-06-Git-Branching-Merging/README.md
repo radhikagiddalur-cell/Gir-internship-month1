@@ -4,6 +4,7 @@
 **Student ID:** STU-00059  
 **Internship:** DevSecOps  
 **Organization:** GIR Technologies  
+**Date:** 8 Dec 2026  
 **Topics:** Git Branching, Merging and Conflict  
 
 ## We can understand the following :-
