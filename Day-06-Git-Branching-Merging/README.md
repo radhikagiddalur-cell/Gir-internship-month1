@@ -58,6 +58,7 @@ We may use `git checkout`. The modern, clearer command for switching branches is
 The trainer created a repository named **`git-demo`** and used `main` and `dev` to demonstrate branch-based development.
 
 ### Step 1 — Create or open the repository
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 48 56 PM" src="https://github.com/user-attachments/assets/567487db-4fb4-4d05-a472-2bfd2da1d127" />
 
 If you are creating it locally for the first time:
 
@@ -84,7 +85,8 @@ Do **one** of these setup paths, not both.
 
 ### Step 2 — Add a first file and make the initial commit
 
-<img width="1470" height="956" alt="Screenshot 2026-12-09 at 9 48 18 PM" src="https://github.com/user-attachments/assets/635308c4-e0aa-408f-a929-1e899ead5ce7" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 49 04 PM" src="https://github.com/user-attachments/assets/646b1b14-3c54-44a1-a09e-3cdc85764792" />
+
 
 
 ```bash
@@ -98,7 +100,10 @@ A commit records a snapshot of staged changes. `git status` helps you see which 
 
 ### Step 3 — Create the `dev` branch
 
-<img width="1470" height="956" alt="Screenshot 2026-12-09 at 9 50 25 PM" src="https://github.com/user-attachments/assets/78120b95-aec6-4bc6-8d79-d2b502e84ce1" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 49 13 PM" src="https://github.com/user-attachments/assets/9ae9d056-bc2a-4846-9e2d-6b89ea159367" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 49 13 PM" src="https://github.com/user-attachments/assets/6e0dfad7-e561-48cd-b297-a4287f48aa39" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 38 PM" src="https://github.com/user-attachments/assets/0ccf1c41-a78f-498d-b5c3-65d57bdc997a" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 38 PM" src="https://github.com/user-attachments/assets/ab0aca20-3adb-4e38-bf27-d972fc7303ff" />
 
 ```bash
 git switch -c dev
@@ -121,6 +126,17 @@ Expected idea (the `*` indicates the active branch):
 
 ### Step 4 — Make a development change
 
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 45 PM" src="https://github.com/user-attachments/assets/bc4b8356-b36b-44da-9eed-fea4693b029a" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 45 PM" src="https://github.com/user-attachments/assets/094ca996-2050-4484-b764-bb20c755bde4" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 45 PM" src="https://github.com/user-attachments/assets/dc360eee-d0f3-4dcd-b13b-799f7c803048" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 30 58 PM" src="https://github.com/user-attachments/assets/d9abe8dc-6478-431c-a352-1706024586bc" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 31 09 PM" src="https://github.com/user-attachments/assets/a9957817-6a5d-4f22-9e72-3ac2f0390733" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 52 PM" src="https://github.com/user-attachments/assets/054c2de1-7280-4901-936e-bfbd760116e7" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 51 02 PM" src="https://github.com/user-attachments/assets/8d5424e4-7592-4842-a502-dd1b19d1b5ce" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 51 02 PM" src="https://github.com/user-attachments/assets/c39eac71-f520-46b2-ad19-d2e56febf8df" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 51 08 PM" src="https://github.com/user-attachments/assets/84b46c1d-b18e-40f2-91f1-b54f143da3f4" />
+
 ```bash
 echo "Development work in progress" > development.txt
 git add development.txt
@@ -137,7 +153,7 @@ You will not see `development.txt` on `main` yet because that commit is on `dev`
 
 ### Step 5 — Merge `dev` into `main`
 
-<img width="1470" height="956" alt="Screenshot 2026-12-09 at 11 04 43 PM" src="https://github.com/user-attachments/assets/f0d072cc-f713-4d33-8609-33a9bc2eb646" />
+
 
 ```bash
 git merge dev
