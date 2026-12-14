@@ -84,6 +84,9 @@ Do **one** of these setup paths, not both.
 
 ### Step 2 — Add a first file and make the initial commit
 
+<img width="1470" height="956" alt="Screenshot 2026-12-09 at 9 48 18 PM" src="https://github.com/user-attachments/assets/635308c4-e0aa-408f-a929-1e899ead5ce7" />
+
+
 ```bash
 echo "# Git Demo" > README.md
 git status
@@ -94,6 +97,8 @@ git commit -m "Add initial README"
 A commit records a snapshot of staged changes. `git status` helps you see which files are modified, staged, or untracked.
 
 ### Step 3 — Create the `dev` branch
+
+<img width="1470" height="956" alt="Screenshot 2026-12-09 at 9 50 25 PM" src="https://github.com/user-attachments/assets/78120b95-aec6-4bc6-8d79-d2b502e84ce1" />
 
 ```bash
 git switch -c dev
@@ -131,6 +136,8 @@ git switch main
 You will not see `development.txt` on `main` yet because that commit is on `dev`.
 
 ### Step 5 — Merge `dev` into `main`
+
+<img width="1470" height="956" alt="Screenshot 2026-12-09 at 11 04 43 PM" src="https://github.com/user-attachments/assets/f0d072cc-f713-4d33-8609-33a9bc2eb646" />
 
 ```bash
 git merge dev
