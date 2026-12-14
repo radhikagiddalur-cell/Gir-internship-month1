@@ -314,9 +314,55 @@ Use this only if you want to abandon the merge attempt. Check `git status` first
 | `git log --oneline --graph --all` | View commit and branch history |
 | `git merge --abort` | Cancel an unfinished merge |
 
-## 10. Practical screenshots
+## 10. Practical Implementation steps :-
 
-The `screenshots/` folder contains the practical images extracted from the uploaded Report 7 document. They are numbered in extraction order and show terminal commands, branch and merge output, conflict resolution in the editor, and GitHub branch / pull-request views.
+
+### 1. Git merge dev
+![Git merge dev](screenshots/01-git-merge-dev.png)
+
+### 2. Create feature branch
+![Create feature branch](screenshots/02-create-feature-branch.png)
+
+### 3. Feature commits
+![Feature commits](screenshots/03-feature-commits.png)
+
+### 4. ORT merge
+![ORT merge](screenshots/04-merge-feature-ort.png)
+
+### 5. Verify merge history
+![Merge history](screenshots/05-verify-merge-history.png)
+
+### 6. Create branch A and B
+![Create branches](screenshots/06-create-branch-a-branch-b.png)
+
+### 7. Merge conflict
+![Merge conflict](screenshots/07-merge-conflict-terminal.png)
+
+### 8. Conflict editor
+![Conflict editor](screenshots/08-conflict-editor-comparison.png)
+
+### 9. Continue merge
+![Continue merge](screenshots/09-merge-editor-continue.png)
+
+### 10. Resolve conflict
+![Resolve conflict](screenshots/10-resolve-conflict.png)
+
+### 11. Complete merge
+![Complete merge](screenshots/11-complete-conflict-merge.png)
+
+### 12. Push branch
+![Push branch](screenshots/12-push-branch-to-github.png)
+
+### 13. GitHub branch view
+![GitHub branch](screenshots/13-github-branch-view.png)
+
+### 14. Resolved conflict on GitHub
+![Resolved conflict](screenshots/14-github-resolved-conflict.png)
+
+### 15. Verify final file
+![Final file](screenshots/15-github-file-verification.png)
+
+The `screenshots/` folder contains the practical images of Report 7 document. They are numbered in extraction order and show terminal commands, branch and merge output, conflict resolution in the editor, and GitHub branch / pull-request views.
 
 The handwritten notes and diagrams on pages 1–3 of the uploaded report cover branch histories, fast-forward and ORT merge concepts, and conflict basics. Practical screenshots on pages 4–11 show the `git-demo` workflow, feature branch merges, `branch-A` / `branch-B` conflict handling, and GitHub branch / PR views.
 
