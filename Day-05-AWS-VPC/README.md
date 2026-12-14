@@ -4,6 +4,7 @@
 **Student ID:** STU-00059  
 **Internship:** DevSecOps  
 **Organization:** GIR Technologies  
+**Date:** Dec 7 2026  
 **Topics:** VPC and Networking,Subnets and CIDR,Routing and Gateways,Hands-on VPC Setup  
 
 ## 1. What is a network?
