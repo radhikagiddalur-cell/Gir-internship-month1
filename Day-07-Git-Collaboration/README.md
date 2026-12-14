@@ -318,49 +318,65 @@ Use this only if you want to abandon the merge attempt. Check `git status` first
 
 
 ### 1. Git merge dev
-![Git merge dev](screenshots/01-git-merge-dev.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 39 23 PM" src="https://github.com/user-attachments/assets/d76c6717-c5d8-42e5-95a2-61a46625b98a" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 6 23 19 PM" src="https://github.com/user-attachments/assets/d6a0f20b-0cf3-446f-bade-382508360ac8" />
+
 
 ### 2. Create feature branch
-![Create feature branch](screenshots/02-create-feature-branch.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 39 32 PM" src="https://github.com/user-attachments/assets/2e077090-b051-406f-bd2a-a803eff07bb8" />
+
 
 ### 3. Feature commits
-![Feature commits](screenshots/03-feature-commits.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 39 39 PM" src="https://github.com/user-attachments/assets/bbf41730-19ea-42c0-af9f-7baf86cd16c5" />
+
 
 ### 4. ORT merge
-![ORT merge](screenshots/04-merge-feature-ort.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 6 55 09 PM" src="https://github.com/user-attachments/assets/5b21e982-1545-4207-8e28-b74ac912959a" />
+
 
 ### 5. Verify merge history
-![Merge history](screenshots/05-verify-merge-history.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 39 46 PM" src="https://github.com/user-attachments/assets/e712585b-e481-4ee1-a165-24543961530f" />
+
 
 ### 6. Create branch A and B
-![Create branches](screenshots/06-create-branch-a-branch-b.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 39 53 PM" src="https://github.com/user-attachments/assets/b4e128e4-b76a-434d-9c61-cded104a740b" />
+
 
 ### 7. Merge conflict
-![Merge conflict](screenshots/07-merge-conflict-terminal.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 22 28 PM" src="https://github.com/user-attachments/assets/65466fa5-5d91-4429-9cd2-2f5360e1e2be" />
+
 
 ### 8. Conflict editor
-![Conflict editor](screenshots/08-conflict-editor-comparison.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 29 00 PM" src="https://github.com/user-attachments/assets/d5a4edcf-93ff-4d19-9ba8-3e63433198d4" />
+
 
 ### 9. Continue merge
-![Continue merge](screenshots/09-merge-editor-continue.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 29 21 PM" src="https://github.com/user-attachments/assets/53fc4d6a-2bc4-42b8-aa6b-146ea5d70382" />
+
 
 ### 10. Resolve conflict
-![Resolve conflict](screenshots/10-resolve-conflict.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 31 23 PM" src="https://github.com/user-attachments/assets/af18f25d-41c8-4af0-a926-eb4ddbf70460" />
+
 
 ### 11. Complete merge
-![Complete merge](screenshots/11-complete-conflict-merge.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 40 15 PM" src="https://github.com/user-attachments/assets/825b1179-00fd-4f9d-96e9-b38a036f88ea" />
+
 
 ### 12. Push branch
-![Push branch](screenshots/12-push-branch-to-github.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 40 42 PM" src="https://github.com/user-attachments/assets/ae98041d-47fa-4047-b37a-affd408c5d84" />
+
 
 ### 13. GitHub branch view
-![GitHub branch](screenshots/13-github-branch-view.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 33 30 PM" src="https://github.com/user-attachments/assets/bee98a01-9fce-4c8b-8972-ab0335422643" />
+
 
 ### 14. Resolved conflict on GitHub
-![Resolved conflict](screenshots/14-github-resolved-conflict.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 34 52 PM" src="https://github.com/user-attachments/assets/9264a095-89b7-4a6c-a201-57b9e8343496" />
+
 
 ### 15. Verify final file
-![Final file](screenshots/15-github-file-verification.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 35 05 PM" src="https://github.com/user-attachments/assets/888b87b6-73fd-4f14-9153-ba852f19cbb5" />
+
 
 The `screenshots/` folder contains the practical images of Report 7 document. They are numbered in extraction order and show terminal commands, branch and merge output, conflict resolution in the editor, and GitHub branch / pull-request views.
 
