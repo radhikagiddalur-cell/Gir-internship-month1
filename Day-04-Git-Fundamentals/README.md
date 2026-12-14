@@ -202,21 +202,24 @@ Open your GitHub repository and confirm that the files and commit are visible.
 ## 7. Practical steps :-
 
 1. Creating or opening the `git-demo` folder.
-<img width="1470" height="956" alt="Screenshot 2026-12-04 at 10 37 54 PM" src="https://github.com/user-attachments/assets/240781a5-5118-44a3-8895-f5405b17de36" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 2 25 17 PM" src="https://github.com/user-attachments/assets/03ae5623-89bb-49c9-ab45-42e97dc7555e" />
+
 
 2. Running `git init`.
 3. Creating or adding project files.
 4. Running `git status` before staging.
-<img width="1470" height="956" alt="Screenshot 2026-12-04 at 10 38 00 PM" src="https://github.com/user-attachments/assets/3f8f0470-81ef-4f1e-bd7b-8b58cbc8bdd0" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 2 25 29 PM" src="https://github.com/user-attachments/assets/952198e2-2e54-407f-ac41-fd8a130c59f4" />
 
 5. Running `git add` and checking staged changes.
 6. Successful `git commit`.
 7. Viewing history with `git log --oneline`.
 8. Checking the remote with `git remote -v`.
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 2 25 39 PM" src="https://github.com/user-attachments/assets/9ef7f226-bd0f-478a-b406-1091f6bc7641" />
 
 
 9. Successful `git push origin main`.
 10. GitHub repository showing the pushed files and commit.
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 2 28 21 PM" src="https://github.com/user-attachments/assets/33f20aca-4c42-4d22-977c-98ebdb2920cb" />
 
 Suggested filenames:
 - `01-git-init.png`
