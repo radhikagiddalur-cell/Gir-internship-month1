@@ -1,5 +1,12 @@
 # Day 7 — Git Collaboration: Fetch, Pull, Push & Pull Requests
 
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 9 December 2026  
+**Topic:** Git Merge ,Conflict pull and push  
+
 ## Overview
 This session focused on collaborating through remote Git repositories and structured code-review workflows. The practical used a repository named `git-demo`, with `main` and `dev` branches. The trainer also demonstrated merge conflicts using `branch-A` and `branch-B`.
 
