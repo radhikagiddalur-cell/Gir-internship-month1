@@ -156,6 +156,7 @@ The trainer demonstrated collaboration in `git-demo`, using `main` and `dev`, an
 
 ### A. Check repository state and remote
 
+
 ```bash
 cd path/to/git-demo
 git status
