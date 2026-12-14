@@ -5,7 +5,7 @@
 **Internship:** DevSecOps  
 **Organization:** GIR Technologies  
 **Date:** 8 Dec 2026  
-**Topics:** Git Branching, Merging and Conflict  
+**Topics:** Git Branching and Merging  
 
 ## We can understand the following :-
 
