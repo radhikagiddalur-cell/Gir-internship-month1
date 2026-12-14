@@ -1,4 +1,4 @@
-# Day 4 · Git Fundamentals — Four Stages and Version Control
+# Day 5 · Git Fundamentals — Four Stages and Version Control
 
 **Name:** Giddalur Radhika  
 **Student ID:** STU-00059  
