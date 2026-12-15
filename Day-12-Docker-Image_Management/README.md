@@ -1,16 +1,11 @@
 # Day 12 — Docker Image Management & Push
 
-## Learning outcomes
-
-By the end of this practical, you should be able to:
-
-- View and manage Docker images stored locally.
-- Understand image names, repository names, and tags.
-- Sign in to Docker Hub securely.
-- Tag a local image for a Docker Hub repository.
-- Push an image to Docker Hub and verify the uploaded tag.
-- Pull an image from Docker Hub.
-- Remove local containers and images safely.
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 13 December 2026  
+**Focus:** Docker Image Management  
 
 ## Topics covered
 
@@ -324,12 +319,14 @@ day12_docker_image_management/
     └── 08-ssh-and-local-images.png
 ```
 
-## Push this Day 12 folder to your Git repository
+## ## Learning outcomes
 
-From the parent folder containing `day12_docker_image_management/`:
+By the end of this Session,I learnt -
 
-```bash
-git add day12_docker_image_management
-git commit -m "Add Day 12 Docker image management and push practical"
-git push
-```
+- View and manage Docker images stored locally.
+- Understand image names, repository names, and tags.
+- Sign in to Docker Hub securely.
+- Tag a local image for a Docker Hub repository.
+- Push an image to Docker Hub and verify the uploaded tag.
+- Pull an image from Docker Hub.
+- Remove local containers and images safely.
