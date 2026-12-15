@@ -316,6 +316,7 @@ Do not terminate an unrelated Java process. For production services, use a manag
 
 <img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 25 PM" src="https://github.com/user-attachments/assets/63830ef3-acbc-4146-8948-88322c933c17" />
 
+<img width="1220" height="793" alt="image" src="https://github.com/user-attachments/assets/f4062019-3816-4a83-9fbd-7ac308c5bf18" />
 
 From your local browser, open:
 
