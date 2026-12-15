@@ -1,14 +1,14 @@
 # Day 10 · Docker Fundamentals & Docker Run
 
-**Name:** Giddalur Radhika
-**Student ID:** STU-00059
-**Internship:** DevSecOps
-**Organization:** GIR Technologies
-**Date:** 12 December 2026
-**Topic:** Docker Fundamentals and implementation
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 12 December 2026  
+**Topic:** Docker Fundamentals and implementation  
 
 
-## By the end of this day you can
+## By these class, I learnt :-
 
 - Differentiate images and containers.
 - Run Docker containers.
@@ -412,6 +412,10 @@ A container whose main process finishes enters the exited state. It remains list
 
 
 ### Step 1 — Check Docker
+<img width="1470" height="956" alt="Screenshot 2026-12-12 at 9 21 48 PM" src="https://github.com/user-attachments/assets/777d7b5c-9b65-4ad8-ab77-b645ec292473" />
+<img width="1470" height="956" alt="Screenshot 2026-12-12 at 9 22 25 PM" src="https://github.com/user-attachments/assets/172f165a-f48f-4b2e-af53-6633d8c28456" />
+<img width="1470" height="956" alt="Screenshot 2026-12-12 at 9 22 31 PM" src="https://github.com/user-attachments/assets/489b8c52-1165-4e82-a85f-4a62fe5605a7" />
+<img width="1470" height="956" alt="Screenshot 2026-12-12 at 9 22 36 PM" src="https://github.com/user-attachments/assets/c345e613-83b5-44cd-baa6-44c4eb7dd603" />
 
 ```bash
 docker --version
