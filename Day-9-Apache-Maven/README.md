@@ -1,6 +1,11 @@
 # Day 9 · Apache Maven
 
-Understand Java project dependencies, build automation, and application packaging.
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 10 December 2026  
+**Topic:** Maven phases,lifecycle and packages
 
 ## By the end of this day
 
@@ -225,11 +230,22 @@ mvn -version
 
 `mvn clean package` first removes old build output and then builds and packages the project.
 
-## 10. Practical work: step-by-step
+## 10. Practical steps :-
 
 The following is a repeatable practical workflow for a Maven Java project. Run the commands from the directory that contains `pom.xml`.
+### Step 0 — Launch an Ec2 Instance and connect
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 52 PM" src="https://github.com/user-attachments/assets/c6850405-7043-4f79-962c-a049bb853b68" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 38 PM" src="https://github.com/user-attachments/assets/47eda1cb-8a99-4ba1-8807-7c06886c3c6b" />
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 08 PM" src="https://github.com/user-attachments/assets/4f76736b-0a67-4e95-8257-70727603003f" />
+
+
 
 ### Step 1 — Check Java and Maven
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 14 PM" src="https://github.com/user-attachments/assets/c017c8d9-7a75-4c7b-91fb-427210f1dd9e" />
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 20 PM" src="https://github.com/user-attachments/assets/2d02a8e1-0a71-4a2a-a6b7-46316e144a71" />
+
+
+
 
 ```bash
 java -version
@@ -239,18 +255,23 @@ mvn -version
 **Explanation:** Confirms that Java and Maven are installed and available in the terminal. Maven also displays the Java version and Maven installation information it is using.
 
 ### Step 2 — Create or open a Maven project
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 43 28 PM" src="https://github.com/user-attachments/assets/f0199244-b9f2-4d9e-a735-96b0beddb53c" />
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 25 PM" src="https://github.com/user-attachments/assets/af1a175b-62b8-4829-8fd1-388c8c1b4f1e" />
 
 If creating a project manually, make the standard folders and add a `pom.xml` at the project root. If using an IDE or Maven archetype, choose a Maven project and check that the generated structure matches the standard layout.
 
 **Explanation:** Maven expects the project configuration (`pom.xml`) at the project root and uses standard source and test folders by default.
 
 ### Step 3 — Add project details in `pom.xml`
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 25 PM" src="https://github.com/user-attachments/assets/e447f42d-4b36-46c9-9035-7f29da167b9c" />
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 17 PM" src="https://github.com/user-attachments/assets/a09a89e9-7b11-45c5-a8c6-e996ef3f99cf" />
 
 Set the project's `groupId`, `artifactId`, `version`, and `packaging`.
 
 **Explanation:** These values identify the project and help Maven name and manage the resulting artifact.
 
 ### Step 4 — Add a dependency
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 10 PM" src="https://github.com/user-attachments/assets/bbb6d021-9d5d-4aa4-9495-bb53ed73519a" />
 
 Add the required library inside the `<dependencies>` section of `pom.xml`.
 
