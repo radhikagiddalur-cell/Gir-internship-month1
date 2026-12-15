@@ -1,0 +1,6 @@
+Day 9 Apache Maven README
+
+1. Extract this ZIP file.
+2. Copy README.md into your Git repository's Day-9 folder (or rename the folder to match your repository convention).
+3. Review the practical steps and adjust any project-specific names/commands to match what you actually ran.
+4. Commit and push the README using Git.
