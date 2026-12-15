@@ -1,6 +1,11 @@
 # Day 9 · Apache Maven
 
-Understand Java project dependencies, build automation, and application packaging.
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 10 December 2026  
+**Topic:** Maven phases,lifecycle and packages
 
 ## By the end of this day
 
