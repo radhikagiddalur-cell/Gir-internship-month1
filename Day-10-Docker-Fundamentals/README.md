@@ -1,6 +1,12 @@
 # Day 10 · Docker Fundamentals & Docker Run
 
-Understand containerization and how Docker packages applications into isolated environments.
+**Name:** Giddalur Radhika
+**Student ID:** STU-00059
+**Internship:** DevSecOps
+**Organization:** GIR Technologies
+**Date:** 12 December 2026
+**Topic:** Docker Fundamentals and implementation
+
 
 ## By the end of this day you can
 
@@ -8,8 +14,9 @@ Understand containerization and how Docker packages applications into isolated e
 - Run Docker containers.
 - Understand container ports and lifecycle.
 - Explain Docker tools, architecture, and Docker vs virtual machines.
-
-## Topics
+- Understand containerization and how Docker packages applications into isolated environments.
+- 
+## Focus :-
 
 `Docker Engine` · `Images` · `Containers` · `Docker run` · `Port mapping` · `Docker architecture` · `Container lifecycle`
 
@@ -396,9 +403,13 @@ Common lifecycle commands:
 
 A container whose main process finishes enters the exited state. It remains listed by `docker ps -a` until removed.
 
-## 13. Practical work: step-by-step
+## 13. Practical steps :-
 
-This workflow uses Nginx to practise downloading an image, running a container, mapping a port, checking its status, and managing its lifecycle. Run commands from your host terminal.
+### Step 0 — Launch an Ec2 Instance and connect
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 52 PM" src="https://github.com/user-attachments/assets/69a162a7-b5c2-4783-a438-32c94ade87a8" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 38 PM" src="https://github.com/user-attachments/assets/7a4ee2a1-f9e1-47a8-bf78-7d1259e53c99" />
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 08 PM" src="https://github.com/user-attachments/assets/48f48a8a-5823-472a-b384-cbb650d6c0a6" />
+
 
 ### Step 1 — Check Docker
 
