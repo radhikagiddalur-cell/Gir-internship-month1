@@ -1,0 +1,6 @@
+Day 10 Docker Fundamentals README
+
+1. Extract this ZIP file.
+2. Copy README.md into your Git repository's Day-10 folder.
+3. Review the practical commands and adjust them to match the exact exercises you completed with your trainer.
+4. Commit and push the README to your remote Git repository.
