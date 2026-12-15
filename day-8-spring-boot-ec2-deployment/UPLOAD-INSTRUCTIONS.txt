@@ -1,0 +1,15 @@
+DAY 8 PACKAGE
+- README.md: detailed Spring Boot on EC2 notes and practical commands
+- images/: deployment workflow diagram
+- screenshots/: folder for your own practical screenshots
+
+UPLOAD
+1. Extract this ZIP.
+2. Copy the complete folder into your Git repository.
+3. Keep README.md, images/, and screenshots/ together.
+4. From the repository root run:
+   git add Day-08-Spring-Boot-EC2-Deployment/
+   git commit -m "Add Day 8 Spring Boot EC2 deployment notes"
+   git push origin main
+
+The README uses Ubuntu EC2 commands as an example. Match the OS and Java version used in your trainer's practical.

@@ -1,0 +1,1 @@
+Add your own practical screenshots in this folder. Suggested filenames and Markdown embedding examples are in README.md. Never upload .pem private keys, passwords, AWS access keys, or other secrets.
