@@ -1,5 +1,12 @@
 # Day 8 — Spring Boot Application Deployment on EC2
 
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 9 December 2026  
+**Topic:** Spring Boot Deployment  
+
 > **Goal:** Understand application deployment, configure a Java environment on AWS EC2, and run a basic Spring Boot application in the cloud.
 
 ## By the end of this day, I learned
@@ -11,7 +18,7 @@
 - Transfer and run a Spring Boot application on EC2.
 - Test the deployed application and inspect basic logs.
 
-## Topics
+## Focus :-
 
 **Spring Boot · Java · EC2 · Maven · JAR · Application ports · Security groups · Deployment**
 
@@ -163,6 +170,10 @@ Open `http://localhost:8080/` in your browser. Use the endpoint implemented by y
 In the AWS Management Console:
 
 1. Open **EC2** and select **Instances**.
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 11 20 44 PM" src="https://github.com/user-attachments/assets/29d300ed-d3d1-4d37-a539-34189f05205b" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 38 PM" src="https://github.com/user-attachments/assets/18fec93c-5c99-4b29-8135-8636fe2f7f44" />
+
+
 2. Choose **Launch instances**.
 3. Enter a name such as `spring-boot-demo`.
 4. Select the operating system image used in your practical. The commands in this guide assume **Ubuntu Server**.
@@ -188,6 +199,7 @@ For a temporary class demonstration, a trainer may ask for broader access to por
 - For production, use HTTPS through an appropriate reverse proxy or load balancer.
 
 ## 7. Connect to EC2 using SSH
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 08 PM" src="https://github.com/user-attachments/assets/a9e45449-501f-453f-bf15-341dad103cad" />
 
 On your Mac/Linux terminal, move to the directory containing your downloaded key:
 
@@ -210,6 +222,7 @@ ssh -i <your-key-file>.pem ubuntu@<EC2-PUBLIC-IP>
 Replace the placeholders with your actual key filename and EC2 public IPv4 address. Ubuntu commonly uses `ubuntu` as the SSH username; other AMIs may use a different username.
 
 ## 8. Install or verify Java on EC2
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 14 PM" src="https://github.com/user-attachments/assets/f9935ddc-adba-4eb6-932d-5b02f31084a3" />
 
 The following commands are for Ubuntu. First update package information:
 
@@ -238,6 +251,7 @@ java -version
 The runtime on EC2 must be compatible with the Java version used by the project. If your trainer used Amazon Linux, use its package-manager commands instead of Ubuntu's `apt` commands.
 
 ## 9. Transfer the JAR to EC2 using SCP
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 20 PM" src="https://github.com/user-attachments/assets/3068d4b0-a1f1-42c9-9ba5-96bbc39a9661" />
 
 Open a **new local terminal window** on your computer. Run the copy command from the location of your key file:
 
@@ -256,6 +270,7 @@ ls -lh ~/*.jar
 ```
 
 ## 10. Run the Spring Boot application
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 43 28 PM" src="https://github.com/user-attachments/assets/8f40cffd-c35b-4a07-8748-d7b746f143bf" />
 
 On the EC2 terminal:
 
@@ -296,6 +311,12 @@ kill <PID>
 Do not terminate an unrelated Java process. For production services, use a managed service such as `systemd` rather than relying on `nohup`.
 
 ## 11. Test the deployed application
+
+<img width="1455" height="455" alt="image" src="https://github.com/user-attachments/assets/fdd02ccf-bc5a-4b83-b996-658d5e54a198" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 25 PM" src="https://github.com/user-attachments/assets/63830ef3-acbc-4146-8948-88322c933c17" />
+
+<img width="1220" height="793" alt="image" src="https://github.com/user-attachments/assets/f4062019-3816-4a83-9fbd-7ac308c5bf18" />
 
 From your local browser, open:
 
@@ -359,7 +380,7 @@ java -jar ~/<your-application-name>.jar
 
 Install Java only if missing, and choose the version required by the project.
 
-## 13. Viva / interview questions
+## 13. Short recap:-
 
 **1. What is application deployment?**  
 Making an application available in a target environment for users or other systems.
@@ -406,9 +427,9 @@ Local execution runs on a developer's computer; cloud deployment runs on a cloud
 **15. How can application logs be checked?**  
 Read terminal output or use a command such as `tail -f app.log` when output is redirected to a file.
 
-## 14. Practical screenshots — add yours here
+## 14. Practical steps — 
 
-Add screenshots from your own trainer practical to the `screenshots/` folder. Suggested filenames:
+
 
 | Screenshot | Suggested filename |
 |---|---|
@@ -455,4 +476,4 @@ On Day 8, I learned the basic process of deploying a Java Spring Boot applicatio
 
 **Day 8 complete — Spring Boot Application Deployment on EC2**
 
-*Note: This is a reusable Ubuntu-based walkthrough. Update commands, Java version, screenshots, and endpoint details to match the exact practical demonstrated by your trainer.*
+
