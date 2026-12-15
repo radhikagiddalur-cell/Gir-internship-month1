@@ -1,4 +1,4 @@
-# Day-5 AWS VPC and Networking Essentials — 
+# Day-4 AWS VPC and Networking Essentials — 
 
 **Name:** Giddalur Radhika  
 **Student ID:** STU-00059  

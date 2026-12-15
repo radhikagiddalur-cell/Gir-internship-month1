@@ -104,6 +104,7 @@ A commit records a snapshot of staged changes. `git status` helps you see which 
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 49 13 PM" src="https://github.com/user-attachments/assets/6e0dfad7-e561-48cd-b297-a4287f48aa39" />
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 38 PM" src="https://github.com/user-attachments/assets/0ccf1c41-a78f-498d-b5c3-65d57bdc997a" />
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 38 PM" src="https://github.com/user-attachments/assets/ab0aca20-3adb-4e38-bf27-d972fc7303ff" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 6 30 07 PM" src="https://github.com/user-attachments/assets/54544b44-d74f-4e35-bdc1-3b469297107b" />
 
 ```bash
 git switch -c dev
@@ -136,6 +137,8 @@ Expected idea (the `*` indicates the active branch):
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 51 02 PM" src="https://github.com/user-attachments/assets/8d5424e4-7592-4842-a502-dd1b19d1b5ce" />
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 51 02 PM" src="https://github.com/user-attachments/assets/c39eac71-f520-46b2-ad19-d2e56febf8df" />
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 51 08 PM" src="https://github.com/user-attachments/assets/84b46c1d-b18e-40f2-91f1-b54f143da3f4" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 6 30 18 PM" src="https://github.com/user-attachments/assets/12d655f3-74c0-4225-a665-7d65da43df5a" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 01 06 PM" src="https://github.com/user-attachments/assets/b0c95165-e731-41e0-b845-4807286c549a" />
 
 ```bash
 echo "Development work in progress" > development.txt
@@ -374,6 +377,8 @@ git log --oneline --graph --decorate --all
 You should be able to see the two branch histories and the merge commit.
 
 ![Conflict resolution workflow](images/conflict-resolution.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 7 01 06 PM" src="https://github.com/user-attachments/assets/c37f41a3-fc63-4b34-8ba0-c089a30a2cb2" />
+
 
 ### If you want to cancel the merge
 
