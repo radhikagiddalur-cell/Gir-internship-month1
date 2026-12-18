@@ -93,7 +93,7 @@ A tag is a label for a particular image version. It helps distinguish releases s
 4. Create a repository named `workshop-app` if it does not already exist.
 5. Select the visibility you need. A public repository can be pulled by anyone; use private visibility for work that should not be public.
 
-The screenshots show the repository `radhika0815/workshop-app` and its tags.
+The images show the repository `radhika0815/workshop-app` and its tags.
 
 Screenshots:
 - [Docker Hub account and repositories](images/03-docker-hub-account.png)
@@ -126,7 +126,7 @@ Screenshot: [Docker login](images/07-docker-login-tag-push.png)
 ## 6. Tag the local image
 
 
-The trainer's example tags the local `workshop-app:v2` image with its Docker Hub repository name:
+The example tags the local `workshop-app:v2` image with its Docker Hub repository name:
 
 ```bash
 docker tag workshop-app:v2 YOUR_DOCKERHUB_USERNAME/workshop-app:v2
@@ -212,7 +212,7 @@ A pull downloads image layers; it does not automatically start a container.
 ## 10. Correct way to remove local containers and images
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 17 PM" src="https://github.com/user-attachments/assets/095d657b-2aeb-4a65-9fa9-2113d014a07a" />
 
-The trainer's screenshot shows an unsuccessful attempt:
+The image shows an unsuccessful attempt:
 
 ```bash
 docker rmi $(docker images)
@@ -223,6 +223,7 @@ This fails because `docker images` prints a formatted table, not just image IDs.
 Use the following safe sequence instead.
 
 ### A. List containers
+
 
 ```bash
 docker ps -a
