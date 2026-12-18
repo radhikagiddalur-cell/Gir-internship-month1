@@ -124,7 +124,6 @@ Login Succeeded
 Screenshot: [Docker login](images/07-docker-login-tag-push.png)
 
 ## 6. Tag the local image
-<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 05 PM" src="https://github.com/user-attachments/assets/9339ee48-c5f2-4399-a73c-868ba1b69e31" />
 
 
 The trainer's example tags the local `workshop-app:v2` image with its Docker Hub repository name:
@@ -156,7 +155,8 @@ Tagging does **not** upload the image. It adds another name/reference to the sam
 Screenshot: [Tagging and image list](images/07-docker-login-tag-push.png)
 
 ## 7. Push the image to Docker Hub
-<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 17 PM" src="https://github.com/user-attachments/assets/095d657b-2aeb-4a65-9fa9-2113d014a07a" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 05 PM" src="https://github.com/user-attachments/assets/9339ee48-c5f2-4399-a73c-868ba1b69e31" />
+
 
 Run:
 
@@ -187,7 +187,7 @@ The repository page in the trainer's screenshot shows the `v2` tag and its image
 Screenshot: [Verify repository tag](images/04-docker-hub-repository.png)
 
 ## 9. Pull the image
-<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 32 PM" src="https://github.com/user-attachments/assets/3d155c30-577a-4c41-b819-2f001d55f728" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 15 24 PM" src="https://github.com/user-attachments/assets/7444dee3-7e78-4b33-b896-32e13589f747" />
 
 To download the image from Docker Hub to another machine (or after removing the local copy), run:
 
@@ -210,6 +210,7 @@ docker images
 A pull downloads image layers; it does not automatically start a container.
 
 ## 10. Correct way to remove local containers and images
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 17 PM" src="https://github.com/user-attachments/assets/095d657b-2aeb-4a65-9fa9-2113d014a07a" />
 
 The trainer's screenshot shows an unsuccessful attempt:
 
@@ -230,6 +231,7 @@ docker ps -a
 This shows running and stopped containers. Identify the container by its **container name or container ID**.
 
 ### B. Stop a running container (if needed)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 32 PM" src="https://github.com/user-attachments/assets/3d155c30-577a-4c41-b819-2f001d55f728" />
 
 ```bash
 docker stop CONTAINER_NAME_OR_ID
