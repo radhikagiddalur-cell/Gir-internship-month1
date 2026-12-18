@@ -124,6 +124,7 @@ Login Succeeded
 Screenshot: [Docker login](images/07-docker-login-tag-push.png)
 
 ## 6. Tag the local image
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 05 PM" src="https://github.com/user-attachments/assets/9339ee48-c5f2-4399-a73c-868ba1b69e31" />
 
 
 The trainer's example tags the local `workshop-app:v2` image with its Docker Hub repository name:
@@ -155,6 +156,7 @@ Tagging does **not** upload the image. It adds another name/reference to the sam
 Screenshot: [Tagging and image list](images/07-docker-login-tag-push.png)
 
 ## 7. Push the image to Docker Hub
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 17 PM" src="https://github.com/user-attachments/assets/095d657b-2aeb-4a65-9fa9-2113d014a07a" />
 
 Run:
 
@@ -173,6 +175,7 @@ Docker uploads the image layers. Some layers may say `Mounted from ...` because 
 Screenshot: [Successful push output](images/07-docker-login-tag-push.png)
 
 ## 8. Verify the image on Docker Hub
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 15 02 PM" src="https://github.com/user-attachments/assets/cf60b246-7b50-4d98-848a-4f3d1bcde1c2" />
 
 1. Open Docker Hub → **My Hub → Repositories**.
 2. Select `workshop-app`.
@@ -184,6 +187,7 @@ The repository page in the trainer's screenshot shows the `v2` tag and its image
 Screenshot: [Verify repository tag](images/04-docker-hub-repository.png)
 
 ## 9. Pull the image
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 32 PM" src="https://github.com/user-attachments/assets/3d155c30-577a-4c41-b819-2f001d55f728" />
 
 To download the image from Docker Hub to another machine (or after removing the local copy), run:
 
