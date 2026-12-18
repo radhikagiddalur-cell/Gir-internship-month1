@@ -14,8 +14,10 @@ Docker Hub · Image tags · `docker login` · `docker tag` · `docker push` · `
 ---
 
 ## 1. Connect to the Linux EC2 instance
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 52 PM" src="https://github.com/user-attachments/assets/99246855-fc66-49c2-a393-61032096d19c" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 38 PM" src="https://github.com/user-attachments/assets/89f22211-c5bb-4ac7-b7d8-b2648658870f" />
 
-The trainer's screenshots use an Ubuntu EC2 instance and an SSH key named `Aws.pem`.
+Use an Ubuntu EC2 instance and an SSH key named `Aws.pem`.
 
 On your **Mac terminal**, move to the folder containing your key:
 
@@ -44,6 +46,7 @@ On the first connection, SSH may ask whether you trust the host. Verify that the
 Screenshot: [SSH connection](images/02-aws-ssh-connection.png)
 
 ## 2. Check the local Docker images
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 13 38 PM" src="https://github.com/user-attachments/assets/2d314192-fb3c-4311-a05c-2f10791dbf7c" />
 
 After connecting to Ubuntu, list local images:
 
@@ -82,6 +85,7 @@ radhika0815/workshop-app:v2
 A tag is a label for a particular image version. It helps distinguish releases such as `v1`, `v2`, and `latest`.
 
 ## 4. Create or open a Docker Hub repository
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 13 PM" src="https://github.com/user-attachments/assets/cfe8e478-67ab-4996-b18b-3b5686ede92a" />
 
 1. Open [Docker Hub](https://hub.docker.com/).
 2. Sign in to your account.
@@ -96,6 +100,8 @@ Screenshots:
 - [Repository and tags](images/04-docker-hub-repository.png)
 
 ## 5. Sign in to Docker Hub from the EC2 terminal
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 05 PM" src="https://github.com/user-attachments/assets/6d0ad3f1-03e8-41ee-b92b-550c82917938" />
+
 
 Run:
 
@@ -118,6 +124,7 @@ Login Succeeded
 Screenshot: [Docker login](images/07-docker-login-tag-push.png)
 
 ## 6. Tag the local image
+
 
 The trainer's example tags the local `workshop-app:v2` image with its Docker Hub repository name:
 
