@@ -270,6 +270,9 @@ ls -lh ~/*.jar
 ```
 
 ## 10. Run the Spring Boot application
+
+<img width="1470" height="956" alt="Screenshot 2026-12-17 at 1 52 56 PM" src="https://github.com/user-attachments/assets/ca9ac70e-3f9c-4099-9712-1ba36b79c00a" />
+
 <img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 43 28 PM" src="https://github.com/user-attachments/assets/8f40cffd-c35b-4a07-8748-d7b746f143bf" />
 
 On the EC2 terminal:
