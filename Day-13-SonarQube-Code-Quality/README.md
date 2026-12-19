@@ -92,30 +92,31 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/79a5ae0a-b56d-4610-ac2a-1e362d2cb603" />
 
 
-### Step 2 — Check the Docker container status.
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f325830-5540-43ac-bc48-e269fe4f2fe1" />
+### Step 2 — Check the Docker container status.
+
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/181d67cb-a7e2-4ede-81c7-982b3dadf6de" />
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d49358eb-a254-4aed-9536-b936f9c27db4" />
 
-### Step 3 — Terminal commands 
+
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9c6e38ed-5674-445c-b957-a0a6f758ad4a" />
 
 
-### Step 4 —  Configure the project key and project name.
+### Step 4 —   Build successful 
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/c0f3428b-8c60-452c-90a9-7374260a039f" />
 
 
-### Step 5 —  man clean verify
+### Step 5 —  Run Docker --name sonarqube  On 9000 port 
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/4a754bb2-48e7-46b3-bc26-9ee5bf7a27a2" />
 
 
-### Step 6 — Built successfully 
+### Step 6 — Start Docker with sonarqube container id
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f6c0ede0-bb51-4b3e-9a61-3683d85b1d0f" />
 
