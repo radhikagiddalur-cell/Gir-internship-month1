@@ -97,18 +97,17 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f325830-5540-43ac-bc48-e269fe4f2fe1" />
 
 
-### Step 3 — Open the SonarQube web interface on port 9000.
+### Step 3 — 
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/181d67cb-a7e2-4ede-81c7-982b3dadf6de" />
 
 
-### Step 4 — Sign in to the SonarQube dashboard.
+### Step 4 — 
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d49358eb-a254-4aed-9536-b936f9c27db4" />
 
 
-### Step 5 — Update the initial administrator password.
-
+### Step 5 —
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9c6e38ed-5674-445c-b957-a0a6f758ad4a" />
 
 
@@ -127,27 +126,26 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f6c0ede0-bb51-4b3e-9a61-3683d85b1d0f" />
 
 
-### Step 9 — Configure the project key and project name.
+### Step 9 — Open the SonarQube web interface on port 9000.        Configure the project key and project name.
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/ab1b95cc-7c7d-44b5-a4d5-20ee3e478b4c" />
 
 
-### Step 10 — Configure the scanner token securely.
+### Step 10 — Sign in to the SonarQube Dashboard.          Configure the scanner token securely.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f9f0e775-295d-4a22-84f2-cd7e340651ca" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5212cbb8-12a6-410f-a9b8-819d8dbd8971" />
 
-### Step 11 — Run the Maven clean verify and SonarQube analysis.
+### Step 11 —  Update the initial administrator password.     Run the Maven clean verify and SonarQube analysis.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/4bce3daf-bbae-4ed4-80d1-6e343d8032a1" />
-
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/1b7f330e-d7c7-432f-8000-df6adb273017" />
 
 ### Step 12 — Review the completed analysis and build result.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f86d9b9a-428d-49a2-b5b3-5a525bc046dc" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f7874c5-8ceb-48ec-99eb-164f8527130c" />
 
 ### Step 13 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/af3dad19-904a-413c-9c9f-cfefa758d9c0" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/b3a1047e-2906-435e-958a-5b0095dddf67" />
 
 ### Step 14 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
