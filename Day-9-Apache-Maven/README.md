@@ -236,14 +236,9 @@ The following is a repeatable practical workflow for a Maven Java project. Run t
 ### Step 0 — Launch an Ec2 Instance and connect
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 52 PM" src="https://github.com/user-attachments/assets/c6850405-7043-4f79-962c-a049bb853b68" />
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 38 PM" src="https://github.com/user-attachments/assets/47eda1cb-8a99-4ba1-8807-7c06886c3c6b" />
-<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 08 PM" src="https://github.com/user-attachments/assets/4f76736b-0a67-4e95-8257-70727603003f" />
-
-
 
 ### Step 1 — Check Java and Maven
-<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 14 PM" src="https://github.com/user-attachments/assets/c017c8d9-7a75-4c7b-91fb-427210f1dd9e" />
-<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 20 PM" src="https://github.com/user-attachments/assets/2d02a8e1-0a71-4a2a-a6b7-46316e144a71" />
-
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 08 PM" src="https://github.com/user-attachments/assets/4f76736b-0a67-4e95-8257-70727603003f" />
 
 
 
@@ -255,29 +250,32 @@ mvn -version
 **Explanation:** Confirms that Java and Maven are installed and available in the terminal. Maven also displays the Java version and Maven installation information it is using.
 
 ### Step 2 — Create or open a Maven project
-<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 43 28 PM" src="https://github.com/user-attachments/assets/f0199244-b9f2-4d9e-a735-96b0beddb53c" />
-<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 25 PM" src="https://github.com/user-attachments/assets/af1a175b-62b8-4829-8fd1-388c8c1b4f1e" />
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 14 PM" src="https://github.com/user-attachments/assets/c017c8d9-7a75-4c7b-91fb-427210f1dd9e" />
+
+
 
 If creating a project manually, make the standard folders and add a `pom.xml` at the project root. If using an IDE or Maven archetype, choose a Maven project and check that the generated structure matches the standard layout.
 
 **Explanation:** Maven expects the project configuration (`pom.xml`) at the project root and uses standard source and test folders by default.
 
 ### Step 3 — Add project details in `pom.xml`
-<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 25 PM" src="https://github.com/user-attachments/assets/e447f42d-4b36-46c9-9035-7f29da167b9c" />
-<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 17 PM" src="https://github.com/user-attachments/assets/a09a89e9-7b11-45c5-a8c6-e996ef3f99cf" />
+
 
 Set the project's `groupId`, `artifactId`, `version`, and `packaging`.
 
 **Explanation:** These values identify the project and help Maven name and manage the resulting artifact.
 
 ### Step 4 — Add a dependency
-<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 10 PM" src="https://github.com/user-attachments/assets/bbb6d021-9d5d-4aa4-9495-bb53ed73519a" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 20 PM" src="https://github.com/user-attachments/assets/2d02a8e1-0a71-4a2a-a6b7-46316e144a71" />
+
 
 Add the required library inside the `<dependencies>` section of `pom.xml`.
 
 **Explanation:** Maven reads the dependency coordinates and resolves the library and any transitive dependencies. The dependency is stored in the local repository when downloaded.
 
 ### Step 5 — Validate the project
+
 
 ```bash
 mvn validate
@@ -286,6 +284,8 @@ mvn validate
 **Explanation:** Runs the validation phase and checks that the project is sufficiently configured to proceed.
 
 ### Step 6 — Compile the source code
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 43 28 PM" src="https://github.com/user-attachments/assets/f0199244-b9f2-4d9e-a735-96b0beddb53c" />
+
 
 ```bash
 mvn compile
@@ -302,7 +302,7 @@ mvn test
 **Explanation:** Maven compiles test source files and runs tests configured for the project. Test reports are commonly written under `target/surefire-reports`.
 
 ### Step 8 — Package the application
-
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 25 PM" src="https://github.com/user-attachments/assets/af1a175b-62b8-4829-8fd1-388c8c1b4f1e" />
 ```bash
 mvn package
 ```
@@ -310,7 +310,7 @@ mvn package
 **Explanation:** Maven runs the earlier required default lifecycle phases and creates the package. For a JAR project, look in the `target/` directory for a file such as `my-app-1.0.0.jar`.
 
 ### Step 9 — Verify the package
-
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 25 PM" src="https://github.com/user-attachments/assets/e447f42d-4b36-46c9-9035-7f29da167b9c" />
 ```bash
 mvn verify
 ```
@@ -318,6 +318,7 @@ mvn verify
 **Explanation:** Runs the lifecycle through the verification phase. Any configured verification checks are performed after packaging.
 
 ### Step 10 — Install the artifact locally
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 17 PM" src="https://github.com/user-attachments/assets/a09a89e9-7b11-45c5-a8c6-e996ef3f99cf" />
 
 ```bash
 mvn install
@@ -326,7 +327,7 @@ mvn install
 **Explanation:** Builds the project through the install phase and copies the artifact and its POM into the local Maven repository. Another project on the same machine can then depend on it.
 
 ### Step 11 — Clean generated output
-
+<img width="1470" height="956" alt="Screenshot 2026-12-11 at 9 08 10 PM" src="https://github.com/user-attachments/assets/bbb6d021-9d5d-4aa4-9495-bb53ed73519a" />
 ```bash
 mvn clean
 ```
@@ -334,7 +335,7 @@ mvn clean
 **Explanation:** Runs the clean lifecycle and removes generated build output, normally the `target/` directory. It does not delete source code or `pom.xml`.
 
 ### Step 12 — Check the generated JAR
-
+<img width="1220" height="793" alt="image" src="https://github.com/user-attachments/assets/7be38998-b4f2-4bc9-8a3a-b6f8841de3b0" />
 After running `mvn package` (or a later phase), inspect the `target/` directory.
 
 ```bash
