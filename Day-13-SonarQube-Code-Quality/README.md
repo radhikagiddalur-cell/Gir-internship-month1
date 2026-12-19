@@ -94,10 +94,15 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f325830-5540-43ac-bc48-e269fe4f2fe1" />
+
+
 ### Step 2 — Check the Docker container status.
 
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/181d67cb-a7e2-4ede-81c7-982b3dadf6de" />
+
+### Step 3 — copy sonarqube token url and verify
+
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d49358eb-a254-4aed-9536-b936f9c27db4" />
 
