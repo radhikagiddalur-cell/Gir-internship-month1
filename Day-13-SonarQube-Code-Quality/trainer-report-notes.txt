@@ -1,0 +1,8 @@
+DevSecOps Internship –  Report 13
+Name: G. Radhika
+Student ID: 59
+Period covered:  Day 13
+Day 13: SonarQube — Code Quality Analysis
+Practical steps:-
+Trainer given task :
+To do same, fix issues in hackathon-app
