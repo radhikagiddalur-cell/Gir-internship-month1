@@ -94,17 +94,17 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 
 ### Step 2 — Check the Docker container status.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/cdf8658b-3b7b-4ea2-b082-312d29698f71" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f325830-5540-43ac-bc48-e269fe4f2fe1" />
 
 
 ### Step 3 — Open the SonarQube web interface on port 9000.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/08636818-850e-48d5-b364-01e58f84f30e" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/181d67cb-a7e2-4ede-81c7-982b3dadf6de" />
 
 
 ### Step 4 — Sign in to the SonarQube dashboard.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bc7c5a8b-b113-4b45-8cf9-904c89b40813" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d49358eb-a254-4aed-9536-b936f9c27db4" />
 
 
 ### Step 5 — Update the initial administrator password.
@@ -114,51 +114,49 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 
 ### Step 6 — Create or select the project for analysis.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9f90dc26-7bb7-4c8f-8d6d-93472750e727" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/c0f3428b-8c60-452c-90a9-7374260a039f" />
 
 
 ### Step 7 — Generate a project analysis token.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/a6305801-cd12-433c-ac26-a4b89c6222a3" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/4a754bb2-48e7-46b3-bc26-9ee5bf7a27a2" />
 
 
 ### Step 8 — Copy the SonarQube host URL for the scanner configuration.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/38933f4d-2c19-4c0f-ba41-2b90a2133fa8" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f6c0ede0-bb51-4b3e-9a61-3683d85b1d0f" />
 
 
 ### Step 9 — Configure the project key and project name.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/33f218d6-641c-44e4-ab91-2333220bb751" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/ab1b95cc-7c7d-44b5-a4d5-20ee3e478b4c" />
 
 
 ### Step 10 — Configure the scanner token securely.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bdc37bba-bcc7-4afb-bebd-b57ec3299ace" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f9f0e775-295d-4a22-84f2-cd7e340651ca" />
 
 ### Step 11 — Run the Maven clean verify and SonarQube analysis.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f41b3642-3ece-4d33-b723-abb41a1a126c" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/4bce3daf-bbae-4ed4-80d1-6e343d8032a1" />
 
 
 ### Step 12 — Review the completed analysis and build result.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/c99dca2d-197f-45d1-b4cf-26d334b33843" />
-
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f86d9b9a-428d-49a2-b5b3-5a525bc046dc" />
 
 ### Step 13 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d90d1b30-d095-474c-a056-c64470072772" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/af3dad19-904a-413c-9c9f-cfefa758d9c0" />
 
 ### Step 14 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/1837ab1a-9002-44b3-943e-588b9a6b1ccb" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/029d80a4-c683-4236-8d3b-47072dedce0f" />
 
 
 ### Step 15 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5466432c-03c3-4d75-bcb1-99dd4200da74" />
-
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5ffd6611-3fe1-4679-ac77-ba1008dec8f7" />
 
 ### Step 16 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
