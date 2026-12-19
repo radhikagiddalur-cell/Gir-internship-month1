@@ -601,13 +601,14 @@ docker rm workshop-app
 
 ![EC2 project directory](screenshots/01-ec2-project-directory-and-dockerfile.jpg)
 
-### Step 2 – Docker build command and base image download
+### Step 2 – Dockerfile edited using Nano
+
+![Dockerfile in Nano](screenshots/03-dockerfile-in-nano-editor.jpg)
+
+### Step 3 – Docker build command and base image download
 
 ![Docker build and image pull](screenshots/02-docker-build-command-and-image-pull.jpg)
 
-### Step 3 – Dockerfile edited using Nano
-
-![Dockerfile in Nano](screenshots/03-dockerfile-in-nano-editor.jpg)
 
 ### Step 4 – Maven build and test output
 

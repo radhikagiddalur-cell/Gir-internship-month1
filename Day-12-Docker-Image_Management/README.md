@@ -1,16 +1,11 @@
 # Day 12 — Docker Image Management & Push
 
-## Learning outcomes
-
-By the end of this practical, you should be able to:
-
-- View and manage Docker images stored locally.
-- Understand image names, repository names, and tags.
-- Sign in to Docker Hub securely.
-- Tag a local image for a Docker Hub repository.
-- Push an image to Docker Hub and verify the uploaded tag.
-- Pull an image from Docker Hub.
-- Remove local containers and images safely.
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 13 December 2026  
+**Focus:** Docker Image Management  
 
 ## Topics covered
 
@@ -19,8 +14,10 @@ Docker Hub · Image tags · `docker login` · `docker tag` · `docker push` · `
 ---
 
 ## 1. Connect to the Linux EC2 instance
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 52 PM" src="https://github.com/user-attachments/assets/99246855-fc66-49c2-a393-61032096d19c" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 38 PM" src="https://github.com/user-attachments/assets/89f22211-c5bb-4ac7-b7d8-b2648658870f" />
 
-The trainer's screenshots use an Ubuntu EC2 instance and an SSH key named `Aws.pem`.
+Use an Ubuntu EC2 instance and an SSH key named `Aws.pem`.
 
 On your **Mac terminal**, move to the folder containing your key:
 
@@ -49,6 +46,7 @@ On the first connection, SSH may ask whether you trust the host. Verify that the
 Screenshot: [SSH connection](images/02-aws-ssh-connection.png)
 
 ## 2. Check the local Docker images
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 13 38 PM" src="https://github.com/user-attachments/assets/2d314192-fb3c-4311-a05c-2f10791dbf7c" />
 
 After connecting to Ubuntu, list local images:
 
@@ -87,6 +85,7 @@ radhika0815/workshop-app:v2
 A tag is a label for a particular image version. It helps distinguish releases such as `v1`, `v2`, and `latest`.
 
 ## 4. Create or open a Docker Hub repository
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 13 PM" src="https://github.com/user-attachments/assets/cfe8e478-67ab-4996-b18b-3b5686ede92a" />
 
 1. Open [Docker Hub](https://hub.docker.com/).
 2. Sign in to your account.
@@ -94,13 +93,15 @@ A tag is a label for a particular image version. It helps distinguish releases s
 4. Create a repository named `workshop-app` if it does not already exist.
 5. Select the visibility you need. A public repository can be pulled by anyone; use private visibility for work that should not be public.
 
-The screenshots show the repository `radhika0815/workshop-app` and its tags.
+The images show the repository `radhika0815/workshop-app` and its tags.
 
 Screenshots:
 - [Docker Hub account and repositories](images/03-docker-hub-account.png)
 - [Repository and tags](images/04-docker-hub-repository.png)
 
 ## 5. Sign in to Docker Hub from the EC2 terminal
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 05 PM" src="https://github.com/user-attachments/assets/6d0ad3f1-03e8-41ee-b92b-550c82917938" />
+
 
 Run:
 
@@ -124,7 +125,8 @@ Screenshot: [Docker login](images/07-docker-login-tag-push.png)
 
 ## 6. Tag the local image
 
-The trainer's example tags the local `workshop-app:v2` image with its Docker Hub repository name:
+
+The example tags the local `workshop-app:v2` image with its Docker Hub repository name:
 
 ```bash
 docker tag workshop-app:v2 YOUR_DOCKERHUB_USERNAME/workshop-app:v2
@@ -153,6 +155,8 @@ Tagging does **not** upload the image. It adds another name/reference to the sam
 Screenshot: [Tagging and image list](images/07-docker-login-tag-push.png)
 
 ## 7. Push the image to Docker Hub
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 05 PM" src="https://github.com/user-attachments/assets/9339ee48-c5f2-4399-a73c-868ba1b69e31" />
+
 
 Run:
 
@@ -171,6 +175,7 @@ Docker uploads the image layers. Some layers may say `Mounted from ...` because 
 Screenshot: [Successful push output](images/07-docker-login-tag-push.png)
 
 ## 8. Verify the image on Docker Hub
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 15 02 PM" src="https://github.com/user-attachments/assets/cf60b246-7b50-4d98-848a-4f3d1bcde1c2" />
 
 1. Open Docker Hub → **My Hub → Repositories**.
 2. Select `workshop-app`.
@@ -182,6 +187,7 @@ The repository page in the trainer's screenshot shows the `v2` tag and its image
 Screenshot: [Verify repository tag](images/04-docker-hub-repository.png)
 
 ## 9. Pull the image
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 15 24 PM" src="https://github.com/user-attachments/assets/7444dee3-7e78-4b33-b896-32e13589f747" />
 
 To download the image from Docker Hub to another machine (or after removing the local copy), run:
 
@@ -204,8 +210,9 @@ docker images
 A pull downloads image layers; it does not automatically start a container.
 
 ## 10. Correct way to remove local containers and images
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 17 PM" src="https://github.com/user-attachments/assets/095d657b-2aeb-4a65-9fa9-2113d014a07a" />
 
-The trainer's screenshot shows an unsuccessful attempt:
+The image shows an unsuccessful attempt:
 
 ```bash
 docker rmi $(docker images)
@@ -217,6 +224,7 @@ Use the following safe sequence instead.
 
 ### A. List containers
 
+
 ```bash
 docker ps -a
 ```
@@ -224,6 +232,7 @@ docker ps -a
 This shows running and stopped containers. Identify the container by its **container name or container ID**.
 
 ### B. Stop a running container (if needed)
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 14 32 PM" src="https://github.com/user-attachments/assets/3d155c30-577a-4c41-b819-2f001d55f728" />
 
 ```bash
 docker stop CONTAINER_NAME_OR_ID
@@ -324,12 +333,14 @@ day12_docker_image_management/
     └── 08-ssh-and-local-images.png
 ```
 
-## Push this Day 12 folder to your Git repository
+## ## Learning outcomes
 
-From the parent folder containing `day12_docker_image_management/`:
+By the end of this Session,I learnt -
 
-```bash
-git add day12_docker_image_management
-git commit -m "Add Day 12 Docker image management and push practical"
-git push
-```
+- View and manage Docker images stored locally.
+- Understand image names, repository names, and tags.
+- Sign in to Docker Hub securely.
+- Tag a local image for a Docker Hub repository.
+- Push an image to Docker Hub and verify the uploaded tag.
+- Pull an image from Docker Hub.
+- Remove local containers and images safely.
