@@ -226,6 +226,7 @@ The console displays the upload progress or result.
 ### Step 9 – Verifying the uploaded object
 The uploaded file is visible in the bucket Objects list.
 <img width="904" height="218" alt="image" src="https://github.com/user-attachments/assets/b0836133-dd6b-4d06-a2a5-cf9938ae48ac" />
+<img width="1096" height="310" alt="Screenshot 2026-12-19 at 8 15 15 AM" src="https://github.com/user-attachments/assets/6f7f2bb8-b4a3-4d71-8e50-4731adf7a8b9" />
 
 
 ### Step 10 – Opening bucket permissions
