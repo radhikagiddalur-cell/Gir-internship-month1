@@ -149,12 +149,18 @@ After a successful connection, the terminal prompt changes to show the remote Ub
 | `cd .` | Refers to the current directory. |
 | `cd` or `cd ~` | Moves to the user's home directory. |
 | `man ls` | Opens the manual page for `ls`; press `q` to exit. |
+<img width="1470" height="956" alt="Screenshot 2026-12-19 at 11 47 09 AM" src="https://github.com/user-attachments/assets/0324ed04-a7aa-4b9a-8e71-cf014c38cc71" />
+<img width="1470" height="956" alt="Screenshot 2026-12-19 at 11 47 19 AM" src="https://github.com/user-attachments/assets/d39fa7c9-22aa-46e2-95ce-799019cb5e36" />
+<img width="877" height="920" alt="Screenshot 2026-12-19 at 11 32 28 AM" src="https://github.com/user-attachments/assets/e2deabb0-1a65-4b41-9184-ba14872f0372" />
 
 Hidden files and directories commonly begin with a dot, for example `.bashrc` and `.ssh`.
 
 ### Linux file-system directories
 
 The Linux file system starts at the root directory `/`. The workshop introduced these directories:
+<img width="1470" height="956" alt="Screenshot 2026-12-19 at 11 47 30 AM" src="https://github.com/user-attachments/assets/6a112693-beba-4ca4-a4aa-55b3c5956675" />
+<img width="1470" height="956" alt="Screenshot 2026-12-19 at 11 49 10 AM" src="https://github.com/user-attachments/assets/77fe8a82-5e03-4313-b4bd-a1d1e7e5b488" />
+<img width="1470" height="956" alt="Screenshot 2026-12-19 at 11 48 08 AM" src="https://github.com/user-attachments/assets/1f5ee569-f627-43bc-908e-4eaf14be1d29" />
 
 | Directory | Purpose described in class |
 |---|---|
