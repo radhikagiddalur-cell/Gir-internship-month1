@@ -100,9 +100,7 @@ A commit records a snapshot of staged changes. `git status` helps you see which 
 
 ### Step 3 — Create the `dev` branch
 
-<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 49 13 PM" src="https://github.com/user-attachments/assets/9ae9d056-bc2a-4846-9e2d-6b89ea159367" />
-<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 49 13 PM" src="https://github.com/user-attachments/assets/6e0dfad7-e561-48cd-b297-a4287f48aa39" />
-<img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 38 PM" src="https://github.com/user-attachments/assets/0ccf1c41-a78f-498d-b5c3-65d57bdc997a" />
+
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 3 50 38 PM" src="https://github.com/user-attachments/assets/ab0aca20-3adb-4e38-bf27-d972fc7303ff" />
 <img width="1470" height="956" alt="Screenshot 2026-12-14 at 6 30 07 PM" src="https://github.com/user-attachments/assets/54544b44-d74f-4e35-bdc1-3b469297107b" />
 

@@ -1,15 +1,21 @@
 # Day 13 · SonarQube — Code Quality Analysis
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Date:** 14 December 2026  
+**Topics:** SonarQube · Code smells · Bugs · Vulnerabilities · Quality profiles · Quality gates    
+**Tool:** SonarQube Community  
 
-## Overview
+## Overview :-
 This session introduced SonarQube and how automated static code analysis helps improve software quality. The trainer explained the concepts in detail and demonstrated the practical workflow using SonarQube Community, Docker, a project analysis token, and a Java/Maven project.
 
-## Learning outcomes
+## Learning outcomes :-
 - Understand static code analysis.
 - Interpret code quality findings.
 - Understand quality profiles and quality gates.
-
-## Topics
-**SonarQube · Code smells · Bugs · Vulnerabilities · Quality profiles · Quality gates**
+  
+## Focus: SonarQube — Code Quality Analysis
 
 ## 1. What is SonarQube?
 SonarQube is a code quality and security analysis platform. It examines source code and reports issues that may affect maintainability, reliability, and security. It helps developers identify problems early and track code quality over time.
@@ -35,7 +41,32 @@ A Quality Profile is a collection of rules used when analyzing a programming lan
 ## 5. Quality gates
 A Quality Gate is a set of conditions used to decide whether analyzed code meets the team's quality requirements. Conditions may include new bugs, vulnerabilities, code smells, test coverage, and duplication. A failed gate means one or more configured conditions were not met; it does not automatically mean the application cannot run.
 
-## 6. Practical workflow
+## 6. Practical workflow :-
+**Start the EC2 Instance and Configure the Inbound Rule**
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 35 25 PM" src="https://github.com/user-attachments/assets/7c5d558f-4b7f-4155-a0a0-5b0b7a3d480a" />
+
+**Opened the AWS EC2 console.  
+Started the EC2 instance.**
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 42 17 PM" src="https://github.com/user-attachments/assets/3e5e5a64-2011-49e3-ad59-91a4ea89bf9a" />
+
+**Opened the security group's inbound rules.  
+Added a new inbound rule for port 9000.  
+Port 9000 is used to access the SonarQube web interface.**
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 42 27 PM" src="https://github.com/user-attachments/assets/279491b8-7153-465c-8a08-ad2ba8dd1c01" />
+
+
+**Access SonarQube on Docker Hub**
+<img width="1300" height="355" alt="image" src="https://github.com/user-attachments/assets/9082eb23-24f1-43cf-8bd0-4a34b2b3d4f1" />
+
+**Opened Docker Hub.  
+Searched for the SonarQube image.  
+Opened the SonarQube repository.  
+Viewed the available configuration instructions.**
+
+
 The class workflow covered starting SonarQube with Docker, opening the web interface, updating the initial password, creating a project, generating a token, configuring analysis properties, running Maven analysis, and reviewing results.
 
 ### Start SonarQube with Docker
@@ -79,133 +110,203 @@ After analysis completes, review:
 
 Read the rule description before changing code. After fixing an issue, rerun analysis to verify the result.
 
-## 8. Practical screenshots — original report order
+## 8. Practical steps:-
 
-The following screenshots were extracted from the uploaded Day 13 report in embedded-image order. Relative image links are included so GitHub can display them directly.
+### Step 1 — Start the SonarQube Community container using Docker.
 
-### Screenshot 1 — Start the SonarQube Community container using Docker.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/79a5ae0a-b56d-4610-ac2a-1e362d2cb603" />
 
-![Day 13 practical screenshot 1](screenshots/practical-screenshot-01.png)
+### Configure SonarQube Using GitHub
 
-### Screenshot 2 — Check the Docker container status.
+**Opened GitHub. 
+Copied the SonarQube configuration from Docker Hub.  
+Pasted the configuration into the GitHub project.** 
 
-![Day 13 practical screenshot 2](screenshots/practical-screenshot-02.png)
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f325830-5540-43ac-bc48-e269fe4f2fe1" />
 
-### Screenshot 3 — Open the SonarQube web interface on port 9000.
 
-![Day 13 practical screenshot 3](screenshots/practical-screenshot-03.png)
+### Step 2 — Check the Docker container status.
 
-### Screenshot 4 — Sign in to the SonarQube dashboard.
 
-![Day 13 practical screenshot 4](screenshots/practical-screenshot-04.png)
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/181d67cb-a7e2-4ede-81c7-982b3dadf6de" />
 
-### Screenshot 5 — Update the initial administrator password.
+### Step 3 — copy sonarqube token url and verify
 
-![Day 13 practical screenshot 5](screenshots/practical-screenshot-05.png)
 
-### Screenshot 6 — Create or select the project for analysis.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d49358eb-a254-4aed-9536-b936f9c27db4" />
 
-![Day 13 practical screenshot 6](screenshots/practical-screenshot-06.png)
 
-### Screenshot 7 — Generate a project analysis token.
 
-![Day 13 practical screenshot 7](screenshots/practical-screenshot-07.png)
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9c6e38ed-5674-445c-b957-a0a6f758ad4a" />
 
-### Screenshot 8 — Copy the SonarQube host URL for the scanner configuration.
 
-![Day 13 practical screenshot 8](screenshots/practical-screenshot-08.png)
+### Step 4 —   Build successful 
 
-### Screenshot 9 — Configure the project key and project name.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/c0f3428b-8c60-452c-90a9-7374260a039f" />
 
-![Day 13 practical screenshot 9](screenshots/practical-screenshot-09.png)
 
-### Screenshot 10 — Configure the scanner token securely.
+### Step 5 —  Run Docker --name sonarqube  On 9000 port 
 
-![Day 13 practical screenshot 10](screenshots/practical-screenshot-10.png)
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/4a754bb2-48e7-46b3-bc26-9ee5bf7a27a2" />
 
-### Screenshot 11 — Run the Maven clean verify and SonarQube analysis.
 
-![Day 13 practical screenshot 11](screenshots/practical-screenshot-11.png)
+### Step 6 — Start Docker with sonarqube container id
 
-### Screenshot 12 — Review the completed analysis and build result.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f6c0ede0-bb51-4b3e-9a61-3683d85b1d0f" />
 
-![Day 13 practical screenshot 12](screenshots/practical-screenshot-12.png)
+## Access the SonarQube Dashboard
 
-### Screenshot 13 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+**Opened Google Chrome.  
+Refreshed the SonarQube web address using the EC2 public IP address and port 9000.  
+Accessed the SonarQube dashboard.**
 
-![Day 13 practical screenshot 13](screenshots/practical-screenshot-13.png)
 
-### Screenshot 14 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+### Step 7 — Open the SonarQube web interface on port 9000.        
 
-![Day 13 practical screenshot 14](screenshots/practical-screenshot-14.png)
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/ab1b95cc-7c7d-44b5-a4d5-20ee3e478b4c" />
 
-### Screenshot 15 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-![Day 13 practical screenshot 15](screenshots/practical-screenshot-15.png)
+## Log in to SonarQube
 
-### Screenshot 16 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+**Opened the SonarQube login page.  
+Entered the default username admin.  
+Entered the default password admin.  
+Successfully logged in to the SonarQube dashboard.**
 
-![Day 13 practical screenshot 16](screenshots/practical-screenshot-16.png)
 
-### Screenshot 17 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+### Step 8 — Sign in to the SonarQube Dashboard.         
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5212cbb8-12a6-410f-a9b8-819d8dbd8971" />
 
-![Day 13 practical screenshot 17](screenshots/practical-screenshot-17.png)
+## Change the Default Password
 
-### Screenshot 18 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+**After logging in, SonarQube prompted for a password change.  
+Entered a new password.  
+Saved the updated password to continue using the dashboard.  
+after that projects dashboard will be displayed.**
 
-![Day 13 practical screenshot 18](screenshots/practical-screenshot-18.png)
 
-### Screenshot 19 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-![Day 13 practical screenshot 19](screenshots/practical-screenshot-19.png)
 
-### Screenshot 20 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+### Step 9 —  Update the initial administrator password.     
 
-![Day 13 practical screenshot 20](screenshots/practical-screenshot-20.png)
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/1b7f330e-d7c7-432f-8000-df6adb273017" />
 
-### Screenshot 21 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+### Step 10 —  Generate a project analysis token.              
 
-![Day 13 practical screenshot 21](screenshots/practical-screenshot-21.png)
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f7874c5-8ceb-48ec-99eb-164f8527130c" />
 
-### Screenshot 22 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+### Step 11 —  Copy the SonarQube host URL for the scanner configuration.        
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/b3a1047e-2906-435e-958a-5b0095dddf67" />
 
-![Day 13 practical screenshot 22](screenshots/practical-screenshot-22.png)
+### Step 12 —  Configure the scanner token securely.
 
-### Screenshot 23 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/029d80a4-c683-4236-8d3b-47072dedce0f" />
 
-![Day 13 practical screenshot 23](screenshots/practical-screenshot-23.png)
 
-### Screenshot 24 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+### Step 13 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-![Day 13 practical screenshot 24](screenshots/practical-screenshot-24.png)
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5ffd6611-3fe1-4679-ac77-ba1008dec8f7" />
 
-### Screenshot 25 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+### Resolve the Docker Configuration Issue
 
-![Day 13 practical screenshot 25](screenshots/practical-screenshot-25.png)
 
-### Screenshot 26 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+**Re-executed the SonarQube configuration command.  
+Checked the terminal output.  
+Executed the required commands in the terminal to continue the SonarQube setup.  
+Observed the command execution output.  
+Received a successful execution message.**
 
-![Day 13 practical screenshot 26](screenshots/practical-screenshot-26.png)
 
-### Screenshot 27 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-![Day 13 practical screenshot 27](screenshots/practical-screenshot-27.png)
+### Step 14 — Run the Maven clean verify and SonarQube analysis.
 
-### Screenshot 28 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/569973a3-c51f-4e43-abce-c78912f4d93e" />
 
-![Day 13 practical screenshot 28](screenshots/practical-screenshot-28.png)
 
-### Screenshot 29 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-![Day 13 practical screenshot 29](screenshots/practical-screenshot-29.png)
+### Step 15 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-### Screenshot 30 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/28a7c1a0-c6ef-447f-8db9-3a96714f834b" />
 
-![Day 13 practical screenshot 30](screenshots/practical-screenshot-30.png)
+### Step 16 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
-### Screenshot 31 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bd21eed7-1b5f-434a-a81e-0e414f34f19f" />
 
-![Day 13 practical screenshot 31](screenshots/practical-screenshot-31.png)
+## View Issues in SonarQube
+
+**Refresh the page. 
+Opened the Issues section in the SonarQube dashboard.  
+Observed the issues identified by SonarQube.  
+The dashboard displayed two issues.**
+
+### Step 17 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/18bd6e90-7740-4874-989d-47ebc6547cf6" />
+
+
+### Step 18 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/7c9f5d87-0344-4976-aadc-8936f7fee011" />
+
+
+### Step 19 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/2a82679b-7bd9-4ef1-87b0-b732352ee443" />
+
+
+### Step 20 —  Create or select the project for analysis.
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/436be3ca-9553-473a-a6d9-0a397d6ed9d6" />
+
+
+### Step 21 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+
+<img width="904" height="300" alt="image" src="https://github.com/user-attachments/assets/b4e7c731-ab8e-4ad3-a68f-017276f7dd7b" />
+
+## Copy the issue address and open it in nano editor
+
+**correct the issue in the nano editor and save.  
+follow the same for all the issues.**
+
+
+### Step 22 — Review the completed analysis and build result.
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bb79a5c6-387e-4dbf-bf38-b5ec6dfbc255" />
+
+
+### Step 23 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+
+<img width="904" height="280" alt="image" src="https://github.com/user-attachments/assets/6d1c16e5-42ac-46af-bebb-7ded05cc84cc" />
+
+### Trainer given task :
+**To  fix issues in hackathon-app**
+
+### Step 24 — terminal screen commands
+
+<img width="904" height="358" alt="image" src="https://github.com/user-attachments/assets/957fb60e-e0a9-48c7-a6c7-94f62c02139e" />
+
+
+### Step 25 — Review the SonarQube 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bb861a13-f5ca-4764-bab9-6fbe9473a40a" />
+
+
+### Step 26 — terminal screen 
+
+<img width="904" height="422" alt="image" src="https://github.com/user-attachments/assets/1ab5dbe7-7f4f-456d-ad99-a8d5cc4868cf" />
+
+
+### Step 27 —  terminal screen 
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/97776066-8d83-46c5-b36d-867c94488207" />
+
+
+### Step 28 — terminal screen shown and note the command or result displayed.
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/670791bf-a7ee-478f-b6e7-d8e84f72be4c" />
+
+
+### Step 29 — Review the SonarQube 
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/457103e2-faea-420f-a2ac-d5656fee29bc" />
 
 ## 9. Good practices
 - Keep SonarQube tokens and passwords secret.
@@ -220,6 +321,3 @@ The following screenshots were extracted from the uploaded Day 13 report in embe
 I learned how SonarQube performs static code analysis and helps identify bugs, vulnerabilities, and code smells. I understood the purpose of Quality Profiles and Quality Gates, and followed the practical workflow of starting SonarQube with Docker, configuring a project and token, running Maven analysis, and reviewing the results.
 
 ---
-**Day:** 13  
-**Topic:** SonarQube — Code Quality Analysis  
-**Tool:** SonarQube Community
