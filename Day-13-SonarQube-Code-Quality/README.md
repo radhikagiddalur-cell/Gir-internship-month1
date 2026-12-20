@@ -49,13 +49,13 @@ A Quality Gate is a set of conditions used to decide whether analyzed code meets
 **Opened the AWS EC2 console.  
 Started the EC2 instance.**
 
-<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 42 17 PM" src="https://github.com/user-attachments/assets/8e8d3ca2-779c-4176-8402-5f9f055ffaaa" />
-
-<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 42 27 PM" src="https://github.com/user-attachments/assets/0bef451e-3900-4f1e-ae38-54202f0e3f6d" />
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 42 17 PM" src="https://github.com/user-attachments/assets/3e5e5a64-2011-49e3-ad59-91a4ea89bf9a" />
 
 **Opened the security group's inbound rules.  
 Added a new inbound rule for port 9000.  
 Port 9000 is used to access the SonarQube web interface.**
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 42 27 PM" src="https://github.com/user-attachments/assets/279491b8-7153-465c-8a08-ad2ba8dd1c01" />
 
 
 **Access SonarQube on Docker Hub**
