@@ -41,7 +41,32 @@ A Quality Profile is a collection of rules used when analyzing a programming lan
 ## 5. Quality gates
 A Quality Gate is a set of conditions used to decide whether analyzed code meets the team's quality requirements. Conditions may include new bugs, vulnerabilities, code smells, test coverage, and duplication. A failed gate means one or more configured conditions were not met; it does not automatically mean the application cannot run.
 
-## 6. Practical workflow
+## 6. Practical workflow :-
+**Start the EC2 Instance and Configure the Inbound Rule**
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 35 25 PM" src="https://github.com/user-attachments/assets/7c5d558f-4b7f-4155-a0a0-5b0b7a3d480a" />
+
+**Opened the AWS EC2 console.  
+Started the EC2 instance.**
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 42 17 PM" src="https://github.com/user-attachments/assets/8e8d3ca2-779c-4176-8402-5f9f055ffaaa" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 42 27 PM" src="https://github.com/user-attachments/assets/0bef451e-3900-4f1e-ae38-54202f0e3f6d" />
+
+**Opened the security group's inbound rules.  
+Added a new inbound rule for port 9000.  
+Port 9000 is used to access the SonarQube web interface.**
+
+
+**Access SonarQube on Docker Hub**
+<img width="1300" height="355" alt="image" src="https://github.com/user-attachments/assets/9082eb23-24f1-43cf-8bd0-4a34b2b3d4f1" />
+
+**Opened Docker Hub.  
+Searched for the SonarQube image.  
+Opened the SonarQube repository.  
+Viewed the available configuration instructions.**
+
+
 The class workflow covered starting SonarQube with Docker, opening the web interface, updating the initial password, creating a project, generating a token, configuring analysis properties, running Maven analysis, and reviewing results.
 
 ### Start SonarQube with Docker
@@ -91,7 +116,12 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/79a5ae0a-b56d-4610-ac2a-1e362d2cb603" />
 
+### Configure SonarQube Using GitHub
 
+**Opened GitHub. 
+Copied the SonarQube configuration from Docker Hub.  
+Pasted the configuration into the GitHub project.  
+Encountered a configuration conflict while setting up SonarQube.**
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f325830-5540-43ac-bc48-e269fe4f2fe1" />
 
@@ -125,14 +155,38 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f6c0ede0-bb51-4b3e-9a61-3683d85b1d0f" />
 
+## Access the SonarQube Dashboard
+
+**Opened Google Chrome.  
+Refreshed the SonarQube web address using the EC2 public IP address and port 9000.  
+Accessed the SonarQube dashboard.**
+
 
 ### Step 7 — Open the SonarQube web interface on port 9000.        
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/ab1b95cc-7c7d-44b5-a4d5-20ee3e478b4c" />
 
 
+## Log in to SonarQube
+
+**Opened the SonarQube login page.  
+Entered the default username admin.  
+Entered the default password admin.  
+Successfully logged in to the SonarQube dashboard.**
+
+
 ### Step 8 — Sign in to the SonarQube Dashboard.         
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5212cbb8-12a6-410f-a9b8-819d8dbd8971" />
+
+## Change the Default Password
+
+**After logging in, SonarQube prompted for a password change.  
+Entered a new password.  
+Saved the updated password to continue using the dashboard.  
+after that projects dashboard will be displayed.**
+
+
+
 
 ### Step 9 —  Update the initial administrator password.     
 
@@ -154,9 +208,21 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5ffd6611-3fe1-4679-ac77-ba1008dec8f7" />
 
+### Resolve the Docker Configuration Issue
+
+
+**Re-executed the SonarQube configuration command.  
+Checked the terminal output.  
+Executed the required commands in the terminal to continue the SonarQube setup.  
+Observed the command execution output.  
+Received a successful execution message.**
+
+
+
 ### Step 14 — Run the Maven clean verify and SonarQube analysis.
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/569973a3-c51f-4e43-abce-c78912f4d93e" />
+
 
 
 ### Step 15 — Review the SonarQube or terminal screen shown and note the command or result displayed.
@@ -167,6 +233,12 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bd21eed7-1b5f-434a-a81e-0e414f34f19f" />
 
+## View Issues in SonarQube
+
+**Refresh the page. 
+Opened the Issues section in the SonarQube dashboard.  
+Observed the issues identified by SonarQube.  
+The dashboard displayed two issues.**
 
 ### Step 17 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
@@ -196,6 +268,11 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 ### Step 22 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
 <img width="904" height="300" alt="image" src="https://github.com/user-attachments/assets/b4e7c731-ab8e-4ad3-a68f-017276f7dd7b" />
+
+## Copy the issue address and open it in nano editor
+
+**correct the issue in the nano editor and save.  
+follow the same for all the issues.**
 
 
 ### Step 23 — Review the SonarQube or terminal screen shown and note the command or result displayed.
