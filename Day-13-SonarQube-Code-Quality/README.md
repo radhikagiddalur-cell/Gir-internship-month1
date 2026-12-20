@@ -120,8 +120,7 @@ Read the rule description before changing code. After fixing an issue, rerun ana
 
 **Opened GitHub. 
 Copied the SonarQube configuration from Docker Hub.  
-Pasted the configuration into the GitHub project.  
-Encountered a configuration conflict while setting up SonarQube.**
+Pasted the configuration into the GitHub project.** 
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/8f325830-5540-43ac-bc48-e269fe4f2fe1" />
 
