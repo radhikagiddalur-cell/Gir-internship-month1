@@ -260,12 +260,7 @@ The dashboard displayed two issues.**
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/436be3ca-9553-473a-a6d9-0a397d6ed9d6" />
 
 
-### Step 21 — Review the completed analysis and build result.
-
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bb79a5c6-387e-4dbf-bf38-b5ec6dfbc255" />
-
-
-### Step 22 — Review the SonarQube or terminal screen shown and note the command or result displayed.
+### Step 21 — Review the SonarQube or terminal screen shown and note the command or result displayed.
 
 <img width="904" height="300" alt="image" src="https://github.com/user-attachments/assets/b4e7c731-ab8e-4ad3-a68f-017276f7dd7b" />
 
@@ -273,6 +268,11 @@ The dashboard displayed two issues.**
 
 **correct the issue in the nano editor and save.  
 follow the same for all the issues.**
+
+
+### Step 22 — Review the completed analysis and build result.
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bb79a5c6-387e-4dbf-bf38-b5ec6dfbc255" />
 
 
 ### Step 23 — Review the SonarQube or terminal screen shown and note the command or result displayed.
