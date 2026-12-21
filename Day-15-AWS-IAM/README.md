@@ -120,7 +120,60 @@ Least privilege means granting only the permissions needed to complete a task, a
 5. Test access with the intended identity.
 6. Review permissions regularly and remove access that is no longer needed.
 
-## 6. Practical session summary
+
+## 6. Practical Implementation :-
+
+<img width="1470" height="956" alt="Screenshot 2026-12-21 at 6 51 48 PM" src="https://github.com/user-attachments/assets/f75ca69e-005e-47de-8724-8b5c061a2d97" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-21 at 6 53 54 PM" src="https://github.com/user-attachments/assets/479f1921-04cd-4114-b88e-ef9710874a60" />
+
+<img width="2714" height="1404" alt="image" src="https://github.com/user-attachments/assets/b47c318b-02cb-45f8-bb07-eefe804ce2dd" />
+
+<img width="2703" height="1371" alt="image" src="https://github.com/user-attachments/assets/12b552ac-2a21-4d4d-9620-9ee048cc36cd" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-21 at 7 00 33 PM" src="https://github.com/user-attachments/assets/ce8c4bc3-63d6-4c6e-bb49-394257b93dd6" />
+
+<img width="2746" height="1307" alt="image" src="https://github.com/user-attachments/assets/5f56b668-2323-40e2-89e8-49c12e85d170" />
+
+<img width="2719" height="1026" alt="image" src="https://github.com/user-attachments/assets/b0fc24f4-5dd7-4491-9beb-610dd82d8e2d" />
+
+<img width="2738" height="1439" alt="image" src="https://github.com/user-attachments/assets/8b836f7a-af3c-4ee5-a351-2b1a1c558b32" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 00 04 PM" src="https://github.com/user-attachments/assets/f14e3f15-e61c-407e-bf08-0c158e68e5a2" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 00 32 PM" src="https://github.com/user-attachments/assets/7f9bde88-be14-4253-9299-317af8af36b0" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 03 59 PM" src="https://github.com/user-attachments/assets/465d21dc-2a77-4932-964a-4ab2f1aaee1d" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 05 20 PM" src="https://github.com/user-attachments/assets/6354aef1-0213-48ab-a99c-847ba8982279" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 08 25 PM" src="https://github.com/user-attachments/assets/7ee69b67-db02-4724-9aea-c67e361cb946" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 09 16 PM" src="https://github.com/user-attachments/assets/6209039c-439c-4053-9aa4-afe56d5732f7" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 09 31 PM" src="https://github.com/user-attachments/assets/f965228c-667a-4e01-ad3a-d000242e893a" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 20 58 PM" src="https://github.com/user-attachments/assets/7e7f073d-0d2c-47c2-a982-b812597ebac4" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 22 16 PM" src="https://github.com/user-attachments/assets/a9e10890-406f-4516-96cd-351289c28c21" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 26 28 PM" src="https://github.com/user-attachments/assets/fe359019-d640-4c3c-ab5e-aab80b919e76" />
+
+<img width="2623" height="1440" alt="image" src="https://github.com/user-attachments/assets/f66e62fd-477a-4c5e-8f6c-687cb6127145" />
+
+
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 27 45 PM" src="https://github.com/user-attachments/assets/f4e8af4d-cb9a-4f6a-ba9b-8bc3a87092f0" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 28 00 PM" src="https://github.com/user-attachments/assets/d3a474e6-3cfe-4230-92b9-2f6eac3b11a7" />
+
+
+
+
+
+
+
+## 7. Practical session summary
 
 | Order | Practical activity | What to verify |
 |---|---|---|
@@ -133,14 +186,14 @@ Least privilege means granting only the permissions needed to complete a task, a
 
 > **Lab safety:** Use only an AWS account you are authorized to use. Never commit passwords, access keys, secret keys or personal access tokens. Remove or blur account IDs, email addresses and personal details from screenshots before uploading them.
 
-## 7. Key takeaways
+## 8. Key takeaways
 - IAM controls access to AWS resources.
 - Users represent identities; groups organize users with common permissions.
 - Roles provide temporary permissions to trusted principals.
 - Policies define allowed and denied actions on resources.
 - Least privilege reduces unnecessary access and improves security.
 
-## 8. Useful AWS documentation
+## 9. Useful AWS documentation
 - [What is IAM? — AWS Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
 - [IAM users](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html)
 - [IAM user groups](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html)
