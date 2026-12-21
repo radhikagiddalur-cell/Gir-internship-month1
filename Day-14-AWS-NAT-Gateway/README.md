@@ -1,4 +1,258 @@
-# Day 14 · AWS NAT Gateway
+# Day 14 - AWS NAT Gateway
+
+**Name:** Giddalur Radhika   
+**ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Topic:** AWS NAT Gateway  
+**Practical:** VPC, Internet Gateway, subnets, route tables, NAT Gateway, Elastic IP and EC2 connectivity test
+
+
+## 1. Introduction
+
+A NAT Gateway (Network Address Translation Gateway) is an AWS service that allows resources in a private subnet to access the internet or other external services without allowing direct incoming internet connections to those resources.
+
+It helps private EC2 instances download updates, access external APIs, and communicate with internet services while keeping them inaccessible through direct public internet connections.
+
+## 2. What is a VPC?
+
+A Virtual Private Cloud (VPC) is a logically isolated virtual network in AWS where we can launch and manage AWS resources such as EC2 instances.
+
+It allows us to configure IP address ranges, subnets, route tables, and gateways according to our networking requirements.
+
+## 3. Public Subnet
+
+A public subnet is a subnet that has a route to an Internet Gateway through its associated route table.
+
+Resources in a public subnet can communicate with the internet when they have the required public IP address and security group and network ACL permissions.
+
+## 4. Private Subnet
+
+A private subnet is a subnet that does not have a direct route to an Internet Gateway.
+
+Resources inside a private subnet are not directly accessible from the public internet. They can use a NAT Gateway to initiate outbound internet connections.
+
+## 5. Internet Gateway (IGW)
+
+An Internet Gateway is an AWS component that allows communication between resources in a VPC and the public internet.
+
+It is attached to a VPC and is generally used by resources in public subnets.
+
+## 6. NAT Gateway
+
+A NAT Gateway allows instances in private subnets to initiate connections to the internet without exposing those instances to direct inbound internet connections.
+
+It is created in a public subnet and uses an Elastic IP address for internet communication.
+
+## 7. Elastic IP
+
+An Elastic IP is a static public IPv4 address provided by AWS. It can be associated with a NAT Gateway to provide a consistent public IP address for outbound communication.
+
+## 8. Route Tables
+
+A route table contains rules that determine where network traffic from a subnet should be directed.
+
+In this practical:
+
+- **Public Route Table:** Uses the Internet Gateway as the target for internet-bound traffic.
+- **Private Route Table:** Uses the NAT Gateway as the target for internet-bound traffic.
+
+## 9. Internet Gateway vs NAT Gateway
+
+| Internet Gateway | NAT Gateway |
+|---|---|
+| Allows communication between a VPC and the internet. | Allows private subnet resources to access the internet. |
+| Used by public subnets. | Used by private subnets. |
+| Attached to a VPC. | Created inside a public subnet. |
+| Supports inbound and outbound internet communication when routing and security rules allow it. | Provides outbound connectivity for private resources. |
+
+## 10. Practical Implementation :-
+
+### Step 1: Creating a VPC
+
+Opened the AWS VPC console and created a new Virtual Private Cloud (VPC). This VPC acts as the main network environment for the public and private resources.
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9c8f56e8-611c-416f-ac4f-ecaa42c60b75" />
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/98aafe26-b44e-4ec4-b1c6-b7f51d832f3c" />
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9250f19f-620d-4b2b-baf6-43370a8cdc2c" />
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d873c84c-1a76-4f83-b4d7-3514bc7b697c" />
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5989312f-3bed-4202-b8dc-e2670151d36f" />
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/0716e689-0a63-4e3a-ab39-211a9847c4dd" />
+
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/57780c01-0759-4b7b-8197-62cf5d814736" />
+
+
+
+
+
+
+
+
+### Step 2: Creating an Internet Gateway
+
+Created an Internet Gateway from the VPC console. It is required to establish internet connectivity for resources in the public subnet.
+
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/75eda539-15c2-4ed5-a4a8-998567cedff3" />
+
+
+### Step 3: Attaching Internet Gateway to VPC
+
+Attached the newly created Internet Gateway to the VPC so that the VPC could communicate with the internet through it.
+
+
+
+
+### Step 4: Creating a Public Subnet
+
+Created a public subnet inside the VPC. This subnet is intended to host resources that require direct internet connectivity.
+
+
+
+
+### Step 5: Creating a Private Subnet
+
+Created another subnet inside the same VPC to host resources that should not have direct internet access.
+
+
+
+
+### Step 6: Creating a Public Route Table
+
+Created a separate route table for the public subnet to control its network traffic.
+
+
+
+### Step 7: Configuring the Public Route Table
+
+Added a route with the Internet Gateway as the target to allow internet-bound traffic from the public subnet.
+
+
+
+### Step 8: Associating the Public Subnet
+
+Associated the public subnet with the public route table so that the subnet could use the configured Internet Gateway route.
+
+
+
+### Step 9: Creating a Private Route Table
+
+Created a separate route table for the private subnet. This route table is used to control traffic from private resources.
+
+
+
+
+### Step 10: Creating a NAT Gateway
+
+Created a NAT Gateway in the public subnet and allocated an Elastic IP address to it. The NAT Gateway provides outbound internet connectivity to resources in the private subnet.
+
+
+
+
+### Step 11: Configuring the Private Route Table
+
+Added a route in the private route table with the NAT Gateway as the target. This allows private subnet resources to send internet-bound traffic through the NAT Gateway.
+
+
+
+### Step 12: Associating the Private Subnet
+
+Associated the private subnet with the private route table so that the resources inside it could use the NAT Gateway route for outbound internet connectivity.
+
+
+
+### Step 13: Launching a Public EC2 Instance
+
+Created an EC2 instance inside the public subnet. This instance was used to verify public subnet connectivity and to connect to the private instance.
+
+
+
+### Step 14: Launching a Private EC2 Instance
+
+Created another EC2 instance inside the private subnet. This instance was configured to use the NAT Gateway for outbound internet connectivity.
+
+
+
+
+
+### Step 15: Connecting to the Public EC2 Instance
+
+Opened Git Bash and connected to the public EC2 instance using the PEM key. After successful connection, the Ubuntu terminal was displayed with the private IP address `10.0.0.124`.
+
+
+
+
+### Step 16: Testing Internet Connectivity from Public EC2
+
+Executed the `ping google.com` command from the public EC2 instance. The successful response confirmed that the public instance could access the internet.
+
+**Command:**
+```bash
+ping google.com
+```
+
+
+
+### Step 17: Preparing the PEM Key for Private EC2 Connection
+
+Opened another Git Bash terminal and used the following commands to view, create, and check the permissions of the PEM key file.
+
+**Commands:**
+```bash
+cat AWS.pem
+nano AWS.pem
+ls -l AWS.pem
+```
+
+The key content was copied into the file so it could be used to establish an SSH connection to the private EC2 instance.
+
+
+
+### Step 18: Connecting to the Private EC2 Instance
+
+Used the PEM key to establish an SSH connection to the private EC2 instance. After connecting successfully, the Ubuntu terminal displayed the private IP address `10.0.0.140`.
+
+
+
+
+### Step 19: Testing Internet Connectivity from Private EC2
+
+Executed the `ping google.com` command from the private EC2 instance. The successful response demonstrated that the private instance could access the internet through the NAT Gateway.
+
+**Command:**
+```bash
+ping google.com
+```
+
+
+
+
+## 11. How the Network Works
+
+The network configuration created during this practical can be understood as follows:
+
+**Public EC2 Instance:**
+
+Internet → Internet Gateway → Public Subnet → Public EC2 Instance
+
+**Private EC2 Instance:**
+
+Private EC2 Instance → Private Route Table → NAT Gateway → Internet Gateway → Internet
+
+The NAT Gateway allows the private EC2 instance to initiate outbound internet connections while preventing unsolicited inbound connections from the internet.
+
+## 12. Conclusion
+
+In this session, I learned how to configure AWS networking using a VPC, public and private subnets, Internet Gateway, NAT Gateway, Elastic IP, and route tables. I created separate public and private EC2 instances and tested their internet connectivity.
+
+The practical helped me understand how a NAT Gateway provides outbound internet access to private subnet resources while maintaining network isolation and improving security.
+
 
 ## Overview
 This practical demonstrates how resources in a private subnet can initiate outbound internet connections without having public IP addresses. The workflow creates a VPC, public and private subnets, an Internet Gateway, route tables, an Elastic IP, a NAT Gateway, and EC2 instances for connectivity testing.
@@ -8,10 +262,8 @@ This practical demonstrates how resources in a private subnet can initiate outbo
 - Configure appropriate routes.
 - Understand private-subnet connectivity.
 
-## Topics
-**NAT Gateway · Private subnet · Public subnet · Route tables · Elastic IP · VPC · Internet Gateway · EC2**
 
-## 1. Concepts
+##  Concepts
 - **VPC:** An isolated virtual network in AWS.
 - **Public subnet:** A subnet whose route table sends internet-bound traffic to an Internet Gateway. Instances also need public addressing and suitable security rules for direct internet communication.
 - **Private subnet:** A subnet without a direct route to an Internet Gateway.
@@ -20,7 +272,7 @@ This practical demonstrates how resources in a private subnet can initiate outbo
 - **Elastic IP:** A static public IPv4 address used by a public NAT Gateway.
 - **Route table:** Determines where subnet traffic is sent.
 
-## 2. Example network plan
+##  Example network plan
 
 | Resource | Example |
 |---|---|
@@ -39,7 +291,7 @@ Private EC2 → Private route table → NAT Gateway (public subnet)
 
 The NAT Gateway must be placed in the public subnet. That subnet must have a default route to the attached IGW.
 
-## 3. Create a VPC
+##  Create a VPC
 
 **AWS Console steps**
 1. Open VPC → Your VPCs → Create VPC.
@@ -57,7 +309,7 @@ Set the returned ID:
 VPC_ID=vpc-xxxxxxxxxxxxxxxxx
 ```
 
-## 4. Create public and private subnets
+##  Create public and private subnets
 
 **Console**
 1. VPC → Subnets → Create subnet.
@@ -78,7 +330,7 @@ PUBLIC_SUBNET_ID=subnet-xxxxxxxxxxxxxxxxx
 PRIVATE_SUBNET_ID=subnet-yyyyyyyyyyyyyyyyy
 ```
 
-## 5. Create and attach an Internet Gateway
+##  Create and attach an Internet Gateway
 
 **Console**
 1. VPC → Internet Gateways → Create internet gateway.
@@ -96,7 +348,7 @@ IGW_ID=igw-xxxxxxxxxxxxxxxxx
 aws ec2 attach-internet-gateway --internet-gateway-id "$IGW_ID" --vpc-id "$VPC_ID"
 ```
 
-## 6. Create the public route table
+##  Create the public route table
 
 **Console**
 1. VPC → Route Tables → Create route table.
@@ -117,7 +369,7 @@ aws ec2 create-route --route-table-id "$PUBLIC_RT_ID"   --destination-cidr-block
 aws ec2 associate-route-table --route-table-id "$PUBLIC_RT_ID"   --subnet-id "$PUBLIC_SUBNET_ID"
 ```
 
-## 7. Allocate an Elastic IP and create the NAT Gateway
+##  Allocate an Elastic IP and create the NAT Gateway
 
 **Console**
 1. VPC → Elastic IPs → Allocate Elastic IP address.
@@ -143,7 +395,7 @@ aws ec2 describe-nat-gateways --nat-gateway-ids "$NAT_GW_ID"   --query 'NatGatew
 ```
 Continue when the state is `available`.
 
-## 8. Create the private route table and route it through NAT
+##  Create the private route table and route it through NAT
 
 **Console**
 1. VPC → Route Tables → Create route table.
@@ -164,7 +416,7 @@ aws ec2 create-route --route-table-id "$PRIVATE_RT_ID"   --destination-cidr-bloc
 aws ec2 associate-route-table --route-table-id "$PRIVATE_RT_ID"   --subnet-id "$PRIVATE_SUBNET_ID"
 ```
 
-## 9. Launch EC2 in the private subnet
+##  Launch EC2 in the private subnet
 
 1. Open EC2 → Instances → Launch instances.
 2. Select the Linux AMI and instance type required by the trainer.
@@ -176,7 +428,7 @@ aws ec2 associate-route-table --route-table-id "$PRIVATE_RT_ID"   --subnet-id "$
 
 A public EC2 instance in the public subnet is optional for a separate bastion/test role. Restrict SSH access to a trusted source IP; do not expose SSH to everyone.
 
-## 10. Test outbound internet from the private EC2
+##  Test outbound internet from the private EC2
 
 Connect to the private instance using Session Manager or the trainer-approved private access method. Run these commands **inside the private EC2 terminal**:
 
@@ -194,7 +446,7 @@ Older Amazon Linux releases may use `yum`.
 
 A successful HTTP response from `curl` confirms outbound internet access. The private instance does not need a public IP address.
 
-## 11. Verify the setup
+##  Verify the setup
 
 - IGW is attached to the correct VPC.
 - Public subnet is associated with the public route table.
@@ -205,7 +457,7 @@ A successful HTTP response from `curl` confirms outbound internet access. The pr
 - Private EC2 has no public IPv4 address.
 - DNS lookup and outbound HTTPS test succeed from the private EC2.
 
-## 12. Troubleshooting
+##  Troubleshooting
 
 | Issue | Check |
 |---|---|
@@ -216,13 +468,11 @@ A successful HTTP response from `curl` confirms outbound internet access. The pr
 | `curl` times out | Routes, security-group egress, network ACLs and NAT state |
 | Session Manager unavailable | SSM Agent, instance profile and endpoint connectivity |
 
-## 13. Cost and cleanup
+##  Cost and cleanup
 
 NAT Gateways incur charges for provisioned time and data processed. Elastic IP charges may also apply. After the lab, follow the trainer's cleanup instructions. When resources are no longer needed: terminate lab EC2 instances, delete the NAT Gateway and wait for deletion, release its Elastic IP, disassociate and delete custom route tables, detach and delete the IGW, delete subnets, and finally delete the VPC. Do not delete shared workshop resources.
 
-## 14. Practical screenshots
-
-Upload your 50 practical screenshots manually into the `screenshots/` folder in the order demonstrated in class. Use descriptive names, for example:
+##  Practical screenshots
 
 ```text
 01-create-vpc.png
@@ -247,20 +497,8 @@ Upload your 50 practical screenshots manually into the `screenshots/` folder in 
 20-test-internet-with-curl.png
 ```
 
-Continue the numbering through `50` according to your actual screenshots. Add each image to this README with its exact filename. Example:
-
-```markdown
-### Step 1 — Create the VPC
-![Create VPC](screenshots/01-create-vpc.png)
-```
-
-Only describe what the screenshot actually shows.
-
-## 15. What I learned
+##  What I learned
 
 I learned how to create a VPC with public and private subnets, attach an Internet Gateway, and configure route tables. I understood that a public NAT Gateway is created in a public subnet and uses an Elastic IP. By routing private-subnet traffic through the NAT Gateway, a private EC2 instance can initiate outbound internet connections without having a public IP address.
 
 ---
-**Day:** 14  
-**Topic:** AWS NAT Gateway  
-**Practical:** VPC, Internet Gateway, subnets, route tables, NAT Gateway, Elastic IP and EC2 connectivity test
