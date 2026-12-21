@@ -74,96 +74,114 @@ Opened the AWS VPC console and created a new Virtual Private Cloud (VPC). This V
 
 <img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9c8f56e8-611c-416f-ac4f-ecaa42c60b75" />
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/98aafe26-b44e-4ec4-b1c6-b7f51d832f3c" />
+<img width="904" height="404" alt="image" src="https://github.com/user-attachments/assets/3cfcde50-ec25-4e05-9c91-5ee5e44c4787" />
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9250f19f-620d-4b2b-baf6-43370a8cdc2c" />
+<img width="904" height="434" alt="image" src="https://github.com/user-attachments/assets/deaa0456-f325-4f13-ab55-975256394943" />
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d873c84c-1a76-4f83-b4d7-3514bc7b697c" />
+<img width="904" height="510" alt="image" src="https://github.com/user-attachments/assets/f887b454-c7ba-45a3-ba8e-c5ff53096966" />
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5989312f-3bed-4202-b8dc-e2670151d36f" />
+<img width="904" height="368" alt="image" src="https://github.com/user-attachments/assets/a426120b-6167-44e2-aea0-4e0cde9b7897" />
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/0716e689-0a63-4e3a-ab39-211a9847c4dd" />
+<img width="904" height="564" alt="image" src="https://github.com/user-attachments/assets/83e3e087-7cd6-4934-98e3-cb1cc16ec677" />
 
-
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/57780c01-0759-4b7b-8197-62cf5d814736" />
-
-
-
-
-
-
+<img width="904" height="456" alt="image" src="https://github.com/user-attachments/assets/ed56b2c6-9f47-4d80-9806-b005eb4017c3" />
 
 
 ### Step 2: Creating an Internet Gateway
 
 Created an Internet Gateway from the VPC console. It is required to establish internet connectivity for resources in the public subnet.
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/7815ed34-aec9-4004-8e97-a44affeaddad" />
 
-<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/75eda539-15c2-4ed5-a4a8-998567cedff3" />
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/2b7eea54-04b2-4d08-967e-4cf9a1a4e042" />
 
 
 ### Step 3: Attaching Internet Gateway to VPC
 
 Attached the newly created Internet Gateway to the VPC so that the VPC could communicate with the internet through it.
 
+<img width="904" height="296" alt="image" src="https://github.com/user-attachments/assets/88ae3634-833a-4503-be60-1050ecfd70ea" />
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/07aad7b9-e200-46ba-a488-ead5d40eb204" />
 
 
 ### Step 4: Creating a Public Subnet
 
 Created a public subnet inside the VPC. This subnet is intended to host resources that require direct internet connectivity.
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/cf5b44f5-77bb-4837-ae29-d03afcc1e4b7" />
 
+<img width="904" height="458" alt="image" src="https://github.com/user-attachments/assets/62cdf8ac-4f00-4807-9c05-3ad8a14a1b8c" />
 
 
 ### Step 5: Creating a Private Subnet
 
 Created another subnet inside the same VPC to host resources that should not have direct internet access.
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/f9861494-aba2-46c5-b7cd-ebec255ae1eb" />
 
+<img width="904" height="282" alt="image" src="https://github.com/user-attachments/assets/b466ae84-b07a-4d48-a79e-e3c1fd24c32c" />
 
 
 ### Step 6: Creating a Public Route Table
 
 Created a separate route table for the public subnet to control its network traffic.
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/9888ba9e-710c-461b-a884-2a074dc1058c" />
 
+<img width="904" height="354" alt="image" src="https://github.com/user-attachments/assets/fbf0a750-31c7-4727-b143-2da5f7069a32" />
 
 ### Step 7: Configuring the Public Route Table
 
 Added a route with the Internet Gateway as the target to allow internet-bound traffic from the public subnet.
 
+<img width="904" height="384" alt="image" src="https://github.com/user-attachments/assets/d6ebb920-910c-4324-ae0a-a5c9ea460fc1" />
 
+<img width="904" height="436" alt="image" src="https://github.com/user-attachments/assets/47b10adb-9280-41e0-8bef-079ebac636c5" />
 
 ### Step 8: Associating the Public Subnet
 
 Associated the public subnet with the public route table so that the subnet could use the configured Internet Gateway route.
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/885bfb96-b466-4600-9b42-f8193cfe692e" />
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5dcc76e2-f414-4d57-85ae-cec747214e5b" />
 
 ### Step 9: Creating a Private Route Table
 
 Created a separate route table for the private subnet. This route table is used to control traffic from private resources.
 
+<img width="904" height="380" alt="image" src="https://github.com/user-attachments/assets/2edba6a4-7c04-4494-bf22-392c1f15700f" />
 
+<img width="904" height="428" alt="image" src="https://github.com/user-attachments/assets/497c5097-8685-4321-800e-aafd75b9415f" />
 
+<img width="904" height="300" alt="image" src="https://github.com/user-attachments/assets/74a9ca26-99e2-4031-9fc2-f83a2a160d9e" />
 
 ### Step 10: Creating a NAT Gateway
 
 Created a NAT Gateway in the public subnet and allocated an Elastic IP address to it. The NAT Gateway provides outbound internet connectivity to resources in the private subnet.
 
+<img width="904" height="294" alt="image" src="https://github.com/user-attachments/assets/1ba718ab-1659-4ef4-a61a-28205870ac61" />
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/32dc9b28-b850-44e9-90b7-4f4db8d7045d" />
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/09440ba7-7aa9-4c43-a1c8-20c0b404efbb" />
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/bd1f7225-3a9b-4d94-b1af-464fe4516e17" />
 
 
 ### Step 11: Configuring the Private Route Table
 
 Added a route in the private route table with the NAT Gateway as the target. This allows private subnet resources to send internet-bound traffic through the NAT Gateway.
 
-
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/046bc65a-8dc0-486c-b5d5-2b90a7990680" />
 
 ### Step 12: Associating the Private Subnet
 
 Associated the private subnet with the private route table so that the resources inside it could use the NAT Gateway route for outbound internet connectivity.
+
+<img width="904" height="398" alt="image" src="https://github.com/user-attachments/assets/66ee76ec-fe80-417b-99f8-8360995fc810" />
+
 
 
 
@@ -171,26 +189,41 @@ Associated the private subnet with the private route table so that the resources
 
 Created an EC2 instance inside the public subnet. This instance was used to verify public subnet connectivity and to connect to the private instance.
 
+<img width="904" height="330" alt="image" src="https://github.com/user-attachments/assets/d7960687-3236-4635-a7f8-800e673b4619" />
+
+<img width="904" height="366" alt="image" src="https://github.com/user-attachments/assets/88a218e7-c109-464f-843a-9f9d46b89cb1" />
+
+<img width="904" height="532" alt="image" src="https://github.com/user-attachments/assets/aaeadd5b-1471-456d-bb4b-ac83ecd0c475" />
+
+<img width="904" height="456" alt="image" src="https://github.com/user-attachments/assets/c4d728e3-4284-46c0-b716-d8838b29eb5d" />
+
+<img width="904" height="480" alt="image" src="https://github.com/user-attachments/assets/eabcb2bf-6114-469d-8ada-aca0f3995821" />
 
 
 ### Step 14: Launching a Private EC2 Instance
 
 Created another EC2 instance inside the private subnet. This instance was configured to use the NAT Gateway for outbound internet connectivity.
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/0e0c6e80-c94a-4d13-b50f-f0afc0858e82" />
 
 
+<img width="904" height="422" alt="image" src="https://github.com/user-attachments/assets/b090e30f-2c90-4d35-a3f1-51f83ffbc2fc" />
 
 
 ### Step 15: Connecting to the Public EC2 Instance
 
 Opened Git Bash and connected to the public EC2 instance using the PEM key. After successful connection, the Ubuntu terminal was displayed with the private IP address `10.0.0.124`.
 
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/54c63ccb-776c-4bc6-96fb-7b2236405413" />
 
 
 
 ### Step 16: Testing Internet Connectivity from Public EC2
 
 Executed the `ping google.com` command from the public EC2 instance. The successful response confirmed that the public instance could access the internet.
+
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/5543dfc2-2ac5-4dc8-b914-cb9d872cae32" />
 
 **Command:**
 ```bash
@@ -202,6 +235,8 @@ ping google.com
 ### Step 17: Preparing the PEM Key for Private EC2 Connection
 
 Opened another Git Bash terminal and used the following commands to view, create, and check the permissions of the PEM key file.
+
+<img width="904" height="588" alt="image" src="https://github.com/user-attachments/assets/d1a77785-e1b9-4804-a1f1-5543fccf22e2" />
 
 **Commands:**
 ```bash
@@ -218,6 +253,7 @@ The key content was copied into the file so it could be used to establish an SSH
 
 Used the PEM key to establish an SSH connection to the private EC2 instance. After connecting successfully, the Ubuntu terminal displayed the private IP address `10.0.0.140`.
 
+<img width="904" height="510" alt="image" src="https://github.com/user-attachments/assets/cd49c348-f4cb-43db-b05c-edcd7c38bb03" />
 
 
 
@@ -229,8 +265,7 @@ Executed the `ping google.com` command from the private EC2 instance. The succes
 ```bash
 ping google.com
 ```
-
-
+<img width="1470" height="757" alt="Screenshot 2026-12-17 at 8 05 41 PM" src="https://github.com/user-attachments/assets/4a8f0daf-0cf5-4851-a7c6-85feb2f7bd15" />
 
 
 ## 11. How the Network Works
