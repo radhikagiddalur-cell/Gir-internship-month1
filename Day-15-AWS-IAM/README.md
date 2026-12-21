@@ -159,6 +159,9 @@ Least privilege means granting only the permissions needed to complete a task, a
 
 <img width="1470" height="956" alt="Screenshot 2026-12-20 at 12 26 28 PM" src="https://github.com/user-attachments/assets/fe359019-d640-4c3c-ab5e-aab80b919e76" />
 
+<img width="1470" height="956" alt="Screenshot 2026-12-18 at 7 00 44 AM" src="https://github.com/user-attachments/assets/9d3eebb8-450f-4eca-99ac-137e7425a8b8" />
+
+
 <img width="2623" height="1440" alt="image" src="https://github.com/user-attachments/assets/f66e62fd-477a-4c5e-8f6c-687cb6127145" />
 
 
