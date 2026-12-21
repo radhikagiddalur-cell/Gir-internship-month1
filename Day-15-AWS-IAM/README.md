@@ -4,7 +4,7 @@
 Student ID: STU-00059  
 Internship: DevSecOps  
 Organization: GIR Technologies  
-Date: 14 December 2026**
+Date: 14 December 2026**  
 **Focus:** Identity management and permission-based access to AWS resources
 
 ## Overview
