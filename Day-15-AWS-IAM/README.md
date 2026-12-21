@@ -1,12 +1,16 @@
 # Day 15 · AWS IAM (Identity and Access Management)
 
-**Track:** AWS Networking & Security  
+**Name: Giddalur Radhika  
+Student ID: STU-00059  
+Internship: DevSecOps  
+Organization: GIR Technologies  
+Date: 14 December 2026**
 **Focus:** Identity management and permission-based access to AWS resources
 
 ## Overview
 In this session, the trainer explained AWS IAM concepts and demonstrated their practical implementation. IAM helps control **who can access AWS resources and which actions they can perform**.
 
-## By the end of this day you can
+## By the end of this class, I learnt:
 - Create IAM users and groups.
 - Understand IAM roles and policies.
 - Apply the principle of least privilege.
@@ -146,4 +150,3 @@ Least privilege means granting only the permissions needed to complete a task, a
 
 ---
 
-**Day 15 completed — AWS IAM: Users, Groups, Roles, Policies and Least Privilege.**
