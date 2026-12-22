@@ -1,6 +1,12 @@
 # Day 16 · AWS IAM Assume Role (Same Account)
 
-## AWS Networking & Security
+**Name: Giddalur Radhika
+Student ID: STU-00059
+Internship: DevSecOps
+Organization: GIR Technologies
+Date: 14 December 2026**
+## Topics:-**IAM roles · Trust policies · Permission policies · AWS STS · sts:AssumeRole · Temporary credentials**
+
 
 ## Overview
 Learn how an IAM user in an AWS account can assume an IAM role in the same account and receive temporary credentials through AWS Security Token Service (AWS STS). The practical covers role creation, trust policies, user permissions, `sts:AssumeRole`, and verification of the assumed-role identity.
@@ -11,8 +17,6 @@ Learn how an IAM user in an AWS account can assume an IAM role in the same accou
 - Obtain temporary credentials using AWS STS.
 - Verify the assumed role identity.
 
-## Topics
-**IAM roles · Trust policies · Permission policies · AWS STS · sts:AssumeRole · Temporary credentials**
 
 ## 1. Core concepts
 
