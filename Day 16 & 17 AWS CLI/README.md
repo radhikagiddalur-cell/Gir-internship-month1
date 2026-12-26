@@ -17,6 +17,13 @@ Learn how an IAM user in an AWS account can assume an IAM role in the same accou
 - Obtain temporary credentials using AWS STS.
 - Verify the assumed role identity.
 
+## Introduction
+
+AWS provides two ways to interact with its services:
+
+- **GUI (Graphical User Interface):** Allows users to interact with a computer using graphical elements such as icons, buttons, menus, and windows.
+- **CLI (Command Line Interface):** Allows users to interact with a computer by typing text-based commands into a terminal or command prompt.
+
 
 ## 1. Core concepts
 
@@ -53,14 +60,54 @@ For same-account role assumption, the user must be allowed to call `sts:AssumeRo
 
 ## 3. Practical implementation using AWS Console
 
+## 1. Installing AWS CLI
+
+1. If you are using Mac, select Mac OS on the AWS CLI download page.
+2. Select the **MSI installer** and download it.
+3. Open the downloaded file and complete the installation.
+
 <img width="1470" height="956" alt="Screenshot 2026-12-26 at 10 40 50 AM" src="https://github.com/user-attachments/assets/cd490205-67d4-4ca7-99cb-2299097835e9" />
 <img width="1470" height="956" alt="Screenshot 2026-12-26 at 10 41 02 AM" src="https://github.com/user-attachments/assets/d6af85d7-ea29-4ef2-a888-c7c62dc9ac35" />
 <img width="1470" height="956" alt="Screenshot 2026-12-26 at 10 42 06 AM" src="https://github.com/user-attachments/assets/0b283ffc-252c-4e73-851c-f984a9680384" />
+
+## 2. Creating an IAM User Group
+
+1. Search for **IAM** in the AWS Console and open it.
+2. Select **User groups** and choose **Create group**.
+3. Enter a group name.
+4. Attach the **AmazonS3FullAccess** permission policy and create the group.
+5. Confirm that the user group has been created.
+
+
+
+
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 29 59 PM" src="https://github.com/user-attachments/assets/2982a1e1-6a16-4c8a-869f-b1d54ec43910" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 30 29 PM" src="https://github.com/user-attachments/assets/37b5d058-e351-4de1-b79d-005e319e66b7" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 31 21 PM" src="https://github.com/user-attachments/assets/b82c252b-768f-466a-8ddd-0ee6e98ff818" />
+
+
+
+
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 32 05 PM" src="https://github.com/user-attachments/assets/437c00c8-e21e-4127-9d5e-ec21448000e0" />
+
+## 3. Creating an IAM User
+
+1. Start creating a new IAM user.
+2. Enter the user name and configure console credentials.
+3. Add the user to the group created above.
+4. Review the details and create the user.
+5. Save the console sign-in details securely and download the CSV file if offered.
+6. Open a new tab and sign in using the new user's credentials.
+7. Change the temporary password.
+8. Confirm that the user account is ready.
+
+
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 32 33 PM" src="https://github.com/user-attachments/assets/03001c62-1ef6-4ffe-8e4d-c875cc586e82" />
+
+
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 32 48 PM" src="https://github.com/user-attachments/assets/8957b8db-72d9-42d2-ae9a-47fb947fea16" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 33 03 PM" src="https://github.com/user-attachments/assets/40b73b89-52dd-4709-b67f-7e2e0fbe2cd8" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 33 18 PM" src="https://github.com/user-attachments/assets/512b4e0f-badd-498e-bece-1bb9fc3fc1ed" />
@@ -69,21 +116,123 @@ For same-account role assumption, the user must be allowed to call `sts:AssumeRo
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 35 54 PM" src="https://github.com/user-attachments/assets/fac9f9ac-26f6-46d7-acda-5fe7e28eea8e" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 37 13 PM" src="https://github.com/user-attachments/assets/5015a601-a098-41f6-ac9c-fed681693f56" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 37 20 PM" src="https://github.com/user-attachments/assets/68c0543b-440c-4687-bcc7-9e3502c19881" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 38 13 PM" src="https://github.com/user-attachments/assets/f97fa39e-a553-42ec-b13d-b1caddc16ba5" />
+
+
+
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 38 28 PM" src="https://github.com/user-attachments/assets/e4f45e7a-2046-4966-ab62-9776d9211239" />
+
+## 4. Creating an S3 Bucket Using the GUI
+
+1. Sign in to the newly created user account.
+2. Open Amazon S3 and choose **Create bucket**.
+3. Enter a Account Regional Namespace bucket name and create the bucket.
+4. Confirm that the bucket appears in the bucket list.
+
+
+
+
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 38 40 PM" src="https://github.com/user-attachments/assets/9153ebaa-c0fa-410c-a392-af10d762a3cb" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 39 44 PM" src="https://github.com/user-attachments/assets/bbf1c1be-ac33-4026-995e-5266553e3f60" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 40 31 PM" src="https://github.com/user-attachments/assets/a90f71af-1acb-4710-a06d-f08dd8910e1c" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 40 37 PM" src="https://github.com/user-attachments/assets/0c52bd24-8c64-4d0f-a1ec-7ffba918ff4b" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 41 13 PM" src="https://github.com/user-attachments/assets/0d0d0a4c-a9e8-4c7c-bd91-824832e081ed" />
+
+
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 41 34 PM" src="https://github.com/user-attachments/assets/7e249d4c-ed31-45e4-acb2-ecfbdf8b2323" />
+
+## 5. Creating an Access Key
+
+1. Open the IAM user and go to **Security credentials**.
+2. Select **Create access key**.
+3. Choose the **CLI** use case.
+4. Continue and create the access key.
+5. Copy the access key and secret access key and store them securely.
+
+
+
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 6 37 41 PM" src="https://github.com/user-attachments/assets/e6c2f84c-6353-4e50-b4d4-971c5ae9bf7b" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 6 37 59 PM" src="https://github.com/user-attachments/assets/e3b74c51-9d61-4fe9-804f-868cc9913fd2" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 6 38 14 PM" src="https://github.com/user-attachments/assets/70e8876a-46f6-4d27-9b81-37ef539699d1" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 6 39 25 PM" src="https://github.com/user-attachments/assets/bc04a3f6-3d6d-45e7-9d9d-c1620ba01c9d" />
+
+
+## 6. Configure AWS CLI
+
+Open Git Bash or a terminal and run:
+
+```bash
+aws configure
+```
+
+Enter the following when prompted:
+
+- AWS Access Key ID
+- AWS Secret Access Key
+- Default region name
+- Default output format: `json`
+
 <img width="1047" height="348" alt="Screenshot 2026-12-22 at 6 52 38 PM" src="https://github.com/user-attachments/assets/aed0a451-4937-41cd-9547-a73e2c0c7198" />
+
+### Verify the configuration
+
+```bash
+aws sts get-caller-identity
+```
+
+This command displays the AWS account and identity associated with the configured credentials.
+
+## Check buckets
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 00 13 PM" src="https://github.com/user-attachments/assets/9696fe03-f005-4d53-b059-2e5cc5302b50" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 01 48 PM" src="https://github.com/user-attachments/assets/4d95337c-a1c3-439d-aef4-3c9d259abe81" />
+
+## 7. List S3 Buckets
+
+```bash
+aws s3 ls
+```
+This command lists the S3 buckets available to the configured AWS identity.
+
+
+
+<img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 41 20 PM" src="https://github.com/user-attachments/assets/7b7f5bf3-6aeb-46d4-9111-fc49839c7d77" />
+
+
+## 8. Create an S3 Bucket Using CLI
+
+
+```bash
+aws s3api create-bucket --bucket s3-demo-bucket-21-12 --region us-east-1
+```
+
+
+```bash
+aws s3api create-bucket \
+  --bucket YOUR-UNIQUE-BUCKET-NAME \
+  --region us-east-1 \
+  --create-bucket-configuration LocationConstraint=us-east-1
+```
+
+
+## 9. View and Change Bucket Ownership Controls
+
+View the current ownership controls:
+
+```bash
+aws s3api get-bucket-ownership-controls --bucket s3-demo-bucket-25-12
+```
+
+Set Object Writer ownership:
+
+```bash
+aws s3api put-bucket-ownership-controls \
+  --bucket s3-demo-bucket-25-12 \
+  --ownership-controls 'Rules=[{ObjectOwnership=ObjectWriter}]'
+```
+
+Verify the result in the AWS Console.
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 09 48 PM" src="https://github.com/user-attachments/assets/a2700f24-4671-49dd-8ffe-b19ea75643c7" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 10 05 PM" src="https://github.com/user-attachments/assets/02fff0a4-9b6a-4569-88d7-6aff339937d5" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 14 18 PM" src="https://github.com/user-attachments/assets/a01f4540-ea5e-467e-a6e0-82813a3d1977" />
@@ -96,7 +245,7 @@ For same-account role assumption, the user must be allowed to call `sts:AssumeRo
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 39 48 PM" src="https://github.com/user-attachments/assets/8992b0d5-f5e9-4468-9d5c-fca6b2744227" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 40 24 PM" src="https://github.com/user-attachments/assets/e5178115-eda7-4f02-88bf-f616d3d2e1cf" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 40 39 PM" src="https://github.com/user-attachments/assets/84f6f43a-b2b7-4175-8177-ac7dbbf422a0" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 41 20 PM" src="https://github.com/user-attachments/assets/7b7f5bf3-6aeb-46d4-9111-fc49839c7d77" />
+
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 41 35 PM" src="https://github.com/user-attachments/assets/00bf216b-7662-490a-9468-37ec494add96" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 41 44 PM" src="https://github.com/user-attachments/assets/85421a52-e578-4e02-afbc-05ae0856a2e1" />
 <img width="1470" height="956" alt="Screenshot 2026-12-22 at 7 42 18 PM" src="https://github.com/user-attachments/assets/99f39845-317d-4eb0-8b6e-efe9e899a2fd" />
