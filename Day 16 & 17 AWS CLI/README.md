@@ -1,10 +1,10 @@
-# Day 16 · AWS IAM Assume Role (Same Account)
+# Day 16 & 17 - AWS IAM Assume Role 
 
-**Name: Giddalur Radhika
-Student ID: STU-00059
-Internship: DevSecOps
-Organization: GIR Technologies
-Date: 14 December 2026**
+**Name: Giddalur Radhika  
+Student ID: STU-00059  
+Internship: DevSecOps  
+Organization: GIR Technologies  
+Date: 14 December 2026**  
 ## Topics:-**IAM roles · Trust policies · Permission policies · AWS STS · sts:AssumeRole · Temporary credentials**
 
 
