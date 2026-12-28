@@ -1,519 +1,1187 @@
-# Day 19 · Jenkins Installation & Setup
 
-**Name:** Gangula Aashritha  
-**Student ID:** [Enter your correct Student ID]  
+# Day 19 – Jenkins Installation, Configuration and Setup
+
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
 **Internship:** DevSecOps  
 **Organization:** GIR Technologies  
+**Topic:** Jenkins Installation, Configuration and Setup
 
 ---
 
 ## 1. Introduction
 
-In this session, we learned how to install and configure Jenkins on an Ubuntu-based AWS EC2 instance.
+Jenkins is an open-source automation server widely used in DevSecOps and software development. It helps automate repetitive activities such as building applications, running tests, performing code analysis and deploying software.
 
-Jenkins is an automation server used to automate repeated software development tasks. It helps teams build, test and deliver applications more efficiently.
+Jenkins supports Continuous Integration (CI) and Continuous Delivery/Deployment (CD). It allows developers to automate software workflows instead of performing every activity manually.
 
-In this practical, we prepared an EC2 instance, installed Java and Jenkins, started the Jenkins service, opened the Jenkins dashboard in a browser and completed the initial setup.
+Jenkins provides a web-based dashboard through which users can:
 
-## 2. What is Jenkins?
+- Create and manage automation jobs.
+- Configure build environments.
+- Connect source code repositories.
+- Install and manage plugins.
+- Monitor build execution.
+- View console output and build history.
+- Configure automated pipelines.
 
-Jenkins is an open-source automation server. It is commonly used in Continuous Integration and Continuous Delivery (CI/CD).
+In this practical session, Jenkins was installed on an AWS EC2 Ubuntu instance. The initial configuration was completed, a pipeline job was created and executed, and the Pipeline Stage View plugin was installed to visualize the pipeline stages.
 
-In simple words, Jenkins can automatically perform tasks such as:
+## 2. Objectives
 
-- Downloading source code from a Git repository.
-- Building an application.
-- Running test cases.
-- Creating application packages.
-- Supporting deployment workflows.
+The main objectives of this practical session were:
 
-## 3. What is CI/CD?
+1. Understand Jenkins and its role in DevSecOps.
+2. Launch an Ubuntu EC2 instance on AWS.
+3. Connect to the EC2 instance using SSH.
+4. Install and verify Java.
+5. Configure the Jenkins package repository.
+6. Install and start the Jenkins service.
+7. Access Jenkins through a web browser.
+8. Complete the initial administrator configuration.
+9. Explore the Jenkins dashboard.
+10. Create and execute a basic pipeline job.
+11. Verify the build through console output.
+12. Install and explore the Pipeline Stage View plugin.
 
-- **Continuous Integration (CI):** Developers regularly combine code changes into a shared repository. Automated builds and tests help identify problems early.
-- **Continuous Delivery/Deployment (CD):** After the application is built and tested, the delivery process can be automated so that the application is ready for release or deployment.
+## 3. What is Jenkins?
 
-## 4. Jenkins Architecture – Basic Components
+Jenkins is an automation server that helps software teams automate different stages of the software development lifecycle.
 
-- **Jenkins Controller:** The main Jenkins service. It provides the dashboard, stores job configuration and coordinates work.
-- **Agent/Node:** A machine that can execute tasks assigned by the controller.
-- **Job/Project:** A task configured in Jenkins.
-- **Build:** One execution of a job.
-- **Plugin:** An extension that adds functionality to Jenkins.
+For example, when developers update application code, Jenkins can be configured to retrieve the source code, build the application, execute tests and prepare it for deployment.
 
-## 5. Requirements
+### 3.1 Important Features of Jenkins
 
-For this practical, the following were required:
+- **Open Source:** Jenkins is freely available and supported by a large community.
+- **Automation:** Automates repetitive software development tasks.
+- **Plugin Support:** Provides integrations with many development tools.
+- **Pipeline Support:** Organizes multiple activities into a single workflow.
+- **Build Monitoring:** Displays build history and execution results.
+- **Integration:** Connects with tools such as Git, Maven, Docker and SonarQube.
+- **Extensibility:** Can be customized according to project requirements.
 
-- An AWS account with permission to create and manage an EC2 instance.
-- An Ubuntu EC2 instance.
-- SSH access to the instance.
-- Java 21 or a later Java version supported by the installed Jenkins release.
-- An internet connection.
-- A web browser to open the Jenkins dashboard.
+## 4. Installation Requirements
 
-> **Note:** The commands below are for Ubuntu. The screenshots in the `Images` folder should be your own screenshots from the practical. Replace each screenshot placeholder with the matching image.
+Before installing Jenkins, the following requirements should be available.
+
+| Requirement | Purpose |
+|---|---|
+| Ubuntu Server | Operating system used for the Jenkins server |
+| AWS EC2 | Provides the cloud-based virtual machine |
+| Java 21 or later supported version | Runtime environment for Jenkins |
+| Internet connectivity | Downloads Jenkins packages and plugins |
+| SSH access | Connects to the EC2 instance |
+| Web browser | Opens the Jenkins dashboard |
+| Port 8080 | Default Jenkins web access port |
+| Sufficient storage and memory | Supports Jenkins and its build activities |
+
+**Note:** Jenkins requires a compatible Java version. Check the official Java support policy before selecting a runtime for a particular Jenkins release.
+
+## 5. Java Runtime Environment
+
+Jenkins is a Java-based application and requires Java to run.
+
+Java provides the runtime environment in which the Jenkins server executes. The Java version used to run Jenkins must be supported by the installed Jenkins release.
+
+### Importance of Java
+
+- Provides the runtime environment for Jenkins.
+- Allows Jenkins services to start and operate.
+- Supports Jenkins core components and plugins.
+- Helps maintain compatibility with the Jenkins release.
+
+The Java runtime used by the Jenkins server is different from the JDK that a project may require to compile its application.
+
+## 6. Jenkins Installation Methods
+
+Jenkins can be installed in different environments.
+
+### 6.1 Local Installation
+
+Jenkins can be installed directly on a personal computer. This is useful for learning Jenkins and practising basic automation.
+
+### 6.2 Server-Based Installation
+
+Jenkins can be installed on a dedicated Linux or Windows server. This provides a centralized environment for managing automation jobs.
+
+### 6.3 Cloud-Based Installation
+
+Jenkins can be hosted on cloud platforms such as AWS EC2. This allows users to access the Jenkins server remotely through a browser.
+
+In this practical session, AWS EC2 was used to host Jenkins.
+
+## 7. Jenkins Architecture
+
+Jenkins commonly uses a controller-agent architecture.
+
+### Jenkins Controller
+
+The controller is responsible for:
+
+- Managing Jenkins configuration.
+- Scheduling jobs.
+- Managing users and permissions.
+- Maintaining build information.
+- Coordinating agents.
+
+### Jenkins Agent
+
+An agent is a machine or execution environment that performs assigned build tasks.
+
+Agents can execute activities such as:
+
+- Checking out source code.
+- Compiling applications.
+- Running automated tests.
+- Building container images.
+
+For this introductory practical, Jenkins was installed on a single EC2 instance and the basic pipeline was executed in the configured Jenkins environment.
+
+## 8. Jenkins Dashboard
+
+The Jenkins dashboard is the main web interface used to manage Jenkins.
+
+Important dashboard components include:
+
+| Component | Description |
+|---|---|
+| New Item | Creates a new Jenkins job |
+| Build Queue | Displays jobs waiting for execution |
+| Build Executor Status | Displays executor activity |
+| Manage Jenkins | Opens administration and configuration settings |
+| Jobs | Displays the available Jenkins jobs |
+| Build History | Shows previous job executions |
+
+The dashboard provides a centralized view of Jenkins activities.
+
+## 9. Jenkins Jobs
+
+A Jenkins job is a configured automation task that Jenkins can execute.
+
+Common job types include:
+
+| Job Type | Description |
+|---|---|
+| Freestyle Project | Used to configure individual build and automation tasks |
+| Pipeline | Defines a sequence of automation stages |
+| Multibranch Pipeline | Discovers and manages pipelines from multiple repository branches |
+
+A job can be started manually or automatically through configured triggers.
+
+Jenkins records the execution result and provides console output for troubleshooting.
+
+## 10. Jenkins Plugins
+
+Plugins extend Jenkins functionality and help integrate it with external tools.
+
+Common plugins include:
+
+| Plugin | Purpose |
+|---|---|
+| Git Plugin | Connects Jenkins with Git repositories |
+| GitHub Plugin | Supports GitHub-related integration |
+| Pipeline Plugin | Provides pipeline creation and execution features |
+| Maven Integration Plugin | Supports Maven build activities |
+| Docker Pipeline Plugin | Supports Docker operations in pipelines |
+| SonarQube Scanner Plugin | Supports SonarQube code-quality integration |
+| Pipeline Stage View | Displays pipeline stages and their results |
+
+Plugins can be installed and managed through the Jenkins administration interface.
+
+Only install plugins that are required for the project, and keep them updated.
+
+## 11. Jenkins Configuration
+
+Jenkins configuration controls how the automation server operates.
+
+### 11.1 Global Tool Configuration
+
+Global tool configuration allows Jenkins administrators to define tools required for automation.
+
+Examples include:
+
+- Java
+- Maven
+- Git
+
+### 11.2 Job Configuration
+
+Job configuration defines the settings for an individual Jenkins job.
+
+It may include:
+
+- Job name and description.
+- Source code repository.
+- Branch name.
+- Build triggers.
+- Pipeline definition.
+- Build environment.
+
+### 11.3 Build Triggers
+
+Build triggers determine when a Jenkins job should start.
+
+Examples include:
+
+- Manual build using **Build Now**.
+- Scheduled execution.
+- Source code repository events.
+- Webhook-based triggers.
+
+## 12. Jenkins Pipeline
+
+A Jenkins pipeline is a sequence of automated stages used to perform software development activities.
+
+A pipeline can include:
+
+1. Source code checkout.
+2. Application build.
+3. Automated testing.
+4. Code-quality analysis.
+5. Application deployment.
+
+Pipeline instructions are commonly maintained in a file called `Jenkinsfile`. Jenkins supports Declarative and Scripted pipeline syntax.
+
+### Basic Pipeline Structure
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+        stage('Git Checkout') {
+            steps {
+                echo 'Git Checkout stage'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Build stage'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Test stage'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploy stage'
+            }
+        }
+    }
+}
+```
+
+**Note:** This is a demonstration pipeline. The `echo` commands display messages; they do not actually clone a repository, build an application, run tests or deploy software.
 
 ---
 
-# 6. Practical Implementation – Jenkins Installation & Setup
+# 13. Practical Implementation – Jenkins Installation on AWS EC2
 
-## Step 1 – Open the AWS Management Console
+In this practical session, Jenkins was installed and configured on an AWS EC2 Ubuntu instance.
 
-First, we opened the AWS Management Console and signed in to our account.
+The practical work covered:
 
-From the AWS console, we searched for **EC2** and opened the EC2 dashboard. EC2 is the AWS service used to create and manage virtual servers.
+- Launching an EC2 instance.
+- Configuring network access.
+- Connecting to Ubuntu through SSH.
+- Installing Java.
+- Adding the Jenkins repository.
+- Installing and starting Jenkins.
+- Unlocking and configuring Jenkins.
+- Creating a pipeline job.
+- Executing the pipeline.
+- Installing Pipeline Stage View.
+- Verifying the pipeline stages.
 
-**Screenshot 01 – AWS Console and EC2 Dashboard**
+## Step 1: Launch an AWS EC2 Instance
 
-![AWS Console and EC2 Dashboard](Images/01-aws-ec2-dashboard.png)
+1. Open the AWS Management Console.
+2. Sign in to the AWS account used for the practical.
+3. Search for **EC2** in the AWS services search bar.
+4. Open the EC2 dashboard.
+5. Select **Instances** from the navigation menu.
+6. Click **Launch instances**.
+7. Enter the instance name:
 
-## Step 2 – Launch an Ubuntu EC2 Instance
+```text
+Jenkins-master
+```
 
-Inside the EC2 dashboard, we selected **Launch instance**.
+8. Under Application and OS Images, select Ubuntu Server.
+9. Select the required Ubuntu version.
 
-We entered an instance name, selected an Ubuntu Server AMI, chose an instance type suitable for the lab, selected or created a key pair, and reviewed the network settings.
+**Screenshot 1 – AWS EC2 Launch Page**
 
-We configured the security group to allow:
-- **SSH – TCP 22:** Only from the trusted IP address/network used to connect to the instance.
-- **Custom TCP – 8080:** Only from the trusted IP address/network used to open the Jenkins dashboard.
+This screenshot shows the EC2 launch interface where a new virtual machine is created.
 
-Port `8080` is the default Jenkins web interface port. Avoid opening administrative services to everyone unless there is a specific, approved reason.
+![Screenshot 1 – EC2 launch page](https://github.com/user-attachments/assets/5035c59e-c407-49f2-89fd-ac8039550142)
 
-After reviewing the settings, we launched the instance and waited until its status checks completed.
+**Screenshot 2 – Instance Name and Operating System**
 
-**Screenshot 02 – Launch Instance Configuration**
+This screenshot shows the instance name `Jenkins-master` and the selected Ubuntu operating system.
 
-![Launch Instance Configuration](Images/02-launch-instance.png)
+![Screenshot 2 – Instance name and Ubuntu selection](https://github.com/user-attachments/assets/4bc0ed81-6f94-4b8c-9651-0befa9453f16)
 
-**Screenshot 03 – Running EC2 Instance**
+## Step 2: Select Instance Type and Key Pair
 
-![Running EC2 Instance](Images/03-running-instance.png)
+1. Under Instance type, select the instance type used in the practical:
 
-## Step 3 – Connect to the EC2 Instance from Mac Terminal
+```text
+m7i-flex.large
+```
 
-After the instance was running, we copied its Public IPv4 address.
+2. Under Key pair, select an existing key pair or create a new one.
+3. Download the private key if a new key pair is created.
+4. Store the private key securely.
+5. Do not upload the private key to GitHub or share it publicly.
 
-On the Mac, we opened Terminal and moved to the folder containing the downloaded `.pem` key file. For example:
+**Screenshot 3 – Instance Type and Key Pair**
+
+This screenshot demonstrates the selected EC2 instance type and SSH key-pair configuration.
+
+![Screenshot 3 – Instance type and key pair](https://github.com/user-attachments/assets/aecdf7e2-81f5-4b8c-9651-0befa9453f16)
+
+## Step 3: Configure Storage and Network Settings
+
+1. Configure the root storage as 80 GB, as used in the practical.
+2. Review the network settings.
+3. Configure SSH access on TCP port 22.
+4. Restrict SSH source access to your own IP address.
+5. Add an inbound custom TCP rule for port 8080.
+6. Restrict Jenkins access on port 8080 to your own IP address or another approved network.
+7. Review the configuration before launching.
+
+**Important network configuration:**
+
+| Type | Port | Purpose |
+|---|---:|---|
+| SSH | 22 | Connect to the Ubuntu server |
+| Custom TCP | 8080 | Access the Jenkins dashboard |
+| HTTP | 80 | Only needed if a separate web service or proxy uses HTTP on this port |
+
+Jenkins normally listens on port 8080. Opening port 80 alone will not make the Jenkins dashboard accessible.
+
+**Screenshot 4 – EC2 Configuration Review**
+
+This screenshot shows the EC2 configuration and network settings before the instance is launched.
+
+![Screenshot 4 – EC2 configuration](https://github.com/user-attachments/assets/b373fba7-8c95-4786-9cc0-1cf43449a5fe)
+
+## Step 4: Launch and Verify the EC2 Instance
+
+1. Review the selected AMI, instance type, storage and security group.
+2. Click **Launch instance**.
+3. Return to the EC2 Instances page.
+4. Wait until the instance state changes to `Running`.
+5. Check that the instance status checks have passed.
+6. Select the instance.
+7. Copy its public IPv4 address or public IPv4 DNS.
+
+**Expected result:** The Jenkins EC2 instance should be running and ready for SSH connectivity.
+
+## Step 5: Connect to the EC2 Instance Using SSH
+
+SSH provides secure remote access to the Ubuntu EC2 instance.
+
+1. Open Terminal on macOS or an SSH-compatible terminal.
+2. Navigate to the folder containing the downloaded private key.
+
+Example:
 
 ```bash
 cd ~/Downloads
 ```
 
-We set the correct permission on the private key:
+3. Set restrictive permissions on the private key:
 
 ```bash
-chmod 400 "your-key.pem"
+chmod 400 aws.pem
 ```
 
-Then we connected to the Ubuntu instance. Replace the key name and public DNS/IP with the values shown in your AWS console:
+4. Connect to the instance:
 
 ```bash
-ssh -i "your-key.pem" ubuntu@<EC2-Public-IP>
+ssh -i "aws.pem" ubuntu@<public-ipv4-address>
 ```
 
-If the connection is successful, the terminal displays the Ubuntu login message and a prompt for the `ubuntu` user.
+Replace:
 
-**Screenshot 04 – SSH Connection to Ubuntu EC2**
+- `aws.pem` with the actual private-key filename.
+- `<public-ipv4-address>` with the public IP address of the EC2 instance.
 
-![SSH Connection](Images/04-ssh-connection.png)
+5. If prompted to trust the server's host key, verify the destination and confirm the connection.
 
-## Step 4 – Update Ubuntu Packages
+**Screenshot 5 – SSH Connection Command**
 
-After connecting to the EC2 instance, we updated the package list:
+This screenshot demonstrates the SSH command used to connect to the Ubuntu EC2 instance.
+
+![Screenshot 5 – SSH command](https://github.com/user-attachments/assets/c0bd8def-b937-49f3-bc3b-c498b0435db6)
+
+**Screenshot 6 – SSH Connection Process**
+
+This screenshot shows the terminal connection process and the server login.
+
+![Screenshot 6 – SSH login process](https://github.com/user-attachments/assets/05b673e8-d576-4164-9b60-d4b7a870fcdf)
+
+**Screenshot 7 – Successful Ubuntu Login**
+
+This screenshot demonstrates the connected Ubuntu terminal. The prompt indicates that commands can now be executed on the EC2 instance.
+
+![Screenshot 7 – Ubuntu terminal](https://github.com/user-attachments/assets/0b73c009-d958-49a0-83e3-78ee41a362dc)
+
+## Step 6: Set and Verify the Server Hostname
+
+A hostname provides a recognizable name for a server.
+
+Set the hostname to `JenkinsMaster`:
+
+```bash
+sudo hostnamectl set-hostname JenkinsMaster
+```
+
+Verify the hostname:
+
+```bash
+hostname
+```
+
+Expected output:
+
+```text
+JenkinsMaster
+```
+
+This makes it easier to identify the Jenkins server when managing multiple cloud instances.
+
+**Screenshot 8 – Hostname Configuration**
+
+This screenshot shows the hostname command and its verification on the Ubuntu server.
+
+![Screenshot 8 – Hostname configuration](https://github.com/user-attachments/assets/b6b84523-c87e-471f-b3fa-72ef55f4ed94)
+
+## Step 7: Update the Ubuntu Package Repository
+
+Before installing software, refresh the package index.
 
 ```bash
 sudo apt update
 ```
 
-This command refreshes the list of available software packages from the configured Ubuntu repositories.
-
-We can also install available updates with:
+To upgrade installed packages when appropriate:
 
 ```bash
 sudo apt upgrade -y
 ```
 
-**Screenshot 05 – Ubuntu Package Update**
+Explanation:
 
-![Ubuntu Package Update](Images/05-apt-update.png)
+- `sudo` runs the command with administrator privileges.
+- `apt` is Ubuntu's package-management tool.
+- `update` refreshes the available package information.
+- `upgrade` installs available package updates.
 
-## Step 5 – Check Whether Java Is Installed
+**Screenshot 9 – Package Repository Update**
 
-Jenkins requires a supported Java runtime to start.
+This screenshot demonstrates the package index update process.
 
-We checked the Java version:
+![Screenshot 9 – apt update](https://github.com/user-attachments/assets/eea5a457-bb8c-4179-8531-6391014462d6)
+
+## Step 8: Check and Install Java
+
+Jenkins requires a compatible Java runtime.
+
+First, check whether Java is already installed:
 
 ```bash
 java -version
 ```
 
-If Java is not installed or the version is not supported by the Jenkins release, we install a supported version before installing Jenkins.
+If Java is missing, install a supported runtime.
 
-**Screenshot 06 – Java Version Check**
-
-![Java Version Check](Images/06-java-version.png)
-
-## Step 6 – Install Java 21
-
-For the Ubuntu setup in this guide, we installed OpenJDK 21 and Fontconfig:
+For a standard Ubuntu installation, Java 21 can be installed using:
 
 ```bash
 sudo apt install fontconfig openjdk-21-jre -y
 ```
 
-After installation, we checked the Java version again:
+Alternatively, Java 25 can be used with a Jenkins release that supports it, provided the Ubuntu package repository offers that package.
+
+Check package availability:
+
+```bash
+apt-cache policy openjdk-25-jre-headless
+```
+
+If the package is available and you intend to use Java 25, install it:
+
+```bash
+sudo apt install openjdk-25-jre-headless -y
+```
+
+Verify the installation:
 
 ```bash
 java -version
 ```
 
-The output should show an OpenJDK 21 runtime. The exact patch version may differ depending on the package repository.
+**Expected result:** The terminal should display the installed Java version.
 
-**Why is Java needed?**
+**Screenshot 10 – Java Installation and Verification**
 
-Jenkins runs on Java. Installing a supported Java runtime first helps prevent Jenkins startup problems caused by a missing or incompatible Java version.
+This screenshot demonstrates the Java installation and version-checking process.
 
-**Screenshot 07 – Java Installation and Verification**
+![Screenshot 10 – Java version](https://github.com/user-attachments/assets/b08ab36e-cb62-4d17-b85d-16d509761527)
 
-![Java Installation](Images/07-java-installation.png)
+## Step 9: Prepare the Jenkins Repository Key Directory
 
-## Step 7 – Add the Official Jenkins LTS Repository
+Jenkins provides an official package repository for Debian-based distributions, including Ubuntu.
 
-Next, we added the official Jenkins Long-Term Support (LTS) package repository.
-
-First, we downloaded the current Jenkins repository signing key:
+First, create the directory used to store repository signing keys:
 
 ```bash
 sudo mkdir -p /etc/apt/keyrings
-sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
-  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
 ```
 
-Then, we added the Jenkins LTS repository:
+Download the Jenkins LTS repository signing key:
+
+```bash
+sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
+https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+```
+
+The signing key allows Ubuntu to verify packages downloaded from the Jenkins repository.
+
+**Screenshot 11 – Jenkins Repository Signing Key**
+
+This screenshot shows the command used to download the Jenkins repository key.
+
+![Screenshot 11 – Jenkins signing key](https://github.com/user-attachments/assets/c969817f-dca8-4e11-9dff-d15662a0d3a2)
+
+## Step 10: Add the Jenkins LTS Repository
+
+After downloading the repository key, add the Jenkins LTS repository.
+
+Execute:
 
 ```bash
 echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
-  https://pkg.jenkins.io/debian-stable binary/ | \
-  sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+https://pkg.jenkins.io/debian-stable binary/ | \
+sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
 ```
 
-**What does this do?**
-
-- The signing key helps the package manager verify packages from the Jenkins repository.
-- The repository entry tells Ubuntu where to find Jenkins LTS packages.
-- LTS means Long-Term Support and is intended to provide a stable release line.
-
-**Screenshot 08 – Jenkins Repository Configuration**
-
-![Jenkins Repository Configuration](Images/08-jenkins-repository.png)
-
-## Step 8 – Update the Package List and Install Jenkins
-
-After adding the repository, we refreshed the package list:
+Refresh the package index:
 
 ```bash
 sudo apt update
 ```
 
-Then, we installed Jenkins:
+This allows Ubuntu to retrieve the available Jenkins packages from the official LTS repository.
+
+**Screenshot 12 – Jenkins Repository Configuration**
+
+This screenshot demonstrates the Jenkins repository configuration and package-index update.
+
+![Screenshot 12 – Jenkins repository](https://github.com/user-attachments/assets/ec31e5f9-8d0c-4ce8-a127-d3747932ffaf)
+
+## Step 11: Install Jenkins
+
+Once Java and the Jenkins repository are configured, install Jenkins:
 
 ```bash
 sudo apt install jenkins -y
 ```
 
-Ubuntu downloaded and installed Jenkins and created the Jenkins service and system user.
+The installation process downloads and configures Jenkins on the Ubuntu server.
 
-**Screenshot 09 – Jenkins Package Installation**
-
-![Jenkins Installation](Images/09-jenkins-installation.png)
-
-## Step 9 – Start and Enable the Jenkins Service
-
-We started the Jenkins service:
-
-```bash
-sudo systemctl start jenkins
-```
-
-To make Jenkins start automatically when the server reboots, we enabled the service:
+After installation, enable Jenkins to start automatically when the instance boots:
 
 ```bash
 sudo systemctl enable jenkins
 ```
 
-We checked the service status:
+Start the Jenkins service:
+
+```bash
+sudo systemctl start jenkins
+```
+
+Check its status:
 
 ```bash
 sudo systemctl status jenkins
 ```
 
-When Jenkins is running correctly, the status should show:
+Expected service status:
 
 ```text
 Active: active (running)
 ```
 
-Press `q` to exit the status screen.
+If the service is running, press `q` to exit the status screen.
 
-**Screenshot 10 – Jenkins Service Status**
+**Screenshot 13 – Jenkins Package Installation**
 
-![Jenkins Service Status](Images/10-jenkins-service-status.png)
+This screenshot shows the Jenkins package installation process.
 
-## Step 10 – Allow Access to Jenkins on Port 8080
+![Screenshot 13 – Jenkins installation](https://github.com/user-attachments/assets/e66ab0dd-c46c-4372-ad73-f64ee662af47)
 
-Jenkins normally listens on TCP port `8080`.
+**Screenshot 14 – Jenkins Service Status**
 
-In the EC2 console, we opened the security group attached to the instance and checked the inbound rules. We ensured that a TCP rule for port `8080` allowed access from the trusted IP address/network used for the practical.
+This screenshot demonstrates the Jenkins service status after installation.
 
-We did not need to expose SSH or Jenkins administration to all internet addresses.
+![Screenshot 14 – Jenkins service status](https://github.com/user-attachments/assets/d369a7d0-368d-4a04-ba5f-1fc7180ce292)
 
-**Screenshot 11 – EC2 Security Group Inbound Rules**
+## Step 12: Verify Jenkins Service and Port
 
-![Security Group Rules](Images/11-security-group-rules.png)
+Check whether Jenkins is enabled:
 
-## Step 11 – Open the Jenkins Dashboard
-
-We copied the Public IPv4 address of the EC2 instance and opened the following address in a browser:
-
-```text
-http://<EC2-Public-IP>:8080
+```bash
+sudo systemctl is-enabled jenkins
 ```
 
-The Jenkins initial setup page appeared.
+Check whether Jenkins is active:
 
-If the page does not open, check that:
-- The EC2 instance is running.
-- The Jenkins service is active.
-- The security group allows TCP port `8080` from your current trusted IP address.
-- The public IP address is correct.
+```bash
+sudo systemctl is-active jenkins
+```
 
-**Screenshot 12 – Jenkins Unlock Page**
+Check whether a process is listening on port 8080:
 
-![Jenkins Unlock Page](Images/12-jenkins-unlock-page.png)
+```bash
+sudo ss -lntp | grep 8080
+```
 
-## Step 12 – Retrieve the Initial Administrator Password
+These checks help confirm that the Jenkins service is configured and listening for browser connections.
 
-To unlock Jenkins, we returned to the EC2 terminal and ran:
+If Jenkins is not active, inspect its service logs:
+
+```bash
+sudo journalctl -u jenkins.service -n 50 --no-pager
+```
+
+## Step 13: Access Jenkins Through a Web Browser
+
+1. Open the AWS EC2 dashboard.
+2. Select the running Jenkins instance.
+3. Copy its public IPv4 address.
+4. Open a browser.
+5. Enter the following address:
+
+```text
+http://<public-ipv4-address>:8080
+```
+
+Replace the placeholder with the actual public IP address.
+
+The Jenkins Unlock page should appear.
+
+If the page does not open, check:
+
+- Whether the EC2 instance is running.
+- Whether the Jenkins service is active.
+- Whether port 8080 is allowed in the EC2 security group.
+- Whether the browser URL contains `:8080`.
+- Whether the server is listening on port 8080.
+
+**Screenshot 15 – EC2 Public IP Address**
+
+This screenshot shows the EC2 instance details used to identify the public IP address.
+
+![Screenshot 15 – EC2 public IP](https://github.com/user-attachments/assets/230bcb1b-112a-4a65-9e31-e12e86e23588)
+
+**Screenshot 16 – Jenkins Unlock Page**
+
+This screenshot demonstrates that Jenkins is accessible through the browser and is waiting for the initial administrator password.
+
+![Screenshot 16 – Unlock Jenkins](https://github.com/user-attachments/assets/6cbad8d9-a609-4324-b908-ab40fd07cb24)
+
+## Step 14: Retrieve the Initial Administrator Password
+
+During the first startup, Jenkins generates an initial administrator password.
+
+The password is stored at:
+
+```text
+/var/lib/jenkins/secrets/initialAdminPassword
+```
+
+Retrieve it using:
 
 ```bash
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
 
-The command displayed the initial administrator password.
+Copy the password and enter it on the Jenkins Unlock page.
 
-We copied the password and pasted it into the **Administrator password** field on the Jenkins Unlock page.
+Select **Continue**.
 
-> **Security note:** The initial password is private. Do not add it to GitHub, screenshots, README files or public messages. If a screenshot contains the password, blur or crop it before uploading.
+**Security note:** The initial administrator password is confidential. Do not include it in screenshots, reports, GitHub commits or shared documents.
 
-**Screenshot 13 – Initial Administrator Password Command**
+**Screenshot 17 – Initial Administrator Password Retrieval**
 
-![Initial Password Command](Images/13-initial-admin-password.png)
+This screenshot demonstrates the command used to retrieve the initial password from the Jenkins server.
 
-## Step 13 – Install the Suggested Plugins
+![Screenshot 17 – Initial password retrieval](https://github.com/user-attachments/assets/ffe762b9-446e-4392-87f5-8bc7180ce292)
 
-After unlocking Jenkins, the setup wizard displayed plugin installation options.
+## Step 15: Install Suggested Plugins
 
-We selected **Install suggested plugins**. Jenkins downloaded and installed the commonly used plugins.
+After unlocking Jenkins, the Customize Jenkins page appears.
 
-Plugins extend Jenkins with additional features, such as source control integration, pipeline support and build tools.
+1. Select **Install suggested plugins**.
+2. Jenkins begins downloading and installing the recommended plugins.
+3. Wait for the installation process to finish.
+4. Check that the plugin installation process completes successfully.
 
-We waited until the installation process completed.
+Suggested plugins provide commonly used Jenkins functionality and integrations.
 
-**Screenshot 14 – Suggested Plugin Installation**
+Additional plugins can be installed later when required.
 
-![Suggested Plugins](Images/14-suggested-plugins.png)
+**Screenshot 18 – Customize Jenkins Page**
 
-## Step 14 – Create the First Administrator User
+This screenshot shows the Jenkins plugin customization page and the suggested-plugin installation option.
 
-After plugin installation, Jenkins asked us to create the first administrator account.
+![Screenshot 18 – Customize Jenkins](https://github.com/user-attachments/assets/bc2eaf3d-c407-4f12-9a8a-8c95f3b9a1a2)
 
-We entered the required account details and saved them.
+**Screenshot 19 – Suggested Plugin Installation**
 
-This account is used to sign in to the Jenkins dashboard. We kept the password private and did not include it in the repository.
+This screenshot demonstrates the plugin installation process.
 
-**Screenshot 15 – Create Administrator User**
+![Screenshot 19 – Plugin installation](https://github.com/user-attachments/assets/7d5a105f-144d-4d79-86a1-3fb5df838a3d)
 
-![Create Administrator User](Images/15-create-admin-user.png)
+## Step 16: Create the First Administrator User
 
-## Step 15 – Complete the Jenkins URL Configuration
+After the suggested plugins are installed, Jenkins displays the administrator account creation page.
 
-The setup wizard displayed the Jenkins URL configuration page.
+Enter the required details:
 
-We reviewed the Jenkins URL and confirmed the address used to access the server. For this EC2 practical, the address follows this format:
+- Username.
+- Password.
+- Confirm password.
+- Full name.
+- Email address.
+
+Select **Save and Continue**.
+
+Use a strong password and keep the account details private.
+
+**Screenshot 20 – Administrator User Creation**
+
+This screenshot shows the form used to create the first Jenkins administrator account.
+
+![Screenshot 20 – Administrator account](https://github.com/user-attachments/assets/ffe762b9-ca35-4640-a1c3-6c374e68f86a)
+
+## Step 17: Configure the Jenkins URL
+
+The next page displays the Jenkins URL configuration.
+
+1. Review the Jenkins URL.
+2. Confirm that it points to the correct server address.
+3. Select **Save and Finish**.
+
+The URL is important because integrations and notifications may use it to communicate with Jenkins.
+
+Jenkins then displays:
 
 ```text
-http://<EC2-Public-IP>:8080/
+Jenkins is ready!
 ```
 
-The actual address depends on the public IP assigned to the instance. If the public IP changes after stopping and starting an instance, the URL may also change unless a stable address is configured.
+Select **Start using Jenkins**.
 
-We saved the configuration to complete the setup.
+**Screenshot 21 – Jenkins URL Configuration**
 
-**Screenshot 16 – Jenkins URL Configuration**
+This screenshot demonstrates the Jenkins URL configuration page.
 
-![Jenkins URL Configuration](Images/16-jenkins-url.png)
+![Screenshot 21 – Jenkins URL](https://github.com/user-attachments/assets/decc4fe9-446e-4392-87f5-8bc5695b1312)
 
-## Step 16 – Open the Jenkins Dashboard
+**Screenshot 22 – Jenkins Setup Completion**
 
-After completing the setup wizard, Jenkins opened the main dashboard.
+This screenshot shows the final setup completion page.
 
-From the dashboard, we could create jobs, configure pipelines, manage plugins and access Jenkins settings.
+![Screenshot 22 – Jenkins ready](https://github.com/user-attachments/assets/e4e7743c-20e2-4c56-b25c-1fb9a5a890ce)
 
-This confirmed that Jenkins was installed and the initial configuration was completed.
+## Step 18: Open the Jenkins Dashboard
 
-**Screenshot 17 – Jenkins Dashboard**
+After completing the setup wizard, the Jenkins dashboard appears.
 
-![Jenkins Dashboard](Images/17-jenkins-dashboard.png)
+Explore the main sections:
 
-## Step 17 – Verify Jenkins from the Terminal
+- **New Item:** Creates a new job.
+- **Build Queue:** Displays jobs waiting to execute.
+- **Manage Jenkins:** Opens administration settings.
+- **Build Executor Status:** Shows execution resources.
+- **Job List:** Displays configured jobs.
 
-Finally, we returned to the EC2 terminal and checked the service again:
+The dashboard confirms that the initial Jenkins configuration has been completed.
 
-```bash
-sudo systemctl status jenkins
+**Screenshot 23 – Jenkins Dashboard**
+
+This screenshot demonstrates the Jenkins dashboard after the initial setup.
+
+![Screenshot 23 – Jenkins dashboard](https://github.com/user-attachments/assets/61dfe1dc-d86d-459d-8f48-3149d81e3af3)
+
+## Step 19: Create a New Pipeline Job
+
+A pipeline job is used to organize multiple automation stages into a single workflow.
+
+1. From the Jenkins dashboard, select **New Item**.
+2. Enter the job name:
+
+```text
+internship pipeline
 ```
 
-We also checked whether Jenkins was listening on port `8080`:
+3. Select **Pipeline** from the available job types.
+4. Click **OK**.
 
-```bash
-sudo ss -lntp | grep 8080
+Jenkins creates the new pipeline job and opens its configuration page.
+
+**Screenshot 24 – New Pipeline Job**
+
+This screenshot shows the New Item page where the pipeline job name and job type are selected.
+
+![Screenshot 24 – Create pipeline job](https://github.com/user-attachments/assets/85a85323-534e-47d7-a233-117338af740e)
+
+## Step 20: Configure the Pipeline Script
+
+After creating the pipeline job:
+
+1. Open the job configuration page.
+2. Scroll down to the **Pipeline** section.
+3. Select **Pipeline script** in the Definition option.
+4. Enter the pipeline script.
+5. Review the script for syntax errors.
+6. Select **Save**.
+
+For this introductory practical, the following basic pipeline can be used to demonstrate stage execution:
+
+```groovy
+pipeline {
+    agent any
+
+    stages {
+        stage('Git Checkout') {
+            steps {
+                echo 'Git Checkout stage executed'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Build stage executed'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Test stage executed'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploy stage executed'
+            }
+        }
+    }
+}
 ```
 
-These checks helped us verify that the Jenkins service was running and listening for browser connections.
+### Explanation of the Pipeline
 
-**Screenshot 18 – Final Jenkins Verification**
-
-![Final Jenkins Verification](Images/18-final-verification.png)
-
----
-
-## 7. Common Problems and Basic Troubleshooting
-
-### Problem 1 – Jenkins service is not running
-
-Check the service:
-
-```bash
-sudo systemctl status jenkins
-```
-
-View recent service logs:
-
-```bash
-sudo journalctl -u jenkins --no-pager -n 50
-```
-
-The logs can help identify Java, configuration or startup errors.
-
-### Problem 2 – Jenkins page is not opening
-
-Check the following:
-
-1. Confirm that the EC2 instance is running.
-2. Confirm that Jenkins is active using `sudo systemctl status jenkins`.
-3. Confirm that the EC2 security group allows TCP port `8080` from your trusted IP address.
-4. Confirm that the browser URL uses the correct public IP and port.
-
-### Problem 3 – Java is missing or incompatible
-
-Check the installed Java version:
-
-```bash
-java -version
-```
-
-Install a Java version supported by the Jenkins release if required. The official Jenkins installation guide lists the current requirements.
-
-### Problem 4 – Port 8080 is already in use
-
-Check which process is listening on port `8080`:
-
-```bash
-sudo ss -lntp | grep 8080
-```
-
-Do not stop an unknown process. Identify the service first and choose an available port if a port change is required.
-
----
-
-## 8. Important Jenkins Commands
-
-| Command | Purpose |
+| Stage | Purpose |
 |---|---|
-| `java -version` | Checks the Java runtime version |
-| `sudo apt update` | Refreshes Ubuntu package information |
-| `sudo apt install jenkins -y` | Installs Jenkins |
-| `sudo systemctl start jenkins` | Starts Jenkins |
-| `sudo systemctl stop jenkins` | Stops Jenkins |
-| `sudo systemctl restart jenkins` | Restarts Jenkins |
-| `sudo systemctl enable jenkins` | Enables Jenkins at system startup |
-| `sudo systemctl status jenkins` | Checks Jenkins service status |
-| `sudo journalctl -u jenkins --no-pager -n 50` | Displays recent Jenkins service logs |
-| `sudo cat /var/lib/jenkins/secrets/initialAdminPassword` | Displays the initial setup password |
+| Git Checkout | Represents the source-code retrieval stage |
+| Build | Represents the application build stage |
+| Test | Represents the automated testing stage |
+| Deploy | Represents the application deployment stage |
 
-## 9. Important Jenkins Locations
+The `agent any` instruction allows Jenkins to select an available agent for execution.
 
-- `/var/lib/jenkins` – Jenkins home directory, containing Jenkins data and configuration.
-- `/var/lib/jenkins/secrets/` – Directory containing Jenkins secret files.
-- `/var/log/` – System log directory. On systemd-based Ubuntu installations, Jenkins service logs can be viewed using `journalctl`.
-- `/usr/share/java/` – A common location for Java-related system files; the exact Jenkins package layout can vary.
+The `stages` section contains the individual stages of the pipeline.
 
-## 10. What We Learned
+The `steps` section contains the instructions executed inside each stage.
 
-Through this practical, we learned how to:
+**Important:** This demonstration script uses `echo` commands only. Actual Git checkout, Maven build, testing and deployment require additional commands and project configuration.
 
-- Launch and connect to an Ubuntu EC2 instance.
-- Update Ubuntu packages.
-- Install and verify Java.
-- Add the official Jenkins LTS repository.
-- Install Jenkins on Ubuntu.
-- Start, enable and check the Jenkins service.
-- Configure network access to port `8080`.
-- Unlock Jenkins using the initial administrator password.
-- Install suggested plugins.
-- Create the first administrator user.
-- Complete the initial setup and open the Jenkins dashboard.
-- Perform basic troubleshooting using service status and logs.
+**Screenshot 25 – Pipeline Configuration**
 
-## 11. Conclusion
+This screenshot shows the pipeline configuration page and the area where the pipeline script is entered.
 
-In this practical, we installed Jenkins on an Ubuntu EC2 instance and completed its initial configuration. We first prepared the server and installed a supported Java runtime. Then, we added the official Jenkins LTS repository, installed Jenkins and started the service.
+![Screenshot 25 – Pipeline configuration](https://github.com/user-attachments/assets/a98d90d7-305a-4675-8e78-d060573b666b)
 
-After configuring access to port `8080`, we opened Jenkins in the browser, unlocked it using the initial administrator password, installed suggested plugins and created the administrator account.
+**Screenshot 26 – Pipeline Script**
 
-Finally, we verified that the Jenkins service was running and that the dashboard was accessible. This practical gave us the basic knowledge required to use Jenkins for automation and future CI/CD pipeline activities.
+This screenshot demonstrates the pipeline script entered in the Jenkins configuration.
+
+![Screenshot 26 – Pipeline script](https://github.com/user-attachments/assets/2a689a70-4bf1-4192-9442-90026b96c0fa)
+
+## Step 21: Execute the Pipeline
+
+After saving the pipeline configuration:
+
+1. Open the `internship pipeline` job.
+2. Select **Build Now**.
+3. Jenkins adds the build to the execution queue.
+4. Wait for the build to finish.
+5. Check the build history.
+
+Jenkins executes the stages in the order defined in the pipeline script.
+
+**Screenshot 27 – Build Now**
+
+This screenshot demonstrates the pipeline job page and the Build Now action used to start execution.
+
+![Screenshot 27 – Build Now](https://github.com/user-attachments/assets/d6c2477e-30e9-4f6a-9257-6a20b0df7dc9)
+
+## Step 22: Verify the Build Status
+
+After the pipeline execution:
+
+1. Open the pipeline job.
+2. Locate the latest build in Build History.
+3. Select the build number.
+4. Review its result.
+
+A successful pipeline is generally indicated by a blue or green success status, depending on the Jenkins interface and theme.
+
+A failed build indicates that an error occurred during execution.
+
+**Screenshot 28 – Build History and Status**
+
+This screenshot shows the pipeline build history and the execution result.
+
+![Screenshot 28 – Build status](https://github.com/user-attachments/assets/c239a687-135c-47d4-8f3b-251a89dc5c15)
+
+## Step 23: View Console Output
+
+Console Output provides detailed information about a Jenkins build.
+
+To view it:
+
+1. Open the completed pipeline build.
+2. Select **Console Output**.
+3. Review the execution messages.
+4. Check the output of each stage.
+5. Scroll to the bottom to identify the final result.
+
+For a successful build, the output should contain:
+
+```text
+Finished: SUCCESS
+```
+
+If the output contains an error, identify the stage where it occurred and review the corresponding messages.
+
+**Screenshot 29 – Pipeline Console Output**
+
+This screenshot demonstrates the console output used to inspect the pipeline execution.
+
+![Screenshot 29 – Console output](https://github.com/user-attachments/assets/63cf71fd-135f-4863-be79-0853f9f17f34)
+
+## Step 24: Install the Pipeline Stage View Plugin
+
+Pipeline Stage View provides a visual representation of pipeline stages and their execution results.
+
+Follow these steps:
+
+1. Return to the Jenkins dashboard.
+2. Select **Manage Jenkins**.
+3. Open the **Plugins** section.
+4. Select **Available plugins** if the interface provides that tab.
+5. Search for:
+
+```text
+Pipeline Stage View
+```
+
+6. Select the plugin.
+7. Choose the installation option displayed by Jenkins.
+8. Wait for the installation to complete.
+9. Restart Jenkins if the installation page requests it.
+
+The plugin makes pipeline execution easier to understand by displaying stages and their statuses.
+
+**Screenshot 30 – Manage Jenkins**
+
+This screenshot demonstrates the Jenkins administration interface used to access plugin management.
+
+![Screenshot 30 – Manage Jenkins](https://github.com/user-attachments/assets/dbac9dea-9012-4b63-9de5-5121a0d40b8a)
+
+**Screenshot 31 – Plugin Management**
+
+This screenshot shows the Jenkins plugin management interface.
+
+![Screenshot 31 – Plugin management](https://github.com/user-attachments/assets/d044d03b-0f95-4964-b462-878f195aae76)
+
+**Screenshot 32 – Pipeline Stage View Plugin**
+
+This screenshot demonstrates the Pipeline Stage View plugin selection or installation process.
+
+![Screenshot 32 – Pipeline Stage View plugin](https://github.com/user-attachments/assets/996a5b3a-7f2f-4fb1-9492-0dabee00043b)
+
+**Screenshot 33 – Plugin Installation Result**
+
+This screenshot shows the plugin installation result and the related Jenkins interface.
+
+![Screenshot 33 – Plugin installation result](https://github.com/user-attachments/assets/d3bbcfe0-e840-44a3-a93e-2f0e8715e428)
+
+## Step 25: View the Pipeline Stage Diagram
+
+After installing the plugin:
+
+1. Return to the Jenkins dashboard.
+2. Open the `internship pipeline` job.
+3. Locate the Stage View section.
+4. Review the stages displayed in the pipeline.
+5. Check the status of each stage.
+
+The Stage View provides a graphical representation of the pipeline execution.
+
+It helps users identify:
+
+- Which stages were executed.
+- Which stages completed successfully.
+- Which stages failed.
+- How the pipeline is organized.
+
+**Screenshot 34 – Pipeline Stage View**
+
+This screenshot demonstrates the pipeline stages displayed in Jenkins after installing the plugin.
+
+![Screenshot 34 – Pipeline Stage View](https://github.com/user-attachments/assets/9f7b5ca7-1c1e-4a75-908e-7703aafbe24c)
+
+**Screenshot 35 – Pipeline Execution Diagram**
+
+This screenshot provides another view of the pipeline stages and their execution status.
+
+![Screenshot 35 – Pipeline execution diagram](https://github.com/user-attachments/assets/fb458c19-a905-461e-9a99-86dafdc4f4b7)
 
 ---
 
-## 12. References
+# 14. Additional Practical Verification
 
-- [Official Jenkins Linux Installation Guide](https://www.jenkins.io/doc/book/installing/linux/)
-- [Official Jenkins Download Page](https://www.jenkins.io/download/)
-- [Jenkins Repository Signing Key Update](https://www.jenkins.io/blog/2025/12/23/repository-signing-keys-changing/)
+The following commands are useful for checking Jenkins after installation.
+
+### 14.1 Check Jenkins Service Status
+
+```bash
+sudo systemctl status jenkins
+```
+
+### 14.2 Start Jenkins
+
+```bash
+sudo systemctl start jenkins
+```
+
+### 14.3 Stop Jenkins
+
+```bash
+sudo systemctl stop jenkins
+```
+
+### 14.4 Restart Jenkins
+
+```bash
+sudo systemctl restart jenkins
+```
+
+### 14.5 Enable Jenkins at Startup
+
+```bash
+sudo systemctl enable jenkins
+```
+
+### 14.6 Check Jenkins Logs
+
+```bash
+sudo journalctl -u jenkins.service -n 50 --no-pager
+```
+
+### 14.7 Check the Jenkins Port
+
+```bash
+sudo ss -lntp | grep 8080
+```
+
+These commands help administrators monitor and troubleshoot the Jenkins service.
+
+# 15. Common Errors and Troubleshooting
+
+| Problem | Possible Reason | Solution |
+|---|---|---|
+| Java command not found | Java is not installed | Install a supported Java runtime and verify with `java -version` |
+| Jenkins package not found | Repository was not added correctly | Check the Jenkins repository configuration and run `sudo apt update` |
+| Jenkins service failed | Java or service configuration issue | Check `sudo journalctl -u jenkins.service -n 50 --no-pager` |
+| Jenkins page not opening | Port 8080 is blocked | Check the EC2 security group and server listening port |
+| SSH connection timeout | Network or security group configuration issue | Verify the public IP, instance status and port 22 access |
+| Initial password not found | Incorrect file path or Jenkins setup issue | Check `/var/lib/jenkins/secrets/initialAdminPassword` |
+| Plugin installation failed | Internet, repository or compatibility issue | Check network connectivity and Jenkins plugin status |
+| Pipeline failed | Pipeline syntax or execution error | Review the build's Console Output |
+
+## 16. Security Best Practices
+
+Security is important when Jenkins is hosted on a cloud server.
+
+- Restrict SSH access to trusted IP addresses.
+- Restrict Jenkins port 8080 to approved users or networks.
+- Use strong administrator credentials.
+- Do not share the initial administrator password.
+- Do not upload SSH private keys to GitHub.
+- Avoid publishing passwords, tokens or cloud credentials in screenshots.
+- Install plugins only when needed.
+- Keep Jenkins and its plugins updated.
+- Use appropriate user permissions.
+- Use HTTPS and suitable access controls when exposing Jenkins beyond a private learning environment.
+
+## 17. Practical Learning Outcomes
+
+After completing this practical session, I understood how to:
+
+1. Launch an AWS EC2 Ubuntu instance.
+2. Configure the required network access.
+3. Connect to a Linux server using SSH.
+4. Set and verify a server hostname.
+5. Update Ubuntu package repositories.
+6. Install and verify Java.
+7. Configure the Jenkins LTS package repository.
+8. Install Jenkins through the Ubuntu package manager.
+9. Start and enable the Jenkins system service.
+10. Access Jenkins through a browser.
+11. Retrieve the initial administrator password.
+12. Install suggested plugins.
+13. Create an administrator account.
+14. Explore the Jenkins dashboard.
+15. Create a basic pipeline job.
+16. Execute and monitor a pipeline.
+17. Read Jenkins console output.
+18. Install and use Pipeline Stage View.
+
+## 18. Conclusion
+
+In this practical session, Jenkins was installed and configured on an AWS EC2 Ubuntu instance.
+
+The EC2 instance was launched with the required configuration, and SSH was used to connect to the server. Java was installed as the runtime environment, and the official Jenkins LTS package repository was configured.
+
+Jenkins was successfully installed, started and accessed through a web browser. The initial administrator setup was completed, and the Jenkins dashboard was explored.
+
+A pipeline job named `internship pipeline` was created and executed. Its build status was verified using Build History and Console Output. Finally, the Pipeline Stage View plugin was installed to visualize the pipeline stages.
+
+This practical provided a foundation for understanding Jenkins installation, configuration, job management and pipeline execution in a DevSecOps environment.
+
+## 19. References
+
+- [Official Jenkins Documentation – Linux Installation](https://www.jenkins.io/doc/book/installing/linux/)
+- [Official Jenkins Documentation – Java Support Policy](https://www.jenkins.io/doc/administration/requirements/java/)
+- [Official Jenkins Website](https://www.jenkins.io/)
+- [AWS EC2 Documentation](https://docs.aws.amazon.com/ec2/)
 
 ---
 
-## Screenshot Checklist
-
-Add your own practical screenshots to the `Images` folder using these exact filenames:
-
-1. `01-aws-ec2-dashboard.png`
-2. `02-launch-instance.png`
-3. `03-running-instance.png`
-4. `04-ssh-connection.png`
-5. `05-apt-update.png`
-6. `06-java-version.png`
-7. `07-java-installation.png`
-8. `08-jenkins-repository.png`
-9. `09-jenkins-installation.png`
-10. `10-jenkins-service-status.png`
-11. `11-security-group-rules.png`
-12. `12-jenkins-unlock-page.png`
-13. `13-initial-admin-password.png`
-14. `14-suggested-plugins.png`
-15. `15-create-admin-user.png`
-16. `16-jenkins-url.png`
-17. `17-jenkins-dashboard.png`
-18. `18-final-verification.png`
-
-**Before pushing to GitHub:** Replace the Student ID placeholder, add your own screenshots, and make sure no passwords, private keys, tokens or other credentials are visible.
+**End of Day 19 Report**
