@@ -493,27 +493,3 @@ Finally, we verified that the Jenkins service was running and that the dashboard
 
 ---
 
-## Screenshot Checklist
-
-Add your own practical screenshots to the `Images` folder using these exact filenames:
-
-1. `01-aws-ec2-dashboard.png`
-2. `02-launch-instance.png`
-3. `03-running-instance.png`
-4. `04-ssh-connection.png`
-5. `05-apt-update.png`
-6. `06-java-version.png`
-7. `07-java-installation.png`
-8. `08-jenkins-repository.png`
-9. `09-jenkins-installation.png`
-10. `10-jenkins-service-status.png`
-11. `11-security-group-rules.png`
-12. `12-jenkins-unlock-page.png`
-13. `13-initial-admin-password.png`
-14. `14-suggested-plugins.png`
-15. `15-create-admin-user.png`
-16. `16-jenkins-url.png`
-17. `17-jenkins-dashboard.png`
-18. `18-final-verification.png`
-
-**Before pushing to GitHub:** Replace the Student ID placeholder, add your own screenshots, and make sure no passwords, private keys, tokens or other credentials are visible.
