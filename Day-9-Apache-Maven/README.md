@@ -335,7 +335,16 @@ mvn clean
 **Explanation:** Runs the clean lifecycle and removes generated build output, normally the `target/` directory. It does not delete source code or `pom.xml`.
 
 ### Step 12 — Check the generated JAR
-<img width="1220" height="793" alt="image" src="https://github.com/user-attachments/assets/7be38998-b4f2-4bc9-8a3a-b6f8841de3b0" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 7 11 25 PM" src="https://github.com/user-attachments/assets/be37e76f-7779-4fc3-ba02-63b7fedbd039" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 58 30 PM" src="https://github.com/user-attachments/assets/b3a95a90-4359-46e2-9f42-f84eed38a898" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 59 00 PM" src="https://github.com/user-attachments/assets/a4882a01-3423-4709-a332-ec57af5ecb75" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 59 17 PM" src="https://github.com/user-attachments/assets/6e828aa4-e507-411b-b4cb-fbc1d88e3baa" />
+
+
 After running `mvn package` (or a later phase), inspect the `target/` directory.
 
 ```bash
@@ -376,19 +385,7 @@ target/
 *.class
 ```
 
-## 13. Day 9 summary
-
-- Apache Maven is a Java build automation and project management tool.
-- `pom.xml` describes the project, its dependencies, and build configuration.
-- Dependencies are external libraries used by a project.
-- A software build transforms source code into testable or distributable output.
-- Maven artifacts are identified by coordinates such as `groupId`, `artifactId`, and `version`.
-- Maven's local repository stores downloaded dependencies and locally installed artifacts.
-- The seven important default lifecycle phases covered here are `validate`, `compile`, `test`, `package`, `verify`, `install`, and `deploy`.
-- `mvn package` creates the configured package, commonly a JAR.
-- Maven builds the project; Git tracks and pushes the project source.
-
-## Commands practised / reference
+## Commands  reference
 
 ```bash
 java -version
@@ -406,5 +403,3 @@ mvn clean package
 
 ---
 
-**Day 9 completed — Apache Maven**  
-*Topics: Maven basics, build automation, dependencies, `pom.xml`, lifecycle, local repository, artifacts, and JAR packaging.*

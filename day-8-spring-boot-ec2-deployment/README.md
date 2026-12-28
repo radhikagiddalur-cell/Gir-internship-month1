@@ -9,14 +9,6 @@
 
 > **Goal:** Understand application deployment, configure a Java environment on AWS EC2, and run a basic Spring Boot application in the cloud.
 
-## By the end of this day, I learned
-
-- Understand application deployment.
-- Understand Java, Spring Boot, Maven, JAR files, and EC2.
-- Configure an EC2 instance for a Java application.
-- Understand application ports and security-group inbound rules.
-- Transfer and run a Spring Boot application on EC2.
-- Test the deployed application and inspect basic logs.
 
 ## Focus :-
 
@@ -81,30 +73,6 @@ spring-boot-demo/
 - `application.properties`: settings such as the server port.
 - `mvnw`: Maven Wrapper script, if included.
 
-A Spring Boot entry point commonly looks like:
-
-```java
-@SpringBootApplication
-public class Application {
-    public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
-    }
-}
-```
-
-A simple controller example:
-
-```java
-@RestController
-public class HelloController {
-    @GetMapping("/")
-    public String home() {
-        return "Spring Boot application is running!";
-    }
-}
-```
-
-These are illustrative examples. Your trainer's project may use different class names, endpoints, or code.
 
 ## 4. Understand application ports
 
@@ -319,7 +287,22 @@ Do not terminate an unrelated Java process. For production services, use a manag
 
 <img width="1470" height="956" alt="Screenshot 2026-12-11 at 7 55 25 PM" src="https://github.com/user-attachments/assets/63830ef3-acbc-4146-8948-88322c933c17" />
 
-<img width="1220" height="793" alt="image" src="https://github.com/user-attachments/assets/f4062019-3816-4a83-9fbd-7ac308c5bf18" />
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 57 29 PM" src="https://github.com/user-attachments/assets/8b88e4c7-5ffe-4806-a8a7-b87b94010bcf" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 59 00 PM" src="https://github.com/user-attachments/assets/5d354f05-9548-433b-91dd-4a474cccf68b" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 59 17 PM" src="https://github.com/user-attachments/assets/f92558b6-f3ee-4d94-8878-643683bb28b4" />
+
+## 12. Task :-
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 58 30 PM" src="https://github.com/user-attachments/assets/bb7debc1-e698-4cff-8089-ee1c4181e859" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 7 11 25 PM" src="https://github.com/user-attachments/assets/921274c8-db73-42c8-bbb3-649b3c6dbd93" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 7 37 49 PM" src="https://github.com/user-attachments/assets/3389279f-7cac-4459-945f-edbb5dc396db" />
+
+### Run the jar file again and check the application , the name will be displayed.
+
 
 From your local browser, open:
 
@@ -383,54 +366,8 @@ java -jar ~/<your-application-name>.jar
 
 Install Java only if missing, and choose the version required by the project.
 
-## 13. Short recap:-
 
-**1. What is application deployment?**  
-Making an application available in a target environment for users or other systems.
-
-**2. What is Spring Boot?**  
-A Java framework that simplifies the development of stand-alone Spring applications.
-
-**3. What is EC2?**  
-An AWS service that provides virtual computing servers.
-
-**4. What is a JAR file?**  
-A Java archive used to package Java classes and resources. An executable Spring Boot JAR can package application dependencies too.
-
-**5. What is Maven?**  
-A build automation and dependency-management tool used in Java projects.
-
-**6. What does `mvn clean package` do?**  
-It cleans previous build output and builds/packages the project.
-
-**7. What does `java -jar` do?**  
-It runs an executable JAR using the Java runtime.
-
-**8. What is port 8080?**  
-A commonly used default HTTP application port for Spring Boot.
-
-**9. What is a security group?**  
-A virtual firewall that controls network traffic to and from AWS resources such as EC2 instances.
-
-**10. What is SSH?**  
-A secure protocol for accessing a remote system through a terminal.
-
-**11. What is SCP?**  
-A command-line method for securely copying files over SSH.
-
-**12. Why must the security group allow the application port?**  
-The inbound rule permits network traffic to reach the application port from the configured source.
-
-**13. Why is Java needed on EC2?**  
-The Java runtime executes the Spring Boot JAR.
-
-**14. What is the difference between local execution and cloud deployment?**  
-Local execution runs on a developer's computer; cloud deployment runs on a cloud-hosted server such as EC2.
-
-**15. How can application logs be checked?**  
-Read terminal output or use a command such as `tail -f app.log` when output is redirected to a file.
-
-## 14. Practical steps — 
+## 13. Practical steps — 
 
 
 
@@ -447,36 +384,13 @@ Read terminal output or use a command such as `tail -f app.log` when output is r
 | Application running | `09-application-running.png` |
 | Browser test | `10-browser-test.png` |
 
-After adding a screenshot, include it in this README. Example:
+## By the end of this day, I learned
 
-```markdown
-### 1. Spring Boot project structure
-
-![Spring Boot project structure](screenshots/01-project-structure.png)
-```
-
-Repeat for each screenshot you actually capture. Do not add screenshots that you did not take.
-
-## 15. Practice checklist
-
-- [ ] Understand application deployment.
-- [ ] Identify the Spring Boot project files.
-- [ ] Check Java and Maven versions.
-- [ ] Build the project and generate the JAR.
-- [ ] Launch an EC2 instance.
-- [ ] Configure the security group.
-- [ ] Connect using SSH.
-- [ ] Install or verify a compatible Java runtime.
-- [ ] Transfer the JAR using SCP.
-- [ ] Run the application using `java -jar`.
-- [ ] Test using the EC2 public IP and application port.
-- [ ] Inspect logs and troubleshoot.
-- [ ] Stop the application and remove temporary access rules/resources when the practical is complete.
-
-## 16. Final learning summary
-
-On Day 8, I learned the basic process of deploying a Java Spring Boot application on an AWS EC2 instance. I understood how a Spring Boot project is packaged into an executable JAR, how to prepare an EC2 environment with a compatible Java runtime, how to transfer the JAR using SCP, and how to run and test the application through its configured port. I also learned the importance of EC2 security-group rules, SSH access, and application logs.
-
-**Day 8 complete — Spring Boot Application Deployment on EC2**
+- Understand application deployment.
+- Understand Java, Spring Boot, Maven, JAR files, and EC2.
+- Configure an EC2 instance for a Java application.
+- Understand application ports and security-group inbound rules.
+- Transfer and run a Spring Boot application on EC2.
+- Test the deployed application and inspect basic logs.
 
 
