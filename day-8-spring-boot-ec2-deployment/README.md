@@ -73,30 +73,6 @@ spring-boot-demo/
 - `application.properties`: settings such as the server port.
 - `mvnw`: Maven Wrapper script, if included.
 
-A Spring Boot entry point commonly looks like:
-
-```java
-@SpringBootApplication
-public class Application {
-    public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
-    }
-}
-```
-
-A simple controller example:
-
-```java
-@RestController
-public class HelloController {
-    @GetMapping("/")
-    public String home() {
-        return "Spring Boot application is running!";
-    }
-}
-```
-
-These are illustrative examples. Your trainer's project may use different class names, endpoints, or code.
 
 ## 4. Understand application ports
 
