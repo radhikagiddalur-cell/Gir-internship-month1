@@ -293,6 +293,15 @@ Do not terminate an unrelated Java process. For production services, use a manag
 
 <img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 59 17 PM" src="https://github.com/user-attachments/assets/f92558b6-f3ee-4d94-8878-643683bb28b4" />
 
+## 12. Task  
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 57 29 PM" src="https://github.com/user-attachments/assets/2b52d298-42b6-4c98-a49a-3eeb1692124c" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 7 11 25 PM" src="https://github.com/user-attachments/assets/921274c8-db73-42c8-bbb3-649b3c6dbd93" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 7 37 49 PM" src="https://github.com/user-attachments/assets/3389279f-7cac-4459-945f-edbb5dc396db" />
+
+### Run the jar file again and check the application , the name will be displayed.
 
 
 From your local browser, open:
