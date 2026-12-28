@@ -1,0 +1,1 @@
+Add your own Day 19 practical screenshots in this folder. Use the exact filenames listed in the README.md Screenshot Checklist. Do not upload passwords, private keys, tokens, or other credentials.

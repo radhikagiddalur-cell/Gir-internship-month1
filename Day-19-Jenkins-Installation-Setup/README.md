@@ -1,7 +1,7 @@
 # Day 19 · Jenkins Installation & Setup
 
-**Name:** Giddalur Radhika  
-**Student ID:** STU-00059 
+**Name:** Gangula Aashritha  
+**Student ID:** [Enter your correct Student ID]  
 **Internship:** DevSecOps  
 **Organization:** GIR Technologies  
 
