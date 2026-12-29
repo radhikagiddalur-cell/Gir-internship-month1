@@ -65,7 +65,7 @@ From the AWS console, we searched for **EC2** and opened the EC2 dashboard. EC2 
 
 **Screenshot 01 – AWS Console and EC2 Dashboard**
 
-![AWS Console and EC2 Dashboard](Images/01-aws-ec2-dashboard.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 30 17 PM" src="https://github.com/user-attachments/assets/cf10644c-87aa-4bf2-b8d2-99840adccf09" />
 
 ## Step 2 – Launch an Ubuntu EC2 Instance
 
@@ -83,7 +83,7 @@ After reviewing the settings, we launched the instance and waited until its stat
 
 **Screenshot 02 – Launch Instance Configuration**
 
-![Launch Instance Configuration](Images/02-launch-instance.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 35 23 PM" src="https://github.com/user-attachments/assets/ec6e7780-f9ed-4467-adec-62bae0010a9d" />
 
 **Screenshot 03 – Running EC2 Instance**
 
