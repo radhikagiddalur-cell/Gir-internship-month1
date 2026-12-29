@@ -1,4 +1,4 @@
-<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 34 52 PM" src="https://github.com/user-attachments/assets/236f0703-e92a-40f7-b0da-0160443a91b8" /><img width="1325" height="691" alt="Screenshot 2026-12-23 at 9 31 30 PM" src="https://github.com/user-attachments/assets/d41b899a-073d-4ff2-b79d-69c3fd31742a" />
+
 # Day 19 – Jenkins Installation, Configuration and Setup
 
 **Name:** Giddalur Radhika  
