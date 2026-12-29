@@ -1,4 +1,4 @@
-
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 34 52 PM" src="https://github.com/user-attachments/assets/236f0703-e92a-40f7-b0da-0160443a91b8" /><img width="1325" height="691" alt="Screenshot 2026-12-23 at 9 31 30 PM" src="https://github.com/user-attachments/assets/d41b899a-073d-4ff2-b79d-69c3fd31742a" />
 # Day 19 – Jenkins Installation, Configuration and Setup
 
 **Name:** Giddalur Radhika  
@@ -319,7 +319,8 @@ Jenkins-master
 
 This screenshot shows the EC2 launch interface where a new virtual machine is created.
 
-![Screenshot 1 – EC2 launch page](https://github.com/user-attachments/assets/5035c59e-c407-49f2-89fd-ac8039550142)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 30 17 PM" src="https://github.com/user-attachments/assets/3a705b41-ca60-4f43-9cb3-a648319bcd69" />
+
 
 **Screenshot 2 – Instance Name and Operating System**
 
@@ -344,7 +345,6 @@ m7i-flex.large
 
 This screenshot demonstrates the selected EC2 instance type and SSH key-pair configuration.
 
-![Screenshot 3 – Instance type and key pair](https://github.com/user-attachments/assets/aecdf7e2-81f5-4b8c-9651-0befa9453f16)
 
 ## Step 3: Configure Storage and Network Settings
 
@@ -370,7 +370,6 @@ Jenkins normally listens on port 8080. Opening port 80 alone will not make the J
 
 This screenshot shows the EC2 configuration and network settings before the instance is launched.
 
-![Screenshot 4 – EC2 configuration](https://github.com/user-attachments/assets/b373fba7-8c95-4786-9cc0-1cf43449a5fe)
 
 ## Step 4: Launch and Verify the EC2 Instance
 
@@ -420,19 +419,23 @@ Replace:
 
 This screenshot demonstrates the SSH command used to connect to the Ubuntu EC2 instance.
 
-![Screenshot 5 – SSH command](https://github.com/user-attachments/assets/c0bd8def-b937-49f3-bc3b-c498b0435db6)
+<img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/28f8df70-6c3e-471c-ab08-c8b50a2dd7fa" />
+
+
 
 **Screenshot 6 – SSH Connection Process**
 
 This screenshot shows the terminal connection process and the server login.
 
-![Screenshot 6 – SSH login process](https://github.com/user-attachments/assets/05b673e8-d576-4164-9b60-d4b7a870fcdf)
+<img width="1325" height="691" alt="Screenshot 2026-12-23 at 9 31 30 PM" src="https://github.com/user-attachments/assets/ca8c4b1c-da30-4e29-9f1b-256561f14ad8" />
+
 
 **Screenshot 7 – Successful Ubuntu Login**
 
 This screenshot demonstrates the connected Ubuntu terminal. The prompt indicates that commands can now be executed on the EC2 instance.
 
-![Screenshot 7 – Ubuntu terminal](https://github.com/user-attachments/assets/0b73c009-d958-49a0-83e3-78ee41a362dc)
+<img width="1344" height="700" alt="Screenshot 2026-12-23 at 9 32 11 PM" src="https://github.com/user-attachments/assets/9b01591e-1e2f-4f12-9a92-9e5ac0b77710" />
+
 
 ## Step 6: Set and Verify the Server Hostname
 
@@ -462,7 +465,6 @@ This makes it easier to identify the Jenkins server when managing multiple cloud
 
 This screenshot shows the hostname command and its verification on the Ubuntu server.
 
-![Screenshot 8 – Hostname configuration](https://github.com/user-attachments/assets/b6b84523-c87e-471f-b3fa-72ef55f4ed94)
 
 ## Step 7: Update the Ubuntu Package Repository
 
@@ -489,7 +491,7 @@ Explanation:
 
 This screenshot demonstrates the package index update process.
 
-![Screenshot 9 – apt update](https://github.com/user-attachments/assets/eea5a457-bb8c-4179-8531-6391014462d6)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 32 27 PM" src="https://github.com/user-attachments/assets/f042eead-1612-44c0-ad47-552297590da9" />
 
 ## Step 8: Check and Install Java
 
@@ -509,7 +511,7 @@ For a standard Ubuntu installation, Java 21 can be installed using:
 sudo apt install fontconfig openjdk-21-jre -y
 ```
 
-Alternatively, Java 25 can be used with a Jenkins release that supports it, provided the Ubuntu package repository offers that package.
+Alternatively, Java 25 can also be used with a Jenkins release that supports it, provided the Ubuntu package repository offers that package.
 
 Check package availability:
 
@@ -535,7 +537,7 @@ java -version
 
 This screenshot demonstrates the Java installation and version-checking process.
 
-![Screenshot 10 – Java version](https://github.com/user-attachments/assets/b08ab36e-cb62-4d17-b85d-16d509761527)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 32 45 PM" src="https://github.com/user-attachments/assets/9659c5fb-742a-4861-b7e1-a38d11f2ba8f" />
 
 ## Step 9: Prepare the Jenkins Repository Key Directory
 
@@ -560,7 +562,7 @@ The signing key allows Ubuntu to verify packages downloaded from the Jenkins rep
 
 This screenshot shows the command used to download the Jenkins repository key.
 
-![Screenshot 11 – Jenkins signing key](https://github.com/user-attachments/assets/c969817f-dca8-4e11-9dff-d15662a0d3a2)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 33 14 PM" src="https://github.com/user-attachments/assets/4955c2c9-5366-4f38-89a1-3f945046bc83" />
 
 ## Step 10: Add the Jenkins LTS Repository
 
@@ -586,7 +588,7 @@ This allows Ubuntu to retrieve the available Jenkins packages from the official 
 
 This screenshot demonstrates the Jenkins repository configuration and package-index update.
 
-![Screenshot 12 – Jenkins repository](https://github.com/user-attachments/assets/ec31e5f9-8d0c-4ce8-a127-d3747932ffaf)
+
 
 ## Step 11: Install Jenkins
 
@@ -628,15 +630,16 @@ If the service is running, press `q` to exit the status screen.
 
 This screenshot shows the Jenkins package installation process.
 
-![Screenshot 13 – Jenkins installation](https://github.com/user-attachments/assets/e66ab0dd-c46c-4372-ad73-f64ee662af47)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 33 43 PM" src="https://github.com/user-attachments/assets/5ff8d938-e19f-4ad0-889c-d2b6c2c49985" />
 
 **Screenshot 14 – Jenkins Service Status**
 
 This screenshot demonstrates the Jenkins service status after installation.
 
-![Screenshot 14 – Jenkins service status](https://github.com/user-attachments/assets/d369a7d0-368d-4a04-ba5f-1fc7180ce292)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 33 50 PM" src="https://github.com/user-attachments/assets/27bea166-c21d-4fe5-8ae1-3ca6ec8be294" />
 
 ## Step 12: Verify Jenkins Service and Port
+
 
 Check whether Jenkins is enabled:
 
