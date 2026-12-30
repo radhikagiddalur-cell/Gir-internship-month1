@@ -315,14 +315,14 @@ Jenkins-master
 8. Under Application and OS Images, select Ubuntu Server.
 9. Select the required Ubuntu version.
 
-**Screenshot 1 – AWS EC2 Launch Page**
+ ** AWS EC2 Launch Page**
 
 This screenshot shows the EC2 launch interface where a new virtual machine is created.
 
 <img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 30 17 PM" src="https://github.com/user-attachments/assets/3a705b41-ca60-4f43-9cb3-a648319bcd69" />
 
 
-**Screenshot 2 – Instance Name and Operating System**
+** Instance Name and Operating System**
 
 This screenshot shows the instance name `Jenkins-master` and the selected Ubuntu operating system.
 
@@ -342,7 +342,7 @@ m7i-flex.large
 4. Store the private key securely.
 5. Do not upload the private key to GitHub or share it publicly.
 
-**Screenshot 3 – Instance Type and Key Pair**
+** Instance Type and Key Pair**
 
 This screenshot demonstrates the selected EC2 instance type and SSH key-pair configuration.
 
@@ -369,7 +369,7 @@ This screenshot demonstrates the selected EC2 instance type and SSH key-pair con
 
 Jenkins normally listens on port 8080. Opening port 80 alone will not make the Jenkins dashboard accessible.
 
-**Screenshot 4 – EC2 Configuration Review**
+** EC2 Configuration Review**
 
 This screenshot shows the EC2 configuration and network settings before the instance is launched.
 
@@ -418,7 +418,7 @@ Replace:
 
 5. If prompted to trust the server's host key, verify the destination and confirm the connection.
 
-**Screenshot 5 – SSH Connection Command**
+** SSH Connection Command**
 
 This screenshot demonstrates the SSH command used to connect to the Ubuntu EC2 instance.
 
@@ -426,14 +426,14 @@ This screenshot demonstrates the SSH command used to connect to the Ubuntu EC2 i
 
 
 
-**Screenshot 6 – SSH Connection Process**
+** SSH Connection Process**
 
 This screenshot shows the terminal connection process and the server login.
 
 <img width="1325" height="691" alt="Screenshot 2026-12-23 at 9 31 30 PM" src="https://github.com/user-attachments/assets/ca8c4b1c-da30-4e29-9f1b-256561f14ad8" />
 
 
-**Screenshot 7 – Successful Ubuntu Login**
+** Successful Ubuntu Login**
 
 This screenshot demonstrates the connected Ubuntu terminal. The prompt indicates that commands can now be executed on the EC2 instance.
 
@@ -464,7 +464,7 @@ JenkinsMaster
 
 This makes it easier to identify the Jenkins server when managing multiple cloud instances.
 
-**Screenshot 8 – Hostname Configuration**
+** Hostname Configuration**
 
 This screenshot shows the hostname command and its verification on the Ubuntu server.
 
@@ -490,7 +490,7 @@ Explanation:
 - `update` refreshes the available package information.
 - `upgrade` installs available package updates.
 
-**Screenshot 9 – Package Repository Update**
+** Package Repository Update**
 
 This screenshot demonstrates the package index update process.
 
@@ -536,7 +536,7 @@ java -version
 
 **Expected result:** The terminal should display the installed Java version.
 
-**Screenshot 10 – Java Installation and Verification**
+** Java Installation and Verification**
 
 This screenshot demonstrates the Java installation and version-checking process.
 
@@ -561,7 +561,7 @@ https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
 
 The signing key allows Ubuntu to verify packages downloaded from the Jenkins repository.
 
-**Screenshot 11 – Jenkins Repository Signing Key**
+** Jenkins Repository Signing Key**
 
 This screenshot shows the command used to download the Jenkins repository key.
 
@@ -587,7 +587,7 @@ sudo apt update
 
 This allows Ubuntu to retrieve the available Jenkins packages from the official LTS repository.
 
-**Screenshot 12 – Jenkins Repository Configuration**
+** Jenkins Repository Configuration**
 
 This screenshot demonstrates the Jenkins repository configuration and package-index update.
 
@@ -629,13 +629,13 @@ Active: active (running)
 
 If the service is running, press `q` to exit the status screen.
 
-**Screenshot 13 – Jenkins Package Installation**
+** Jenkins Package Installation**
 
 This screenshot shows the Jenkins package installation process.
 
 <img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 33 43 PM" src="https://github.com/user-attachments/assets/5ff8d938-e19f-4ad0-889c-d2b6c2c49985" />
 
-**Screenshot 14 – Jenkins Service Status**
+** Jenkins Service Status**
 
 This screenshot demonstrates the Jenkins service status after installation.
 
@@ -694,13 +694,13 @@ If the page does not open, check:
 - Whether the browser URL contains `:8080`.
 - Whether the server is listening on port 8080.
 
-**Screenshot 15 – EC2 Public IP Address**
+** EC2 Public IP Address**
 
 This screenshot shows the EC2 instance details used to identify the public IP address.
 
 <img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 30 17 PM" src="https://github.com/user-attachments/assets/3a705b41-ca60-4f43-9cb3-a648319bcd69" />
 
-**Screenshot 16 – Jenkins Unlock Page**
+** Jenkins Unlock Page**
 
 This screenshot demonstrates that Jenkins is accessible through the browser and is waiting for the initial administrator password.
 
@@ -728,11 +728,6 @@ Select **Continue**.
 
 **Security note:** The initial administrator password is confidential. Do not include it in screenshots, reports, GitHub commits or shared documents.
 
-**Screenshot 17 – Initial Administrator Password Retrieval**
-
-This screenshot demonstrates the command used to retrieve the initial password from the Jenkins server.
-
-![Screenshot 17 – Initial password retrieval](https://github.com/user-attachments/assets/ffe762b9-446e-4392-87f5-8bc7180ce292)
 
 ## Step 15: Install Suggested Plugins
 
@@ -747,13 +742,13 @@ Suggested plugins provide commonly used Jenkins functionality and integrations.
 
 Additional plugins can be installed later when required.
 
-**Screenshot 18 – Customize Jenkins Page**
+** Customize Jenkins Page**
 
 This screenshot shows the Jenkins plugin customization page and the suggested-plugin installation option.
 
-![Screenshot 18 – Customize Jenkins](https://github.com/user-attachments/assets/bc2eaf3d-c407-4f12-9a8a-8c95f3b9a1a2)
+<img width="1198" height="945" alt="757631206-bc2eaf3d-8cb7-4707-a09c-f26ba530cfde" src="https://github.com/user-attachments/assets/2ca1edf5-2535-40fd-8bf1-723c0860bfe3" />
 
-**Screenshot 19 – Suggested Plugin Installation**
+** Suggested Plugin Installation**
 
 This screenshot demonstrates the plugin installation process.
 
@@ -775,7 +770,7 @@ Select **Save and Continue**.
 
 Use a strong password and keep the account details private.
 
-**Screenshot 20 – Administrator User Creation**
+** Administrator User Creation**
 
 This screenshot shows the form used to create the first Jenkins administrator account.
 
@@ -799,13 +794,12 @@ Jenkins is ready!
 
 Select **Start using Jenkins**.
 
-**Screenshot 21 – Jenkins URL Configuration**
+** Jenkins URL Configuration**
 
 This screenshot demonstrates the Jenkins URL configuration page.
 
-![Screenshot 21 – Jenkins URL](https://github.com/user-attachments/assets/decc4fe9-446e-4392-87f5-8bc5695b1312)
 
-**Screenshot 22 – Jenkins Setup Completion**
+** Jenkins Setup Completion**
 
 This screenshot shows the final setup completion page.
 
@@ -825,7 +819,7 @@ Explore the main sections:
 
 The dashboard confirms that the initial Jenkins configuration has been completed.
 
-**Screenshot 23 – Jenkins Dashboard**
+** Jenkins Dashboard**
 
 This screenshot demonstrates the Jenkins dashboard after the initial setup.
 
@@ -847,7 +841,7 @@ internship pipeline
 
 Jenkins creates the new pipeline job and opens its configuration page.
 
-**Screenshot 24 – New Pipeline Job**
+** New Pipeline Job**
 
 This screenshot shows the New Item page where the pipeline job name and job type are selected.
 
@@ -917,13 +911,13 @@ The `steps` section contains the instructions executed inside each stage.
 
 **Important:** This demonstration script uses `echo` commands only. Actual Git checkout, Maven build, testing and deployment require additional commands and project configuration.
 
-**Screenshot 25 – Pipeline Configuration**
+** Pipeline Configuration**
 
 This screenshot shows the pipeline configuration page and the area where the pipeline script is entered.
 
 ![Screenshot 25 – Pipeline configuration](https://github.com/user-attachments/assets/a98d90d7-305a-4675-8e78-d060573b666b)
 
-**Screenshot 26 – Pipeline Script**
+** Pipeline Script**
 
 This screenshot demonstrates the pipeline script entered in the Jenkins configuration.
 
@@ -942,7 +936,7 @@ After saving the pipeline configuration:
 
 Jenkins executes the stages in the order defined in the pipeline script.
 
-**Screenshot 27 – Build Now**
+** Build Now**
 
 This screenshot demonstrates the pipeline job page and the Build Now action used to start execution.
 
@@ -961,7 +955,7 @@ A successful pipeline is generally indicated by a blue or green success status, 
 
 A failed build indicates that an error occurred during execution.
 
-**Screenshot 28 – Build History and Status**
+** Build History and Status**
 
 This screenshot shows the pipeline build history and the execution result.
 
@@ -987,7 +981,7 @@ Finished: SUCCESS
 
 If the output contains an error, identify the stage where it occurred and review the corresponding messages.
 
-**Screenshot 29 – Pipeline Console Output**
+** Pipeline Console Output**
 
 This screenshot demonstrates the console output used to inspect the pipeline execution.
 
@@ -1016,25 +1010,24 @@ Pipeline Stage View
 
 The plugin makes pipeline execution easier to understand by displaying stages and their statuses.
 
-**Screenshot 30 – Manage Jenkins**
+** Manage Jenkins**
 
 This screenshot demonstrates the Jenkins administration interface used to access plugin management.
 
 <img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/79d43980-9288-4908-a26a-780911c7af84" />
 
-**Screenshot 31 – Plugin Management**
+** Plugin Management**
 
 This screenshot shows the Jenkins plugin management interface.
 
 <img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/92c983a2-c452-499a-b107-5513b7cfef26" />
 
-**Screenshot 32 – Pipeline Stage View Plugin**
+** Pipeline Stage View Plugin**
 
 This screenshot demonstrates the Pipeline Stage View plugin selection or installation process.
 
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/58cbde28-430a-4c3b-a04c-5aebe2125630" />
 
-**Screenshot 33 – Plugin Installation Result**
+** Plugin Installation Result**
 
 This screenshot shows the plugin installation result and the related Jenkins interface.
 
@@ -1059,13 +1052,14 @@ It helps users identify:
 - Which stages failed.
 - How the pipeline is organized.
 
-**Screenshot 34 – Pipeline Stage View**
+** Pipeline Stage View**
 
 This screenshot demonstrates the pipeline stages displayed in Jenkins after installing the plugin.
 
-![Screenshot 34 – Pipeline Stage View](https://github.com/user-attachments/assets/9f7b5ca7-1c1e-4a75-908e-7703aafbe24c)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/58cbde28-430a-4c3b-a04c-5aebe2125630" />
 
-**Screenshot 35 – Pipeline Execution Diagram**
+
+** Pipeline Execution Diagram**
 
 This screenshot provides another view of the pipeline stages and their execution status.
 
