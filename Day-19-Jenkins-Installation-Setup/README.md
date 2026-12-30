@@ -721,6 +721,7 @@ Retrieve it using:
 ```bash
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 34 52 PM" src="https://github.com/user-attachments/assets/1003c555-8949-4e62-b56b-7e500fad22e7" />
 
 Copy the password and enter it on the Jenkins Unlock page.
 
@@ -742,7 +743,7 @@ Suggested plugins provide commonly used Jenkins functionality and integrations.
 
 Additional plugins can be installed later when required.
 
-** Customize Jenkins Page**
+**Customize Jenkins Page**
 
 This screenshot shows the Jenkins plugin customization page and the suggested-plugin installation option.
 
