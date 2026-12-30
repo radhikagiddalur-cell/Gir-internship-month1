@@ -335,6 +335,7 @@ This screenshot shows the instance name `Jenkins-master` and the selected Ubuntu
 ```text
 m7i-flex.large
 ```
+<img width="1238" height="633" alt="757621521-aecdf7e2-f338-4651-825e-a4304abb4ccc-2" src="https://github.com/user-attachments/assets/0f131a4d-09de-41db-b7ae-4f07aac9b8d7" />
 
 2. Under Key pair, select an existing key pair or create a new one.
 3. Download the private key if a new key pair is created.
@@ -355,6 +356,8 @@ This screenshot demonstrates the selected EC2 instance type and SSH key-pair con
 5. Add an inbound custom TCP rule for port 8080.
 6. Restrict Jenkins access on port 8080 to your own IP address or another approved network.
 7. Review the configuration before launching.
+   
+<img width="1847" height="941" alt="757622403-b373fba7-8c95-4786-9cc0-1cf43449a5fe" src="https://github.com/user-attachments/assets/0377b799-47b8-408b-9d77-23d3d88963cc" />
 
 **Important network configuration:**
 
@@ -695,13 +698,13 @@ If the page does not open, check:
 
 This screenshot shows the EC2 instance details used to identify the public IP address.
 
-![Screenshot 15 – EC2 public IP](https://github.com/user-attachments/assets/230bcb1b-112a-4a65-9e31-e12e86e23588)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 30 17 PM" src="https://github.com/user-attachments/assets/3a705b41-ca60-4f43-9cb3-a648319bcd69" />
 
 **Screenshot 16 – Jenkins Unlock Page**
 
 This screenshot demonstrates that Jenkins is accessible through the browser and is waiting for the initial administrator password.
 
-![Screenshot 16 – Unlock Jenkins](https://github.com/user-attachments/assets/6cbad8d9-a609-4324-b908-ab40fd07cb24)
+<img width="1532" height="986" alt="757628691-6cbad8d9-a609-4324-b908-ab40fd07cb24" src="https://github.com/user-attachments/assets/dada0e37-9ea7-4c45-900d-d9b7724bda55" />
 
 ## Step 14: Retrieve the Initial Administrator Password
 
@@ -754,7 +757,7 @@ This screenshot shows the Jenkins plugin customization page and the suggested-pl
 
 This screenshot demonstrates the plugin installation process.
 
-![Screenshot 19 – Plugin installation](https://github.com/user-attachments/assets/7d5a105f-144d-4d79-86a1-3fb5df838a3d)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/c954a5a7-57cc-4f3a-af7c-4756e2d9f229" />
 
 ## Step 16: Create the First Administrator User
 
@@ -806,7 +809,7 @@ This screenshot demonstrates the Jenkins URL configuration page.
 
 This screenshot shows the final setup completion page.
 
-![Screenshot 22 – Jenkins ready](https://github.com/user-attachments/assets/e4e7743c-20e2-4c56-b25c-1fb9a5a890ce)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/73dc928c-77ef-4084-ac3b-7b606c8659b2" />
 
 ## Step 18: Open the Jenkins Dashboard
 
@@ -851,6 +854,8 @@ This screenshot shows the New Item page where the pipeline job name and job type
 ![Screenshot 24 – Create pipeline job](https://github.com/user-attachments/assets/85a85323-534e-47d7-a233-117338af740e)
 
 ## Step 20: Configure the Pipeline Script
+
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/08d92966-21f7-42d1-926b-808d203c8c66" />
 
 After creating the pipeline job:
 
@@ -922,7 +927,8 @@ This screenshot shows the pipeline configuration page and the area where the pip
 
 This screenshot demonstrates the pipeline script entered in the Jenkins configuration.
 
-![Screenshot 26 – Pipeline script](https://github.com/user-attachments/assets/2a689a70-4bf1-4192-9442-90026b96c0fa)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 02 30 PM" src="https://github.com/user-attachments/assets/0bf76f99-4e5a-4c00-a946-4bb702d09a1d" />
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 03 09 PM" src="https://github.com/user-attachments/assets/3d7ac353-686c-4514-94d4-5463a42d5bc0" />
 
 ## Step 21: Execute the Pipeline
 
@@ -985,7 +991,7 @@ If the output contains an error, identify the stage where it occurred and review
 
 This screenshot demonstrates the console output used to inspect the pipeline execution.
 
-![Screenshot 29 – Console output](https://github.com/user-attachments/assets/63cf71fd-135f-4863-be79-0853f9f17f34)
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 04 10 PM" src="https://github.com/user-attachments/assets/246a4f57-bb83-482e-9cfd-a8c44a901cac" />
 
 ## Step 24: Install the Pipeline Stage View Plugin
 
@@ -1014,19 +1020,19 @@ The plugin makes pipeline execution easier to understand by displaying stages an
 
 This screenshot demonstrates the Jenkins administration interface used to access plugin management.
 
-![Screenshot 30 – Manage Jenkins](https://github.com/user-attachments/assets/dbac9dea-9012-4b63-9de5-5121a0d40b8a)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/79d43980-9288-4908-a26a-780911c7af84" />
 
 **Screenshot 31 – Plugin Management**
 
 This screenshot shows the Jenkins plugin management interface.
 
-![Screenshot 31 – Plugin management](https://github.com/user-attachments/assets/d044d03b-0f95-4964-b462-878f195aae76)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/92c983a2-c452-499a-b107-5513b7cfef26" />
 
 **Screenshot 32 – Pipeline Stage View Plugin**
 
 This screenshot demonstrates the Pipeline Stage View plugin selection or installation process.
 
-![Screenshot 32 – Pipeline Stage View plugin](https://github.com/user-attachments/assets/996a5b3a-7f2f-4fb1-9492-0dabee00043b)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/58cbde28-430a-4c3b-a04c-5aebe2125630" />
 
 **Screenshot 33 – Plugin Installation Result**
 
@@ -1063,7 +1069,7 @@ This screenshot demonstrates the pipeline stages displayed in Jenkins after inst
 
 This screenshot provides another view of the pipeline stages and their execution status.
 
-![Screenshot 35 – Pipeline execution diagram](https://github.com/user-attachments/assets/fb458c19-a905-461e-9a99-86dafdc4f4b7)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/7fa7b541-d988-48ec-ab74-077fafe23baa" />
 
 ---
 
