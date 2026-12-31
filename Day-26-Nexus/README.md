@@ -8,135 +8,240 @@
 
 ---
 
-## 1. Introduction to Nexus
+# 1. Introduction to Nexus Repository Manager
 
-Nexus Repository Manager is an artifact repository manager used to store, organize, and distribute software components and build artifacts. It can store packages such as JAR files, WAR files, and other supported formats.
+Nexus Repository Manager is an artifact repository management tool used to store, organize, and distribute software components and build artifacts.
 
-Nexus helps development teams share build outputs and manage dependencies from a central location. It can be integrated with Jenkins to automate the process of building an application and deploying its artifacts.
+During software development, applications depend on different libraries and packages. Nexus provides a centralized location to manage these dependencies and store generated artifacts.
 
-Maven commonly uses two types of hosted repositories:
+Nexus supports several repository formats, including:
 
-- **Maven Releases:** Stores stable, versioned release artifacts.
-- **Maven Snapshots:** Stores development artifacts that may be updated frequently.
+- Maven
+- Docker
+- npm
+- NuGet
+- PyPI
+- Raw repositories
 
-## 2. Objectives
+It is commonly integrated with build automation tools such as Jenkins and Maven.
 
-- Install and start Nexus Repository Manager on an EC2 instance.
-- Complete the initial Nexus web setup.
-- Identify the Maven release and snapshot repositories.
-- Configure Maven deployment using `pom.xml` and `settings.xml`.
-- Deploy a Maven artifact to Nexus.
-- Add Nexus credentials and tool configuration in Jenkins.
-- Create and run a Jenkins pipeline for automated deployment.
+## 1.1 Types of Maven Repositories
 
-## 3. Installing and Configuring Nexus on an EC2 Instance
+### Maven Releases
 
-### Step 1: Connect to the EC2 instance
+A release repository stores stable versions of software artifacts.
 
-1. Open the AWS Management Console.
-2. Navigate to **EC2 → Instances**.
-3. Select the EC2 instance on which Nexus will be installed.
-4. Connect through SSH using the correct username and private key.
-5. Move to the `/opt` directory:
+Example:
+
+`1.0.0`, `1.1.0`
+
+### Maven Snapshots
+
+A snapshot repository stores development versions of artifacts that may change during development.
+
+Example:
+
+`1.0-SNAPSHOT`
+
+## 1.2 Objectives
+
+- Understand Nexus Repository Manager.
+- Install Nexus on an Ubuntu EC2 instance.
+- Configure Nexus as a system service.
+- Access the Nexus web interface.
+- Configure Maven release and snapshot repositories.
+- Configure Maven `pom.xml` and `settings.xml`.
+- Deploy artifacts using Maven.
+- Integrate Nexus with Jenkins.
+- Configure Nexus credentials in Jenkins.
+- Automate artifact deployment through a Jenkins pipeline.
+
+---
+
+# 2. Installing and Configuring Nexus on an EC2 Instance
+
+## Step 1: Connect to the Ubuntu EC2 Instance
+
+First, I opened the AWS Management Console and selected the EC2 instance where Nexus was to be installed.
+
+I connected to the Ubuntu instance using SSH from the Mac Terminal.
+
+Example:
+
+```bash
+ssh -i "Aws.pem" ubuntu@YOUR_EC2_PUBLIC_IP
+```
+
+After connecting, I moved to the `/opt` directory.
 
 ```bash
 cd /opt
 ```
 
-The `/opt` directory is commonly used for optional third-party application software.
+The `/opt` directory is commonly used for installing optional third-party software.
 
-**Screenshot:** Add your EC2 connection and `/opt` directory screenshot here.
+**Screenshot 01 – Connecting to the EC2 instance**
 
-### Step 2: Download the Nexus archive
+![Screenshot 01](./Day26_files/image001.png)
 
-Download the Nexus Repository Manager distribution archive from the official Sonatype download source. Use the download URL and version selected for your practical.
+## Step 2: Update Ubuntu Packages
 
-Example command pattern:
+Before installing Nexus, I updated the package information.
 
 ```bash
-sudo wget -O nexus.tar.gz "<NEXUS_DOWNLOAD_URL>"
+sudo apt update
 ```
 
-Replace the placeholder with the actual download URL. Do not copy the placeholder command without adding a valid URL.
+This command refreshes the package lists available from the configured repositories.
 
-**Screenshot:** Add the Nexus download screenshot here.
+**Screenshot 02 – Updating Ubuntu packages**
 
-### Step 3: Verify the downloaded archive
+![Screenshot 02](./Day26_files/image002.png)
 
-List the downloaded file and check that it exists and has a non-zero size:
+## Step 3: Download the Nexus Archive
+
+I downloaded the Nexus Repository Manager distribution archive from the official Sonatype download source.
+
+The downloaded archive is a compressed `.tar.gz` file.
+
+The download URL and Nexus version should match the distribution selected for the practical.
+
+**Screenshot 03 – Downloading Nexus**
+
+![Screenshot 03](./Day26_files/image003.png)
+
+## Step 4: Verify the Downloaded Archive
+
+After downloading the archive, I checked the contents of the `/opt` directory.
 
 ```bash
-ls -lh nexus.tar.gz
+ls -lh
 ```
 
-If a checksum is provided by the download source, verify it before extracting the archive.
+I verified that the Nexus archive was available before extracting it.
 
-**Screenshot:** Add the downloaded archive verification screenshot here.
+**Screenshot 04 – Checking the downloaded archive**
 
-### Step 4: Extract the archive
+![Screenshot 04](./Day26_files/image004.png)
 
-Extract the downloaded `.tar.gz` file:
+## Step 5: Extract the Nexus Archive
+
+I extracted the downloaded archive using:
 
 ```bash
-sudo tar -xvzf nexus.tar.gz
+sudo tar -xzf nexus-*.tar.gz
 ```
 
-The extracted directory name depends on the Nexus version downloaded.
+This created the Nexus application directory.
 
-**Screenshot:** Add the archive extraction screenshot here.
-
-### Step 5: Rename the extracted directory
-
-Rename the extracted Nexus directory to a stable path. First check the exact extracted directory name using `ls`, then use the matching name in the command.
-
-Example:
+I checked the extracted directory:
 
 ```bash
-sudo mv nexus-<version> nexus
+ls -l
 ```
 
-The resulting installation path in this practical is `/opt/nexus`.
+**Screenshot 05 – Extracting Nexus**
 
-**Screenshot:** Add the renamed Nexus directory screenshot here.
+![Screenshot 05](./Day26_files/image005.png)
 
-### Step 6: Create a dedicated Nexus service user
+## Step 6: Rename the Nexus Directory
 
-Create a separate operating-system user to run Nexus rather than running the application as root.
-
-Example:
+To make the application path easier to manage, I renamed the extracted Nexus directory.
 
 ```bash
-sudo useradd --system --no-create-home --shell /bin/false nexus
+sudo mv nexus-* nexus
+```
+
+If the directory is already named `nexus`, this step is not required.
+
+I verified the directory:
+
+```bash
+ls -l /opt
+```
+
+**Screenshot 06 – Renaming the Nexus directory**
+
+![Screenshot 06](./Day26_files/image006.png)
+
+## Step 7: Create a Dedicated Nexus User
+
+I created a separate Linux user to run Nexus instead of running the application as the root user.
+
+```bash
+sudo adduser --system --group --home /opt/sonatype-work nexus
+```
+
+I assigned ownership of the Nexus application and data directories.
+
+```bash
 sudo chown -R nexus:nexus /opt/nexus
+sudo chown -R nexus:nexus /opt/sonatype-work
 ```
 
-If a separate Nexus data directory is used, assign the required ownership to that directory as well. Follow the directory paths used in your installation.
+A dedicated service account helps separate the application from other system processes.
 
-**Screenshot:** Add the Nexus service user and ownership screenshot here.
+**Screenshot 07 – Creating the Nexus service user**
 
-### Step 7: Configure Nexus VM options
+![Screenshot 07](./Day26_files/image007.png)
 
-Open the Nexus VM options file:
+## Step 8: Configure Nexus VM Options
+
+I opened the Nexus VM options file.
 
 ```bash
 sudo nano /opt/nexus/bin/nexus.vmoptions
 ```
 
-Review the memory and other JVM options according to the available EC2 resources and the values used in your practical. Save using `Ctrl + O`, press `Enter`, and exit using `Ctrl + X`.
+I checked the configuration, including the data directory and JVM memory options.
 
-Do not use memory settings larger than the instance can support.
+Example data-directory setting:
 
-**Screenshot:** Add the edited Nexus VM options screenshot here.
+```text
+-Dkaraf.data=/opt/sonatype-work/nexus3
+```
 
-### Step 8: Create the Nexus systemd service file
+The memory settings should be suitable for the available EC2 instance resources. I saved the file after reviewing the configuration.
 
-Create a service file so Nexus can be managed using `systemctl`:
+Save using:
+
+- `Ctrl + O`
+- Press `Enter`
+- `Ctrl + X`
+
+**Screenshot 08 – Editing Nexus VM options**
+
+![Screenshot 08](./Day26_files/image008.png)
+
+## Step 9: Configure Nexus to Run as the Service User
+
+I opened the Nexus runtime configuration.
+
+```bash
+sudo nano /opt/nexus/bin/nexus.rc
+```
+
+I configured the service user:
+
+```text
+run_as_user="nexus"
+```
+
+This tells the Nexus startup script to run under the dedicated Nexus account.
+
+**Screenshot 09 – Configuring the Nexus service user**
+
+![Screenshot 09](./Day26_files/image009.png)
+
+## Step 10: Create a systemd Service File
+
+To manage Nexus through systemd, I created a service file.
 
 ```bash
 sudo nano /etc/systemd/system/nexus.service
 ```
 
-Use the service configuration appropriate to the installed Nexus version and paths. A basic example is shown below; verify it against the official documentation and your practical setup before using it:
+I added the following configuration:
 
 ```ini
 [Unit]
@@ -150,123 +255,218 @@ User=nexus
 Group=nexus
 ExecStart=/opt/nexus/bin/nexus start
 ExecStop=/opt/nexus/bin/nexus stop
-Restart=on-abort
+Restart=on-failure
+RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-**Screenshot:** Add the Nexus service file screenshot here.
+The service file defines how systemd starts, stops, and monitors Nexus.
 
-### Step 9: Save the service file
+**Screenshot 10 – Creating the Nexus service file**
 
-Save the service file using `Ctrl + O`, press `Enter`, and exit using `Ctrl + X`. Confirm that the file exists:
+![Screenshot 10](./Day26_files/image010.png)
 
-```bash
-sudo ls -l /etc/systemd/system/nexus.service
-```
+## Step 11: Save and Reload the Service Configuration
 
-**Screenshot:** Add the saved service file screenshot here.
-
-### Step 10: Enable and start Nexus
-
-Reload systemd, enable the service at boot, start it, and check its status:
+I saved the service file and reloaded systemd.
 
 ```bash
 sudo systemctl daemon-reload
+```
+
+I enabled Nexus to start automatically when the EC2 instance boots.
+
+```bash
 sudo systemctl enable nexus
+```
+
+**Screenshot 11 – Reloading systemd and enabling Nexus**
+
+![Screenshot 11](./Day26_files/image011.png)
+
+## Step 12: Start and Check the Nexus Service
+
+I started Nexus using:
+
+```bash
 sudo systemctl start nexus
+```
+
+I checked the service status:
+
+```bash
 sudo systemctl status nexus
 ```
 
-The service should show `active (running)` when it starts successfully. If it fails, inspect the service logs:
+When Nexus starts correctly, the service should show:
+
+`active (running)`
+
+I also checked the service logs when required:
 
 ```bash
 sudo journalctl -u nexus -n 100 --no-pager
 ```
 
-**Screenshot:** Add the Nexus service status screenshot here.
+Nexus startup may take some time, depending on the EC2 instance resources.
 
-### Step 11: Open the Nexus login page
+**Screenshot 12 – Starting and checking Nexus**
 
-Open a browser and enter the Nexus URL using the EC2 instance's reachable public IP or DNS name and port `8081`:
+![Screenshot 12](./Day26_files/image012.png)
+
+## Step 13: Configure the EC2 Security Group
+
+To access the Nexus web interface, I checked the EC2 security group configuration.
+
+Nexus commonly uses port `8081` for its web interface.
+
+I ensured that inbound TCP access to port `8081` was restricted to the trusted source IP address or network used for the practical.
+
+I avoided opening the management interface to all internet traffic.
+
+**Screenshot 13 – EC2 security group configuration**
+
+![Screenshot 13](./Day26_files/image013.png)
+
+## Step 14: Open the Nexus Web Interface
+
+After starting Nexus, I opened a browser and entered:
 
 ```text
-http://<EC2_PUBLIC_IP>:8081
+http://YOUR_EC2_PUBLIC_IP:8081
 ```
 
-Ensure the EC2 security group allows inbound TCP port `8081` only from trusted source IP addresses.
+The Nexus login page appeared after the application completed startup.
 
-**Screenshot:** Add the Nexus login page screenshot here.
+**Screenshot 14 – Nexus login page**
 
-### Step 12: Log in for the first time
+![Screenshot 14](./Day26_files/image014.png)
 
-Use the username `admin`. Retrieve the initial password from the server's Nexus data directory. In a standard installation, the file is commonly located at:
+## Step 15: Retrieve the Initial Admin Password
+
+For the first login, Nexus generates an initial administrator password on the server.
+
+I retrieved it using:
 
 ```bash
-sudo cat /nexus-data/admin.password
+sudo cat /opt/sonatype-work/nexus3/admin.password
 ```
 
-The exact data directory may differ if it was customized. Keep the initial password private and do not include it in screenshots or this repository.
+I used the username:
 
-**Screenshot:** Add the first-time login screenshot with all password fields hidden.
+`admin`
 
-### Step 13: Set a new admin password
+The initial password was entered into the Nexus login page.
 
-Follow the first-time setup wizard and set a new secure password for the Nexus admin account. Store it in an approved password manager.
+The password should be kept private and must not be uploaded to GitHub.
 
-**Screenshot:** Add the password update confirmation screenshot without showing the password.
+**Screenshot 15 – Retrieving the initial admin password**
 
-### Step 14: Complete the initial setup
+![Screenshot 15](./Day26_files/image015.png)
 
-Complete the remaining setup wizard options. Choose whether anonymous access should be enabled according to the security requirements of the practical. Then open the **Browse** section.
+## Step 16: Complete the Initial Setup
 
-For a secured environment, avoid enabling anonymous access unless it is genuinely required.
+After the first login, I completed the initial configuration.
 
-**Screenshots:** Add the setup wizard and Nexus Browse page screenshots here.
+I created a new administrator password and reviewed the anonymous-access setting.
 
-### Step 15: Check the Maven repositories
+Anonymous access should only be enabled when it is appropriate for the repository's security requirements.
 
-In the Nexus **Browse** section, locate the Maven repositories:
+**Screenshot 16 – Changing the administrator password**
+
+![Screenshot 16](./Day26_files/image016.png)
+
+**Screenshot 17 – Completing the initial setup**
+
+![Screenshot 17](./Day26_files/image017.png)
+
+## Step 17: Open the Browse Section
+
+After completing the setup, I opened the **Browse** section.
+
+The Browse section displays the repositories configured in Nexus.
+
+I reviewed the available Maven repositories.
+
+**Screenshot 18 – Nexus Browse section**
+
+![Screenshot 18](./Day26_files/image018.png)
+
+## Step 18: Check Maven Release and Snapshot Repositories
+
+I checked the Maven repositories in Nexus.
+
+The required repository types were:
 
 - `maven-releases`
 - `maven-snapshots`
 
-Note the repository URLs shown by your Nexus instance. Prepare Maven's `distributionManagement` configuration using the correct URLs and repository IDs.
+The release repository is used for stable application versions, while the snapshot repository is used for development versions.
 
-**Screenshots:** Add the Maven repository list and repository URL screenshots here.
+If these repositories are not available, they must be created using the appropriate Maven hosted repository configuration.
 
-### Step 16: Update the project's `pom.xml`
+**Screenshot 19 – Maven repositories in Nexus**
 
-Open the Maven project's `pom.xml` file and add the Nexus repository details under `distributionManagement`.
+![Screenshot 19](./Day26_files/image019.png)
 
-Example structure (replace the example host with your Nexus address):
+**Screenshot 20 – Repository configuration**
+
+![Screenshot 20](./Day26_files/image020.png)
+
+---
+
+# 3. Maven Configuration for Nexus Deployment
+
+## Step 19: Update the Project pom.xml
+
+I opened the Maven project's `pom.xml` file.
+
+I added the `distributionManagement` configuration to specify where Maven should upload release and snapshot artifacts.
+
+Example:
 
 ```xml
 <distributionManagement>
     <repository>
         <id>nexus-releases</id>
-        <name>Nexus Releases</name>
-        <url>http://<NEXUS_HOST>:8081/repository/maven-releases/</url>
+        <url>http://YOUR_EC2_PRIVATE_OR_PUBLIC_IP:8081/repository/maven-releases/</url>
     </repository>
 
     <snapshotRepository>
         <id>nexus-snapshots</id>
-        <name>Nexus Snapshots</name>
-        <url>http://<NEXUS_HOST>:8081/repository/maven-snapshots/</url>
+        <url>http://YOUR_EC2_PRIVATE_OR_PUBLIC_IP:8081/repository/maven-snapshots/</url>
     </snapshotRepository>
 </distributionManagement>
 ```
 
-The repository IDs in this file must match the corresponding server IDs in Maven `settings.xml`.
+The repository IDs must match the corresponding server IDs configured in Maven `settings.xml`.
 
-**Screenshot:** Add the updated `pom.xml` screenshot here.
+For a production environment, use HTTPS and a trusted network connection.
 
-### Step 17: Prepare Maven `settings.xml`
+**Screenshot 21 – Updating pom.xml**
 
-Create or update the Maven `settings.xml` file. Add server entries whose IDs match the repository IDs in `pom.xml`.
+![Screenshot 21](./Day26_files/image021.png)
 
-Example:
+## Step 20: Configure Maven settings.xml
+
+Maven uses the `settings.xml` file to store repository authentication details.
+
+The file is normally located at:
+
+```text
+~/.m2/settings.xml
+```
+
+I opened or created the file:
+
+```bash
+mkdir -p ~/.m2
+nano ~/.m2/settings.xml
+```
+
+Example configuration:
 
 ```xml
 <settings>
@@ -274,126 +474,242 @@ Example:
         <server>
             <id>nexus-releases</id>
             <username>YOUR_NEXUS_USERNAME</username>
-            <password>YOUR_NEXUS_PASSWORD_OR_TOKEN</password>
+            <password>YOUR_NEXUS_PASSWORD</password>
         </server>
+
         <server>
             <id>nexus-snapshots</id>
             <username>YOUR_NEXUS_USERNAME</username>
-            <password>YOUR_NEXUS_PASSWORD_OR_TOKEN</password>
+            <password>YOUR_NEXUS_PASSWORD</password>
         </server>
     </servers>
 </settings>
 ```
 
-Use your own Nexus account details. Do not commit real passwords or tokens. For a real project, use an encrypted Maven password or inject credentials securely through the build environment.
+I replaced the placeholders with the appropriate Nexus authentication details.
 
-**Screenshots:** Add the `settings.xml` configuration screenshots with secret values hidden.
+**Important:** Do not commit real Nexus passwords or credentials to a public GitHub repository.
 
-### Step 18: Verify Maven settings
+**Screenshot 22 – Configuring Maven settings.xml**
 
-Check that the Maven settings file is saved in the correct location and that the server IDs match the IDs in `pom.xml`.
+![Screenshot 22](./Day26_files/image022.png)
 
-The usual user-level location is:
+**Screenshot 23 – Adding Maven server credentials**
 
-```text
-~/.m2/settings.xml
+![Screenshot 23](./Day26_files/image023.png)
+
+## Step 21: Verify Maven Configuration
+
+After saving the Maven settings file, I checked that it was present.
+
+```bash
+ls -l ~/.m2/settings.xml
 ```
 
-Do not print or share the secret values while verifying the file.
+I also verified that the repository IDs in `pom.xml` matched the server IDs in `settings.xml`.
 
-**Screenshot:** Add the Maven settings verification screenshot here.
+**Screenshot 24 – Verifying Maven settings**
 
-### Step 19: Build and deploy using Maven
+![Screenshot 24](./Day26_files/image024.png)
 
-From the project directory, run:
+## Step 22: Build and Deploy the Maven Project
+
+I moved to the Maven project directory.
+
+```bash
+cd /path/to/your/maven-project
+```
+
+I executed:
 
 ```bash
 mvn clean deploy
 ```
 
-This command cleans previous build output, executes the Maven build lifecycle, and deploys the generated artifact to the repository configured in `distributionManagement`.
+This command:
 
-The project version determines whether Maven deploys to the release or snapshot repository. A version ending in `-SNAPSHOT` is treated as a snapshot version.
+1. Removes the previous build output.
+2. Compiles the application.
+3. Runs the configured test lifecycle.
+4. Packages the application.
+5. Uploads the generated artifact to the configured Nexus repository.
 
-**Screenshots:** Add the Maven command and deployment output screenshots here. Hide any credentials or sensitive information.
+**Screenshot 25 – Running Maven clean deploy**
 
-### Step 20: Verify the deployed artifact
+![Screenshot 25](./Day26_files/image025.png)
 
-After Maven reports a successful deployment:
+## Step 23: Verify the Maven Deployment Output
 
-1. Open the Nexus web interface.
-2. Select **Browse**.
-3. Open the relevant Maven repository.
-4. Locate the project group, artifact, and version.
-5. Confirm that the expected artifact files are present.
+After executing the Maven command, I checked the terminal output.
 
-**Screenshots:** Add the successful Maven build and deployed artifact screenshots here.
+A successful deployment should show a successful build result and an upload operation to the configured Nexus repository.
+
+If the deployment fails, I checked the error message to identify whether it was caused by authentication, repository configuration, connectivity, or build issues.
+
+**Screenshot 26 – Maven deployment output**
+
+![Screenshot 26](./Day26_files/image026.png)
+
+## Step 24: Verify the Deployed Artifact in Nexus
+
+I returned to the Nexus web interface.
+
+I opened the `maven-releases` or `maven-snapshots` repository, depending on the project version.
+
+I checked whether the generated artifact and its version were available.
+
+**Screenshot 27 – Maven build result**
+
+![Screenshot 27](./Day26_files/image027.png)
+
+**Screenshot 28 – Artifact available in Nexus**
+
+![Screenshot 28](./Day26_files/image028.png)
 
 ---
 
-## 4. Nexus Integration Using Jenkins
+# 4. Nexus Repository Manager Integration with Jenkins
 
-### Step 1: Check the Jenkins service
+## Step 25: Check the Jenkins Service
 
-Connect to the Jenkins EC2 instance and check the service status:
+I connected to the Jenkins EC2 instance and checked the Jenkins service status.
 
 ```bash
 sudo systemctl status jenkins
 ```
 
-If Jenkins is not running, inspect its logs before proceeding.
+If Jenkins is not running, I checked its service logs before attempting to restart it.
 
-**Screenshot:** Add the Jenkins service status screenshot here.
+```bash
+sudo journalctl -u jenkins -n 100 --no-pager
+```
 
-### Step 2: Open Jenkins
+**Screenshot 29 – Checking Jenkins service status**
 
-Open Jenkins in a browser using the reachable EC2 public IP or DNS name and the Jenkins port configured in your environment. Log in using your Jenkins account.
+![Screenshot 29](./Day26_files/image029.png)
 
-**Screenshot:** Add the Jenkins home or login screenshot here.
+## Step 26: Open the Jenkins Dashboard
 
-### Step 3: Create a Pipeline job
+I opened the Jenkins web interface using the Jenkins EC2 public address and configured port.
 
-1. Select **New Item** in Jenkins.
-2. Enter a suitable job name.
-3. Select **Pipeline**.
-4. Click **OK** to open the job configuration.
+Example:
 
-**Screenshot:** Add the Pipeline job creation screenshot here.
+```text
+http://YOUR_JENKINS_PUBLIC_IP:8080
+```
 
-### Step 4: Add Nexus credentials to Jenkins
+I logged in using my Jenkins account.
 
-Navigate to **Manage Jenkins → Credentials** and add the Nexus login details.
+**Screenshot 30 – Jenkins dashboard**
 
-1. Open the appropriate credentials store and domain.
-2. Click **Add Credentials**.
-3. Select **Username with password**.
-4. Enter the Nexus username and password or token.
-5. Set a credential ID, for example `nexus-credentials-id`.
-6. Save the credentials.
+![Screenshot 30](./Day26_files/image030.png)
 
-Use the same credential ID in the Jenkins pipeline. Never display the password or token in screenshots.
+## Step 27: Create a New Jenkins Pipeline Job
 
-**Screenshots:** Add the Credentials page, credential type, and saved credential screenshots here with secret values hidden.
+I selected **New Item** from the Jenkins dashboard.
 
-### Step 5: Configure JDK and Maven tools
+I entered a suitable job name and selected **Pipeline** as the job type.
 
-Navigate to **Manage Jenkins → Tools**.
+I clicked OK to create the job.
 
-1. Check the configured JDK installation.
-2. Check the configured Maven installation.
-3. Confirm the installation names.
-4. Ensure that the tool names referenced in the Jenkinsfile exactly match the configured names.
-5. Save the configuration.
+**Screenshot 31 – Creating a Jenkins Pipeline job**
 
-The JDK is used for Java compilation and execution, while Maven builds the project and manages its dependencies.
+![Screenshot 31](./Day26_files/image031.png)
 
-**Screenshots:** Add the JDK and Maven tool configuration screenshots here.
+## Step 28: Add Nexus Credentials to Jenkins
 
-### Step 6: Enter the Pipeline script
+To allow Jenkins to authenticate with Nexus, I opened:
 
-In the Pipeline job configuration, select **Pipeline script** and enter a pipeline that checks out the source code, builds the Maven project, and deploys the artifact to Nexus.
+**Manage Jenkins → Credentials**
 
-Example Declarative Pipeline (replace the Git URL, branch, tool names, and credential ID with the values used in your Jenkins setup):
+I selected the appropriate credentials store and clicked **Add Credentials**.
+
+I selected **Username with password** and entered:
+
+| Field | Configuration |
+|---|---|
+| Kind | Username with password |
+| Username | Nexus username |
+| Password | Nexus password |
+| ID | `nexus-credentials-id` |
+| Description | Nexus Repository Credentials |
+
+I saved the credentials.
+
+The ID is used by the Jenkins pipeline to access the stored authentication details.
+
+**Screenshot 32 – Opening Jenkins Credentials**
+
+![Screenshot 32](./Day26_files/image032.png)
+
+**Screenshot 33 – Adding Nexus credentials**
+
+![Screenshot 33](./Day26_files/image033.png)
+
+**Screenshot 34 – Selecting credential type**
+
+![Screenshot 34](./Day26_files/image034.png)
+
+**Screenshot 35 – Saving Nexus credentials**
+
+![Screenshot 35](./Day26_files/image035.png)
+
+## Step 29: Configure JDK and Maven Tools
+
+I opened:
+
+**Manage Jenkins → Tools**
+
+I checked the configured JDK and Maven installations.
+
+The names used in the pipeline must match the names configured in Jenkins.
+
+Example:
+
+| Tool | Example installation name |
+|---|---|
+| JDK | `jdk25` |
+| Maven | `m1` |
+
+I saved the tool configuration.
+
+**Screenshot 36 – Opening Jenkins Tools**
+
+![Screenshot 36](./Day26_files/image036.png)
+
+**Screenshot 37 – JDK configuration**
+
+![Screenshot 37](./Day26_files/image037.png)
+
+**Screenshot 38 – Maven configuration**
+
+![Screenshot 38](./Day26_files/image038.png)
+
+**Screenshot 39 – Saving Jenkins tool configuration**
+
+![Screenshot 39](./Day26_files/image039.png)
+
+## Step 30: Configure the Maven Project for Jenkins Deployment
+
+Before configuring the pipeline, I checked the Maven project's `pom.xml`.
+
+It must contain the `distributionManagement` section with the correct Nexus release and snapshot repository URLs.
+
+The repository IDs must match the IDs used in the Maven settings configuration.
+
+The Jenkins agent must also have access to the Nexus server through the configured network.
+
+**Screenshot 40 – Maven project repository configuration**
+
+![Screenshot 40](./Day26_files/image040.png)
+
+## Step 31: Add the Jenkins Pipeline Script
+
+I opened the Pipeline section in the Jenkins job configuration.
+
+I selected **Pipeline script** and added a Declarative Pipeline.
+
+The following example checks out the source code, builds the project, and deploys the artifact to Nexus.
 
 ```groovy
 pipeline {
@@ -404,148 +720,250 @@ pipeline {
         maven 'm1'
     }
 
+    environment {
+        NEXUS_CREDENTIALS = 'nexus-credentials-id'
+    }
+
     stages {
+
         stage('Git Checkout') {
             steps {
                 git branch: 'main',
-                    url: '<YOUR_GIT_REPOSITORY_URL>'
+                    url: 'https://github.com/radhikagiddalur-cell/workshop_app.git'
             }
         }
 
-        stage('Maven Build and Deploy') {
+        stage('Build') {
             steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'nexus-credentials-id',
-                    usernameVariable: 'NEXUS_USER',
-                    passwordVariable: 'NEXUS_PASS'
-                )]) {
+                sh 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('Deploy to Nexus') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'nexus-credentials-id',
+                        usernameVariable: 'NEXUS_USER',
+                        passwordVariable: 'NEXUS_PASSWORD'
+                    )
+                ]) {
                     sh '''
-                        mkdir -p "$HOME/.m2"
-                        cat > "$HOME/.m2/settings.xml" <<EOF
+                        mkdir -p ~/.m2
+
+                        cat > ~/.m2/settings.xml <<EOF
 <settings>
-  <servers>
-    <server>
-      <id>nexus-releases</id>
-      <username>${NEXUS_USER}</username>
-      <password>${NEXUS_PASS}</password>
-    </server>
-    <server>
-      <id>nexus-snapshots</id>
-      <username>${NEXUS_USER}</username>
-      <password>${NEXUS_PASS}</password>
-    </server>
-  </servers>
+    <servers>
+        <server>
+            <id>nexus-releases</id>
+            <username>${NEXUS_USER}</username>
+            <password>${NEXUS_PASSWORD}</password>
+        </server>
+        <server>
+            <id>nexus-snapshots</id>
+            <username>${NEXUS_USER}</username>
+            <password>${NEXUS_PASSWORD}</password>
+        </server>
+    </servers>
 </settings>
 EOF
-                        mvn clean deploy
+
+                        mvn -s ~/.m2/settings.xml clean deploy
                     '''
                 }
             }
         }
     }
+
+    post {
+        always {
+            echo 'Nexus deployment pipeline execution completed.'
+        }
+
+        success {
+            echo 'Artifact deployment completed successfully.'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check the Jenkins Console Output.'
+        }
+    }
 }
 ```
 
-**Important:** This is an illustrative pipeline. The server IDs must match the `distributionManagement` IDs in your `pom.xml`. For production, use a securely managed Maven settings file or a suitable credentials/configuration mechanism, and avoid leaving secrets in workspace files or build logs. Configure workspace cleanup and file permissions as appropriate.
+**Important configuration requirements:**
 
-**Screenshots:** Add your pipeline script screenshots here.
+- The Jenkins credential ID must be `nexus-credentials-id`, or the script must be updated to match the actual ID.
+- The Maven tool names must match the Jenkins Tools configuration.
+- The `pom.xml` must contain the matching repository IDs `nexus-releases` and `nexus-snapshots`.
+- The Nexus URLs must be reachable from the Jenkins build agent.
+- The example assumes the Jenkins agent can create and use its own Maven settings file.
+- The example uses a public repository for source checkout. If your repository is private, configure Git credentials separately.
 
-### Step 7: Save the Pipeline configuration
+**Screenshot 41 – Entering the Jenkins Pipeline script**
 
-After entering the pipeline script:
+![Screenshot 41](./Day26_files/image041.png)
 
-1. Click **Apply** if needed.
-2. Click **Save**.
-3. Reopen the job configuration if necessary to confirm that the script was saved.
+**Screenshot 42 – Pipeline checkout and build stages**
 
-**Screenshot:** Add the saved Jenkins Pipeline configuration screenshot here.
+![Screenshot 42](./Day26_files/image042.png)
 
-### Step 8: Run the Pipeline
+**Screenshot 43 – Nexus deployment stage**
 
-1. Open the Jenkins Pipeline job.
-2. Select **Build Now**.
-3. Open the running build.
-4. Review the Console Output for errors.
-5. Confirm that Maven completes the deployment stage.
+![Screenshot 43](./Day26_files/image043.png)
 
-If the build fails, check the Git repository URL, tool names, Nexus URL, repository IDs, credentials, and network connectivity.
+## Step 32: Save the Pipeline Configuration
 
-**Screenshot:** Add the Jenkins build execution screenshot here.
+After entering the pipeline script, I reviewed the configuration.
 
-### Step 9: Check the Stage View
+I selected **Apply** and then **Save**.
 
-Open the Pipeline **Stage View** and inspect the status of each stage, such as Git Checkout and Maven Build and Deploy.
+**Screenshot 44 – Saving Jenkins Pipeline configuration**
 
-A green stage indicates success. If a stage fails, open its console or stage logs and correct the reported issue before running the pipeline again.
+![Screenshot 44](./Day26_files/image044.png)
 
-**Screenshot:** Add the Jenkins Pipeline Stage View screenshot here.
+## Step 33: Execute the Jenkins Pipeline
 
-### Step 10: Verify the artifact in Nexus
+I opened the Jenkins job and selected **Build Now**.
 
-After the Jenkins pipeline completes successfully:
+Jenkins started the pipeline and executed the configured stages.
 
-1. Open Nexus.
-2. Browse the target Maven repository.
-3. Find the deployed project and version.
-4. Confirm that the artifact generated by Jenkins is present.
+I opened the Console Output to monitor the execution and identify any errors.
 
-This verifies that Jenkins successfully built and deployed the artifact to Nexus.
+**Screenshot 45 – Running the Jenkins pipeline**
 
-**Screenshot:** Add the artifact deployed by Jenkins screenshot here.
+![Screenshot 45](./Day26_files/image045.png)
 
----
+## Step 34: Verify the Jenkins Pipeline Result
 
-## 5. Verification Checklist
+I checked the Jenkins build status and reviewed the pipeline logs.
 
-- [ ] Nexus archive downloaded and extracted successfully.
-- [ ] Nexus service user and file ownership configured.
-- [ ] Nexus systemd service is active and running.
-- [ ] Nexus web interface opens on port `8081`.
-- [ ] Initial admin setup completed securely.
-- [ ] `maven-releases` and `maven-snapshots` repositories are available.
-- [ ] Maven `distributionManagement` URLs and repository IDs are correct.
-- [ ] Maven `settings.xml` server IDs match the IDs in `pom.xml`.
-- [ ] `mvn clean deploy` completes successfully.
-- [ ] The artifact is visible in the expected Nexus repository.
-- [ ] Jenkins Nexus credentials are configured securely.
-- [ ] JDK and Maven tool names match the Jenkinsfile.
-- [ ] Jenkins pipeline runs the checkout and deployment stages successfully.
-- [ ] The artifact deployed by Jenkins is visible in Nexus.
+The important stages to verify were:
 
-## 6. Result
+1. Git Checkout
+2. Build
+3. Deploy to Nexus
 
-Nexus Repository Manager was installed and configured on an EC2 instance. Maven was configured to deploy project artifacts to the Nexus release or snapshot repository. Jenkins was then configured with the required tools and Nexus credentials to automate source checkout, project build, and artifact deployment.
+A successful deployment should show a successful Maven build and an uploaded artifact in Nexus.
 
-**Expected outcome:** The Jenkins pipeline completes successfully, and the generated artifact is available in the configured Nexus repository. Confirm this outcome with your own build and repository screenshots before marking the practical as completed.
-
-## 7. Important Notes
-
-- Ensure that Nexus is running before starting the deployment stage.
-- Allow inbound TCP traffic on port `8081` in the EC2 security group, restricted to trusted source IPs where possible.
-- The repository ID in Maven `pom.xml` must match the server ID in Maven `settings.xml`.
-- Jenkins credentials must contain a valid Nexus username and password or supported token.
-- Maven deployment authentication must be configured through Maven `settings.xml` or another supported Maven authentication method. Merely defining Jenkins environment variables does not automatically make Maven use them.
-- Do not expose passwords, access tokens, private keys, or other secrets in screenshots, source code, or public repositories.
-- Use the exact Nexus download version, repository URLs, EC2 address, Jenkins tool names, and Git repository URL from your practical.
+If a stage fails, the Console Output should be checked before repeating the build.
 
 ---
 
-## 8. Suggested Repository Structure
+# 5. Troubleshooting
 
-```text
-your-repository/
-├── README.md
-└── Day26_files/
-    ├── image001.png
-    ├── image002.png
-    ├── image003.png
-    └── ...
+## Problem 1: Nexus service fails to start
+
+Check the service status:
+
+```bash
+sudo systemctl status nexus
 ```
 
-Add your practical images to the `Day26_files/` folder. Replace each screenshot instruction above with the corresponding Markdown image link. For example:
+Check systemd logs:
 
-```markdown
-![Connecting to EC2 and moving to the opt directory](Day26_files/image001.png)
+```bash
+sudo journalctl -u nexus -n 100 --no-pager
 ```
 
-Use filenames in the same order as the steps. Before pushing to GitHub, review every screenshot and remove or hide passwords, access tokens, private keys, and other sensitive information.
+Check the Nexus application logs:
+
+```bash
+sudo find /opt/sonatype-work/nexus3/log -maxdepth 1 -type f -ls
+```
+
+Possible causes include:
+
+- Incorrect file permissions.
+- Incorrect service user.
+- Java or memory configuration issues.
+- Incorrect Nexus installation path.
+- Insufficient EC2 memory or disk space.
+
+Verify ownership:
+
+```bash
+sudo chown -R nexus:nexus /opt/nexus
+sudo chown -R nexus:nexus /opt/sonatype-work
+```
+
+## Problem 2: Nexus web page is not opening
+
+Check whether the service is running:
+
+```bash
+sudo systemctl status nexus
+```
+
+Check whether port 8081 is listening:
+
+```bash
+sudo ss -lntp | grep 8081
+```
+
+Also verify the EC2 security group and network access.
+
+## Problem 3: Maven deployment authentication failure
+
+Check that:
+
+- The Nexus username is correct.
+- The Nexus password is correct.
+- The repository exists.
+- The repository ID in `pom.xml` matches the server ID in `settings.xml`.
+- The Nexus account has permission to upload artifacts.
+
+## Problem 4: Jenkins pipeline fails during deployment
+
+Open:
+
+**Jenkins → Job → Build Number → Console Output**
+
+Check for:
+
+- Incorrect Nexus URL.
+- Invalid credentials ID.
+- Maven tool configuration problems.
+- Network connectivity issues.
+- Incorrect `distributionManagement` configuration.
+- Missing project version or Maven build configuration.
+
+---
+
+# 6. Learning Outcomes
+
+After completing this practical session, I learned:
+
+1. The purpose of Nexus Repository Manager.
+2. How to install Nexus on an Ubuntu EC2 instance.
+3. How to configure Nexus as a systemd service.
+4. How to access the Nexus web interface.
+5. How to configure release and snapshot repositories.
+6. How to configure Maven `pom.xml`.
+7. How to configure Maven `settings.xml`.
+8. How to deploy Maven artifacts using `mvn clean deploy`.
+9. How to verify artifacts in Nexus.
+10. How to configure Nexus credentials in Jenkins.
+11. How to configure Maven and JDK tools in Jenkins.
+12. How to integrate Nexus with a Jenkins pipeline.
+13. How to identify common Nexus and Jenkins deployment errors.
+
+---
+
+# 7. Result
+
+Nexus Repository Manager was configured on an Ubuntu EC2 instance, and Maven repository settings were prepared for artifact deployment.
+
+Jenkins was configured with the required Maven and JDK tools and Nexus credentials. A pipeline was prepared to automate source-code checkout, application building, and artifact deployment to Nexus.
+
+The final deployment result should be verified through both the Jenkins Console Output and the Nexus Browse section.
+
+# 8. Conclusion
+
+In this practical session, I learned how Nexus Repository Manager is used to store and manage software artifacts.
+
+I also understood how Maven communicates with Nexus through `pom.xml` and `settings.xml`, and how Jenkins can automate the artifact deployment process using a pipeline.
+
+This practical helped me understand the integration of Jenkins, Maven, Nexus, and AWS EC2 in a DevSecOps CI/CD workflow.
+
+**End of Day 26 Report**
