@@ -130,9 +130,11 @@ Open Jenkins in the browser:
 http://<JENKINS-PUBLIC-IP>:8080
 ```
 
-**Screenshot 1 – Jenkins EC2 instance and connection**
+**Jenkins EC2 instance and connection**
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 30 17 PM" src="https://github.com/user-attachments/assets/59dea3e3-cfbf-4a95-ae2e-867def316d9e" />
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 35 23 PM" src="https://github.com/user-attachments/assets/85c262d8-bf1a-4603-9f41-ed6a1ab7837f" />
 
-**Screenshot 2 – Jenkins dashboard**
+
 
 ### Step 2 – Open the Internship Pipeline Job
 
@@ -151,7 +153,8 @@ The pipeline used in our practical included the following stages:
 3. Build
 4. Docker Image
 
-**Screenshot 3 – Internship Pipeline job**
+**Internship Pipeline job**
+<img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 07 00 PM" src="https://github.com/user-attachments/assets/1a8e8d6a-e7b3-411b-b1ec-b5419954ed75" />
 
 **Screenshot 4 – Pipeline configuration page**
 
