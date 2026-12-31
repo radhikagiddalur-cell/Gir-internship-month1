@@ -4,483 +4,642 @@
 **ID:** STU-00059  
 **Internship:** DevSecOps  
 **Organization:** GIR Technologies  
-**Topic:** AWS Lambda
+**Topic:** AWS Lambda – Serverless Computing and Function URL
 
 ---
 
-## Introduction
+## 1. Introduction
 
-AWS Lambda is a serverless compute service provided by Amazon Web Services (AWS). It lets us run code without provisioning, managing, or maintaining a server. We upload code as a Lambda function and AWS runs it when the function is invoked by a test event, an application, or an integrated AWS service.
+AWS Lambda is a serverless computing service provided by Amazon Web Services (AWS). It allows developers to execute code without creating, managing, or maintaining servers.
 
-AWS manages the underlying infrastructure and automatically scales function execution according to incoming requests. Lambda is commonly used for backend APIs, automation, file processing, scheduled jobs, and event-driven applications.
+With AWS Lambda, we upload our application code as a Lambda function and configure it to execute whenever it receives an event or request. AWS automatically manages the infrastructure, execution environment, and scaling.
 
-## What is AWS Lambda?
+In this practical session, we created a Python-based Lambda function, tested its execution using JSON input, monitored execution logs, configured a Function URL, and implemented a basic calculator.
 
-AWS Lambda is an event-driven service. A Lambda function contains code that performs a particular task. When an event invokes the function, Lambda passes event data to the configured handler. The handler processes the input and returns a result.
+## 2. What is AWS Lambda?
 
-Lambda supports several runtimes, including Python, Node.js, Java, and others. In this practical, Python is used to create and test a function. A simple calculator task is also demonstrated.
+AWS Lambda is an event-driven compute service that runs code in response to events.
 
-## Key Features of AWS Lambda
+A Lambda function can be written using supported programming languages such as Python, Java, and Node.js.
 
-- **Serverless execution:** No need to create or maintain a server.
-- **Automatic scaling:** AWS manages the number of execution environments needed for incoming requests.
-- **Event-driven operation:** Functions can be invoked by test events and supported AWS services.
-- **Pay-per-use pricing:** Charges generally depend on requests and execution duration, subject to current pricing and free-tier conditions.
-- **Multiple runtimes:** Supports a range of programming languages.
-- **AWS integration:** Can work with services such as Amazon S3, Amazon API Gateway, Amazon EventBridge, and Amazon DynamoDB.
+Examples of AWS Lambda applications:
 
-## Important Components
+- Performing mathematical calculations.
+- Processing files uploaded to Amazon S3.
+- Responding to HTTP requests.
+- Automating cloud operations.
+- Processing application events.
 
-- **Lambda function:** The resource that contains the code and its configuration.
-- **Runtime:** The language environment used to execute the code, such as Python.
-- **Handler:** The entry-point function Lambda invokes. For a Python file named `lambda_function.py` and handler function named `lambda_handler`, the handler setting is `lambda_function.lambda_handler`.
-- **Event:** The input data passed to the function.
-- **Trigger:** A service or event source that invokes the function.
-- **Execution role:** An IAM role that grants the function permission to access other AWS resources.
-- **Execution environment:** The managed environment in which the function code runs.
-- **CloudWatch Logs:** The service commonly used to view Lambda execution logs.
+## 3. Key Features of AWS Lambda
 
-## Working of AWS Lambda
+1. **Serverless Execution:** No need to provision or maintain servers.
+2. **Automatic Scaling:** Automatically adjusts execution capacity according to incoming requests.
+3. **Event-Driven Execution:** Functions can execute when an event or request occurs.
+4. **Pay-per-Use:** Pricing is based on requests and execution duration, subject to AWS pricing and free-tier conditions.
+5. **Multiple Runtimes:** Supports several programming languages.
+6. **AWS Integration:** Integrates with services such as Amazon S3, API Gateway, and CloudWatch.
 
-1. Open the AWS Management Console and select the required AWS Region.
-2. Open the Lambda service.
-3. Create a function and select a runtime.
-4. Add or upload the function code.
-5. Save and deploy the code.
-6. Create a test event containing input data.
-7. Invoke the function and review the response.
-8. View execution details and logs.
-9. If required, configure an integration such as a Function URL or another trigger.
+## 4. Important Components of AWS Lambda
 
-## Advantages of AWS Lambda
+| Component | Description |
+|---|---|
+| Lambda Function | Contains the code that performs a particular task. |
+| Runtime | Provides the programming language environment. |
+| Handler | Entry point that AWS Lambda invokes. |
+| Event | Input data provided to the function. |
+| Trigger | Event or service that invokes the function. |
+| Execution Role | IAM role that provides permissions to the function. |
+| CloudWatch Logs | Stores execution logs for monitoring and troubleshooting. |
+| Function URL | Provides an HTTPS endpoint to invoke a Lambda function. |
+
+## 5. Working of AWS Lambda
+
+1. Open the AWS Management Console.
+2. Navigate to the Lambda service.
+3. Create a new Lambda function.
+4. Select the programming language runtime.
+5. Write the required application code.
+6. Save and deploy the code.
+7. Create a test event using JSON input.
+8. Execute the Lambda function.
+9. Verify the execution result.
+10. Monitor the function using CloudWatch Logs.
+11. Configure a Function URL if HTTP-based access is required.
+
+## 6. Advantages of AWS Lambda
 
 - Reduces server administration.
-- Automatically scales with incoming requests.
-- Supports event-driven application design.
+- Supports automatic scaling.
+- Helps develop event-driven applications.
 - Integrates with other AWS services.
-- Is suitable for short-running automation and backend tasks.
-- Helps teams focus on application code rather than server maintenance.
+- Suitable for lightweight backend operations.
+- Allows developers to focus on application logic.
 
 ---
 
-## Practical Implementation
+# 7. Practical Implementation – AWS Lambda
 
-### Prerequisites
+## Practical 1: Creating an AWS Lambda Function
 
-Before starting the practical, make sure you have:
+### Step 1: Open AWS Management Console
 
-- An AWS account with permission to use AWS Lambda and view CloudWatch Logs.
-- Access to the AWS Management Console.
-- A selected AWS Region. Use the same Region throughout this practical.
-- Basic knowledge of Python and JSON.
+1. Open a web browser.
+2. Navigate to the AWS Management Console.
+3. Sign in using your AWS account.
+4. Use the search bar at the top of the console.
+5. Search for **Lambda**.
+6. Select the AWS Lambda service.
+7. Open the Functions section from the navigation panel.
 
-> **Note:** AWS Console labels and layouts may change. The exact options shown can vary by Region, account permissions, and console version.
+**Screenshot 01 – AWS Management Console and Lambda service**
 
-### Step 1: Open AWS Lambda
+![AWS Lambda service](screenshots/screenshot-01.png)
 
-1. Open a web browser and visit the AWS Management Console.
-2. Sign in using your AWS account.
-3. From the console search bar, type **Lambda**.
-4. Select **Lambda** from the Services search results.
-5. Confirm that the correct AWS Region is selected in the top navigation bar.
-6. In the Lambda console, open **Functions** from the left navigation panel.
-7. Click **Create function** to begin creating a new function.
+### Step 2: Start Creating a Lambda Function
 
-**Screenshot 1 – AWS Lambda home page / Create function**
+1. In the Lambda dashboard, locate the Functions section.
+2. Click the **Create function** button.
+3. The function creation page will open.
+4. Select the Author from scratch option.
+5. This option allows us to create a new function without using an existing template.
 
-Add your practical screenshot here:
+**Screenshot 02 – Create Lambda Function**
 
-`![AWS Lambda console](Day27_files/01-lambda-console.png)`
+![Create Lambda Function](screenshots/screenshot-02.png)
 
-### Step 2: Enter the Function Name
+### Step 3: Configure Function Details
 
-1. On the Create function page, select **Author from scratch**.
-2. In the **Function name** field, enter a meaningful name, for example `day27-calculator-function`.
-3. Use a name that describes the purpose of the function. The name must follow AWS Lambda naming rules.
-4. Keep a note of the function name because it will be used when identifying the function in later steps.
-
-**Screenshot 2 – Function name entered**
-
-`![Function name](Day27_files/02-function-name.png)`
-
-### Step 3: Select the Runtime and Create the Function
-
-1. Under **Runtime**, select a supported Python version available in your AWS Region.
-2. Keep the architecture at the default setting unless your practical specifically requires a different architecture.
-3. Under **Permissions**, select the option to create a new basic Lambda execution role, unless your instructor or environment has provided an existing role.
-4. A basic execution role normally allows the function to write logs to CloudWatch. It does not automatically grant permission to access every AWS service.
-5. Review the selected settings.
+1. Enter a suitable function name.
+2. For example, use `Day27-BasicCalculator`.
+3. Under Runtime, select the required Python version available in the console.
+4. Keep the architecture and other settings at their appropriate defaults unless your practical requires changes.
+5. Select or create an execution role with the required permissions.
 6. Click **Create function**.
-7. Wait until AWS displays the function details page.
 
-**Screenshot 3 – Runtime and Create function settings**
+**Screenshot 03 – Lambda Function Configuration**
 
-`![Runtime settings](Day27_files/03-runtime-create-function.png)`
+![Lambda configuration](screenshots/screenshot-03.png)
 
-### Step 4: Open the Code Editor and Add Python Code
+### Step 4: Open the Function Code Editor
 
-1. After the function is created, the function details page opens.
-2. Locate the **Code** tab or the Code source section.
-3. Open the file shown in the editor, commonly `lambda_function.py`.
-4. Locate the default sample code.
-5. Replace it with the Python code provided below.
-6. Check that the handler function is named `lambda_handler`.
-7. Check that the function file name and handler setting match. For `lambda_function.py`, the handler should be `lambda_function.lambda_handler`.
+1. After the function is created, AWS opens the function details page.
+2. Navigate to the Code section.
+3. Locate the inline code editor.
+4. Open the default Python file, usually `lambda_function.py`.
+5. Remove the default sample code if it is not required.
+6. Enter the Python code for your task.
 
-**Python code for a basic calculator**
+The handler name must match the configured handler in the Runtime settings.
 
-```python
-import json
+**Screenshot 04 – Lambda Code Editor**
 
-def lambda_handler(event, context):
-    """
-    Perform a basic arithmetic operation using values from the event.
-    Expected input:
-    {
-        "num1": 20,
-        "num2": 5,
-        "operation": "add"
-    }
-    """
-
-    try:
-        num1 = float(event.get("num1", 0))
-        num2 = float(event.get("num2", 0))
-        operation = str(event.get("operation", "add")).lower()
-
-        if operation == "add":
-            result = num1 + num2
-        elif operation == "subtract":
-            result = num1 - num2
-        elif operation == "multiply":
-            result = num1 * num2
-        elif operation == "divide":
-            if num2 == 0:
-                raise ValueError("Division by zero is not allowed.")
-            result = num1 / num2
-        else:
-            raise ValueError(
-                "Unsupported operation. Use add, subtract, multiply, or divide."
-            )
-
-        return {
-            "statusCode": 200,
-            "body": json.dumps({
-                "num1": num1,
-                "num2": num2,
-                "operation": operation,
-                "result": result
-            })
-        }
-
-    except (TypeError, ValueError) as error:
-        return {
-            "statusCode": 400,
-            "body": json.dumps({"error": str(error)})
-        }
-```
-
-8. The code reads two numbers and an operation from the event.
-9. It performs addition, subtraction, multiplication, or division according to the operation value.
-10. It returns the result in JSON format.
-11. It also handles invalid operations and division by zero.
-
-**Screenshot 4 – Python code in the Lambda editor**
-
-`![Lambda Python code](Day27_files/04-python-code.png)`
+![Lambda code editor](screenshots/screenshot-04.png)
 
 ### Step 5: Save and Deploy the Code
 
-1. After entering the code, review the indentation. Python uses indentation to identify code blocks.
-2. Click **Deploy** in the Code source section.
-3. Wait for the success notification indicating that the code has been updated.
-4. Do not run the test until the deployment is complete.
-5. If an error appears, check the code syntax and confirm that the handler name is correct.
+1. After writing the Python code, check the indentation.
+2. Verify the function name and handler.
+3. Click **Deploy** to save the updated code.
+4. Wait for the successful deployment message.
+5. The latest code is now available for execution.
 
-**Screenshot 5 – Deploy success message**
+**Screenshot 05 – Save and Deploy Lambda Code**
 
-`![Deploy code](Day27_files/05-deploy-code.png)`
+![Deploy Lambda code](screenshots/screenshot-05.png)
 
-### Step 6: Open the Test Section and Create a Test Event
+### Step 6: Open the Test Section
 
-1. In the Lambda function page, select the **Test** tab or open the test-event controls.
-2. Choose **Create new event** if no test event exists.
-3. Enter a descriptive event name, for example `CalculatorAddTest`.
-4. Keep the event format as JSON.
-5. The event data represents the input that will be passed to the Lambda handler.
+1. Navigate to the Test tab or test event area.
+2. Click **Create new event**.
+3. Enter a suitable event name.
+4. Select the required test event format.
+5. Prepare the JSON input that will be passed to the Lambda function.
 
-**Screenshot 6 – Create a new test event**
+**Screenshot 06 – Create Test Event**
 
-`![Create test event](Day27_files/06-create-test-event.png)`
+![Create test event](screenshots/screenshot-06.png)
 
-### Step 7: Enter the Test Event JSON
+### Step 7: Enter JSON Test Event
 
-1. In the JSON event editor, remove the sample event if it is not required.
-2. Enter the following JSON to test addition:
+1. Enter the required input in JSON format.
+2. Ensure that the JSON structure is valid.
+3. The event data will be passed to the Lambda handler.
+4. Save the test event.
+
+Example JSON event:
 
 ```json
 {
   "num1": 20,
-  "num2": 5,
+  "num2": 10,
   "operation": "add"
 }
 ```
 
-3. Make sure the JSON uses double quotes around property names and string values.
-4. Check that commas and braces are correctly placed.
-5. Save the test event using the button shown in the console.
+The function receives these values through the `event` parameter.
 
-**Screenshot 7 – Calculator test event JSON**
+**Screenshot 07 – JSON Test Event Input**
 
-`![Test event JSON](Day27_files/07-test-event-json.png)`
+![JSON test event](screenshots/screenshot-07.png)
 
-### Step 8: Run the Test and Invoke the Function
+### Step 8: Execute the Lambda Function
 
 1. After saving the test event, click **Test** or **Save and test**, depending on the console layout.
-2. AWS invokes the Lambda function using the JSON input.
-3. Wait for the execution to finish.
-4. The console should display an execution result.
-5. If the test fails, read the error message and check the function code, handler configuration, and event JSON.
-6. To test other operations, change the `operation` value to `subtract`, `multiply`, or `divide`, and provide suitable numbers.
+2. AWS Lambda invokes the configured handler.
+3. The Python code processes the JSON input.
+4. Wait for the execution to complete.
 
-**Screenshot 8 – Test execution**
+**Screenshot 08 – Lambda Function Execution**
 
-`![Lambda test execution](Day27_files/08-test-execution.png)`
+![Lambda execution](screenshots/screenshot-08.png)
 
-### Step 9: Check the Execution Result
+### Step 9: Verify the Execution Result
 
-1. Review the **Execution result** section.
-2. Check whether the status indicates a successful execution.
-3. Expand the response details if necessary.
-4. For the sample addition event, the expected result is `25`.
-5. Confirm that the response body contains the input values, operation, and calculated result.
-6. Record the result in your practical notes.
+1. Check the execution result displayed by the Lambda console.
+2. Verify the returned response.
+3. Confirm that the function processed the input correctly.
+4. Check the execution status and any error messages.
 
-Example response body:
+For the sample addition input, the expected calculation result is `30`.
 
-```json
-{
-  "num1": 20.0,
-  "num2": 5.0,
-  "operation": "add",
-  "result": 25.0
-}
-```
+**Screenshot 09 – Lambda Execution Result**
 
-**Screenshot 9 – Successful execution result**
+![Lambda result](screenshots/screenshot-09.png)
 
-`![Execution result](Day27_files/09-execution-result.png)`
+### Step 10: Monitor Lambda Execution Logs
 
-### Step 10: View Monitoring and CloudWatch Logs
+1. Open the Monitor tab in the Lambda function page.
+2. Locate the CloudWatch metrics and logs section.
+3. Select **View CloudWatch logs**.
+4. Open the latest log stream.
+5. Review the execution details.
+6. Check the printed messages, duration, and any reported errors.
 
-1. Open the **Monitor** tab on the Lambda function page.
-2. Review the available monitoring information, such as invocation count, duration, and error count.
-3. Select **View CloudWatch logs** or the equivalent link.
-4. The CloudWatch Logs page opens in a new console view.
-5. Open the log group associated with the Lambda function. It commonly follows the format `/aws/lambda/function-name`.
-6. Open the latest log stream.
-7. Review the log entries for the invocation, including the start, end, and report records.
-8. If the function uses `print()` statements, their output can also appear in the log stream.
-9. If logs are not visible, check that the Lambda execution role has the required CloudWatch Logs permissions and allow a short time for logs to appear.
+CloudWatch Logs help identify problems such as missing event fields, invalid input, and Python execution errors.
 
-**Screenshot 10 – Monitor tab / CloudWatch log stream**
+**Screenshot 10 – CloudWatch Execution Logs**
 
-`![CloudWatch logs](Day27_files/10-cloudwatch-logs.png)`
+![CloudWatch logs](screenshots/screenshot-10.png)
 
-### Step 11: Open Function URL Configuration
+---
+
+## 8. Practical 2: Configuring AWS Lambda Function URL
 
 A Lambda Function URL provides an HTTPS endpoint that can invoke a Lambda function directly.
 
+It is useful when an application or HTTP client needs to send requests to a Lambda function.
+
+### Step 11: Open Function URL Configuration
+
 1. Return to the Lambda function details page.
 2. Open the **Configuration** tab.
-3. Find **Function URL** in the left-side configuration menu.
-4. Click **Create function URL** if a URL has not already been configured.
-5. If a Function URL already exists and you need to change its settings, select **Edit**.
-6. Review the authentication and other available settings before saving.
+3. Find **Function URL** in the configuration options.
+4. Click the Function URL section.
+5. Select **Create function URL** or **Edit**, depending on whether a URL already exists.
 
-**Screenshot 11 – Function URL configuration**
+**Screenshot 11 – Function URL Configuration**
 
-`![Function URL configuration](Day27_files/11-function-url-configuration.png)`
+![Function URL configuration](screenshots/screenshot-11.png)
 
-### Step 12: Configure the Function URL Authentication
+### Step 12: Select Authentication Type
 
-1. In the Function URL configuration screen, locate **Auth type**.
-2. Choose the authentication option required for your practical.
-3. The `NONE` option allows requests without AWS IAM authentication. This makes the endpoint publicly accessible to anyone who has the URL.
-4. Use `NONE` only for a controlled demonstration with non-sensitive code and data, and only if public access is permitted by your instructor or organization.
-5. For a real application, prefer `AWS_IAM` or another protected architecture where appropriate.
-6. Review the settings and acknowledge any public-access warning only if you intentionally want an unauthenticated endpoint.
-7. Save the configuration.
+1. Locate the Auth type setting.
+2. The available options may include AWS_IAM and NONE.
+3. The reference practical uses **NONE**.
+4. Understand that NONE allows requests without AWS IAM authentication.
+5. Do not use this option for sensitive or production functions without suitable additional protections.
+6. Review the configuration before saving.
 
-**Important security note:** A public Function URL can be called by anyone who obtains it. Do not expose confidential data, credentials, or sensitive operations through an unauthenticated URL. Remove the Function URL or change its authentication settings when it is no longer required.
+**Important:** A public Function URL can allow anyone who obtains the URL to invoke the function. Use suitable authorization and avoid exposing sensitive information.
 
-**Screenshot 12 – Function URL authentication setting**
+**Screenshot 12 – Function URL Authentication**
 
-`![Function URL authentication](Day27_files/12-function-url-auth.png)`
+![Function URL authentication](screenshots/screenshot-12.png)
 
-### Step 13: Copy and Verify the Function URL
+### Step 13: Generate and Verify Function URL
 
-1. After the Function URL is created, return to the Function URL section.
-2. Copy the generated HTTPS endpoint.
-3. Keep the URL private if it is configured with `NONE`, because anyone with the URL may be able to invoke the function.
-4. Open the URL in a browser or use an HTTP client to send a request.
-5. The calculator code above expects a JSON event. For an HTTP Function URL, the request body is normally placed inside the `body` field of the Lambda event.
-6. Therefore, the basic calculator code in Step 4 is intended for console test events. To use the Function URL as an HTTP calculator, update the handler to parse the HTTP request body as shown below, then click **Deploy**.
+1. Save the Function URL configuration.
+2. Wait for AWS to create the endpoint.
+3. Locate the generated HTTPS URL.
+4. Copy the URL for testing.
+5. Keep the URL private if it provides access to an unrestricted function.
+6. Verify that the endpoint is configured successfully.
 
-**Optional HTTP Function URL handler**
+**Screenshot 13 – Generated Lambda Function URL**
+
+![Generated Function URL](screenshots/screenshot-13.png)
+
+**Screenshot 14 – Function URL Details**
+
+![Function URL details](screenshots/screenshot-14.png)
+
+---
+
+# 9. Practical 3: Implementing a Basic Calculator Using AWS Lambda
+
+## Objective
+
+To create a Python-based AWS Lambda function that performs basic mathematical operations using input values received through a JSON event.
+
+The calculator supports:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+- Square of a number
+
+## Step 14: Understand the Calculator Task
+
+The Lambda function receives input values such as `num1`, `num2`, and `operation`.
+
+Based on the operation received, the function performs the corresponding calculation and returns a JSON response.
+
+Example input:
+
+```json
+{
+  "num1": 20,
+  "num2": 10,
+  "operation": "add"
+}
+```
+
+Expected result:
+
+```json
+{
+  "statusCode": 200,
+  "body": "{\"result\": 30}"
+}
+```
+
+**Screenshot 15 – Calculator Task and Input**
+
+![Calculator task](screenshots/screenshot-15.png)
+
+## Step 15: Write the Python Calculator Code
+
+Open the Lambda code editor and enter the following code in `lambda_function.py`.
 
 ```python
 import json
 
 def lambda_handler(event, context):
     try:
-        body = event.get("body") or "{}"
+        operation = event.get("operation")
 
-        if event.get("isBase64Encoded"):
-            import base64
-            body = base64.b64decode(body).decode("utf-8")
+        if operation == "square":
+            num = event.get("num")
 
-        data = json.loads(body) if isinstance(body, str) else body
+            if num is None:
+                raise ValueError("num is required")
 
-        num1 = float(data.get("num1", 0))
-        num2 = float(data.get("num2", 0))
-        operation = str(data.get("operation", "add")).lower()
+            result = num * num
 
-        if operation == "add":
-            result = num1 + num2
-        elif operation == "subtract":
-            result = num1 - num2
-        elif operation == "multiply":
-            result = num1 * num2
-        elif operation == "divide":
-            if num2 == 0:
-                raise ValueError("Division by zero is not allowed.")
-            result = num1 / num2
         else:
-            raise ValueError("Use add, subtract, multiply, or divide.")
+            num1 = event.get("num1")
+            num2 = event.get("num2")
+
+            if num1 is None or num2 is None:
+                raise ValueError("num1 and num2 are required")
+
+            if operation == "add":
+                result = num1 + num2
+
+            elif operation == "subtract":
+                result = num1 - num2
+
+            elif operation == "multiply":
+                result = num1 * num2
+
+            elif operation == "divide":
+                if num2 == 0:
+                    raise ValueError("Cannot divide by zero")
+
+                result = num1 / num2
+
+            else:
+                raise ValueError("Invalid operation")
 
         return {
             "statusCode": 200,
-            "headers": {"Content-Type": "application/json"},
-            "body": json.dumps({"result": result, "operation": operation})
+            "body": json.dumps({
+                "result": result
+            })
         }
 
-    except (ValueError, TypeError, json.JSONDecodeError) as error:
+    except (ValueError, TypeError) as error:
         return {
             "statusCode": 400,
-            "headers": {"Content-Type": "application/json"},
-            "body": json.dumps({"error": str(error)})
+            "body": json.dumps({
+                "error": str(error)
+            })
         }
 ```
 
-7. Send a POST request with a JSON body such as:
+### Explanation of the Code
+
+1. `import json` – Imports Python's JSON module to format the response.
+2. `lambda_handler(event, context)` – Defines the Lambda handler function.
+3. `event.get()` – Reads the values supplied in the JSON event.
+4. `operation` – Identifies the mathematical operation.
+5. `if` and `elif` – Select the calculation to perform.
+6. `result` – Stores the calculated value.
+7. `json.dumps()` – Converts the response data into JSON text.
+8. `statusCode: 200` – Indicates successful execution.
+9. `statusCode: 400` – Indicates invalid input or an unsupported operation.
+
+**Screenshot 16 – Python Calculator Code**
+
+![Python calculator code](screenshots/screenshot-16.png)
+
+## Step 16: Deploy the Calculator Code
+
+1. Verify that the complete code is entered.
+2. Check the indentation carefully.
+3. Confirm that the handler is configured as `lambda_function.lambda_handler`.
+4. Click **Deploy**.
+5. Wait for the deployment confirmation.
+6. Open the Test tab to test the calculator.
+
+**Screenshot 17 – Deploy Calculator Code**
+
+![Deploy calculator](screenshots/screenshot-17.png)
+
+## Step 17: Test Addition
+
+Enter the following JSON event:
 
 ```json
 {
   "num1": 20,
-  "num2": 5,
+  "num2": 10,
+  "operation": "add"
+}
+```
+
+Expected result:
+
+```json
+{
+  "statusCode": 200,
+  "body": "{\"result\": 30}"
+}
+```
+
+**Screenshot 18 – Addition Test Result**
+
+![Addition result](screenshots/screenshot-18.png)
+
+## Step 18: Test Subtraction
+
+Enter the following JSON event:
+
+```json
+{
+  "num1": 20,
+  "num2": 10,
+  "operation": "subtract"
+}
+```
+
+Expected result: `10`.
+
+**Screenshot 19 – Subtraction Test Result**
+
+![Subtraction result](screenshots/screenshot-19.png)
+
+## Step 19: Test Multiplication
+
+Enter the following JSON event:
+
+```json
+{
+  "num1": 20,
+  "num2": 10,
   "operation": "multiply"
 }
 ```
 
-8. The expected response is a JSON result containing `100.0`.
-9. If you use a browser address bar, it normally sends a GET request and does not provide this JSON POST body. Use an HTTP client or a suitable test tool to send the POST request.
+Expected result: `200`.
 
-**Screenshot 13 – Generated Function URL and request/response**
+**Screenshot 20 – Multiplication Test Result**
 
-`![Function URL test](Day27_files/13-function-url-test.png)`
+![Multiplication result](screenshots/screenshot-20.png)
 
-### Step 14: Perform the Basic Calculator Task
+## Step 20: Test Division
 
-The practical task is to create and execute a Lambda function that performs basic arithmetic calculations.
+Enter the following JSON event:
 
-1. Open the Lambda function and select the Code section.
-2. Confirm that the calculator code is present.
-3. Click **Deploy** after making any changes.
-4. Open the Test section.
-5. Create or select a test event.
-6. Enter two numbers and choose an operation.
-7. Save and run the test.
-8. Check the execution result and verify the calculation.
-
-Use these sample test cases:
-
-| Test | Number 1 | Number 2 | Operation | Expected result |
-|---|---:|---:|---|---:|
-| 1 | 20 | 5 | `add` | 25 |
-| 2 | 20 | 5 | `subtract` | 15 |
-| 3 | 20 | 5 | `multiply` | 100 |
-| 4 | 20 | 5 | `divide` | 4 |
-
-9. For each test, update the JSON event and run the function again.
-10. Also test division by zero or an unsupported operation to observe the error-handling response.
-11. Verify that the function returns the correct result for each valid operation.
-
-**Screenshot 14 – Calculator code and test cases**
-
-`![Calculator implementation](Day27_files/14-calculator-implementation.png)`
-
-**Screenshot 15 – Calculator output / final result**
-
-`![Calculator output](Day27_files/15-calculator-output.png)`
-
----
-
-## Verification Checklist
-
-- [ ] Opened AWS Lambda in the correct Region.
-- [ ] Created a Lambda function successfully.
-- [ ] Selected a Python runtime.
-- [ ] Added the Python calculator code.
-- [ ] Saved and deployed the code.
-- [ ] Created a JSON test event.
-- [ ] Invoked the function successfully.
-- [ ] Verified the calculation output.
-- [ ] Viewed monitoring information and CloudWatch logs.
-- [ ] Configured and tested a Function URL, if required.
-- [ ] Reviewed Function URL authentication and public-access risks.
-
-## Security Best Practices
-
-- Follow the principle of least privilege when assigning permissions to the Lambda execution role.
-- Do not place AWS access keys, passwords, tokens, or other secrets directly in source code.
-- Avoid using unauthenticated Function URLs for sensitive operations.
-- Validate and handle event input because events may contain unexpected values.
-- Review CloudWatch logs and avoid writing sensitive information to logs.
-- Monitor invocations, errors, and execution duration.
-- Delete unused test resources and remove public endpoints when the practical is complete.
-
-## Conclusion
-
-AWS Lambda is a serverless compute service that executes code in response to events without requiring users to manage servers. In this practical, a Python Lambda function was created, deployed, and tested using JSON input. The execution result and CloudWatch logs were reviewed, and Function URL configuration was explored. A basic calculator task demonstrated how Lambda can process input and return results. This practical provided an introduction to serverless computing and event-driven application development on AWS.
-
----
-
-## Practical Screenshot Folder
-
-Save your screenshots in the `Day27_files` folder using the filenames referenced in this README. You can use PNG or JPG files; if you choose different filenames, update the corresponding image paths in this document.
-
-Suggested folder structure:
-
-```text
-day-27-aws-lambda/
-├── README.md
-└── Day27_files/
-    ├── 01-lambda-console.png
-    ├── 02-function-name.png
-    ├── 03-runtime-create-function.png
-    ├── 04-python-code.png
-    ├── 05-deploy-code.png
-    ├── 06-create-test-event.png
-    ├── 07-test-event-json.png
-    ├── 08-test-execution.png
-    ├── 09-execution-result.png
-    ├── 10-cloudwatch-logs.png
-    ├── 11-function-url-configuration.png
-    ├── 12-function-url-auth.png
-    ├── 13-function-url-test.png
-    ├── 14-calculator-implementation.png
-    └── 15-calculator-output.png
+```json
+{
+  "num1": 20,
+  "num2": 10,
+  "operation": "divide"
+}
 ```
 
-*Add your own practical screenshots manually. The image paths above are placeholders and the ZIP does not contain screenshots.*
+Expected result: `2`.
+
+**Screenshot 21 – Division Test Result**
+
+![Division result](screenshots/screenshot-21.png)
+
+## Step 21: Test Square Operation
+
+Enter the following JSON event:
+
+```json
+{
+  "num": 5,
+  "operation": "square"
+}
+```
+
+Expected result: `25`.
+
+**Screenshot 22 – Square Operation Result**
+
+![Square result](screenshots/screenshot-22.png)
+
+## Step 22: Test Invalid Input
+
+To verify error handling, test an unsupported operation.
+
+Example:
+
+```json
+{
+  "num1": 20,
+  "num2": 10,
+  "operation": "modulus"
+}
+```
+
+Expected response:
+
+```json
+{
+  "statusCode": 400,
+  "body": "{\"error\": \"Invalid operation\"}"
+}
+```
+
+**Screenshot 23 – Invalid Operation Test**
+
+![Invalid operation](screenshots/screenshot-23.png)
+
+## Step 23: Test Division by Zero
+
+Enter:
+
+```json
+{
+  "num1": 20,
+  "num2": 0,
+  "operation": "divide"
+}
+```
+
+Expected response:
+
+```json
+{
+  "statusCode": 400,
+  "body": "{\"error\": \"Cannot divide by zero\"}"
+}
+```
+
+This test verifies that the function handles invalid division safely instead of stopping with an unhandled error.
+
+**Screenshot 24 – Division by Zero Error Handling**
+
+![Division by zero](screenshots/screenshot-24.png)
+
+---
+
+## 10. Testing the Calculator Through Function URL
+
+The Function URL can also be used to invoke the Lambda function through an HTTP client.
+
+For the calculator function, configure the handler to process the HTTP request body when using the Function URL.
+
+Example request body:
+
+```json
+{
+  "num1": 20,
+  "num2": 10,
+  "operation": "add"
+}
+```
+
+The HTTP client should send a POST request with the header:
+
+```text
+Content-Type: application/json
+```
+
+The Lambda handler must read the JSON data from `event["body"]` for Function URL requests. The direct Lambda console test event and the Function URL event have different structures.
+
+**Screenshot 25 – Function URL Calculator Request**
+
+![Function URL request](screenshots/screenshot-25.png)
+
+**Screenshot 26 – Function URL Calculator Response**
+
+![Function URL response](screenshots/screenshot-26.png)
+
+---
+
+## 11. Troubleshooting AWS Lambda
+
+| Problem | Possible Reason | Solution |
+|---|---|---|
+| Internal Server Error | Python code error or incorrect event structure | Check the handler code and CloudWatch logs. |
+| KeyError | Required event key is missing | Validate the JSON input before accessing values. |
+| Handler not found | Incorrect handler configuration | Set the correct handler name. |
+| Invalid JSON | Incorrect JSON formatting | Check commas, quotation marks, and braces. |
+| Access Denied | Missing IAM permissions | Review the execution role permissions. |
+| Function URL error | Incorrect HTTP method or request body | Check the request format and handler logic. |
+| Deployment issue | Code or runtime configuration problem | Review the deployment message and function settings. |
+
+## 12. Result
+
+The AWS Lambda function was created successfully and tested using Python.
+
+The practical demonstrated:
+
+- Creating and configuring a Lambda function.
+- Selecting the Python runtime.
+- Writing and deploying Python code.
+- Creating and executing JSON test events.
+- Monitoring execution through CloudWatch Logs.
+- Configuring a Lambda Function URL.
+- Performing basic calculator operations.
+- Handling invalid operations and division by zero.
+
+## 13. Learning Outcomes
+
+After completing this practical, I understood:
+
+1. The concept of serverless computing.
+2. How AWS Lambda functions are created.
+3. How Python code executes inside Lambda.
+4. How JSON event data is passed to a Lambda handler.
+5. How to test Lambda functions using the AWS Console.
+6. How to monitor execution using CloudWatch Logs.
+7. How to configure a Function URL.
+8. How to implement a basic calculator using Lambda.
+
+## 14. Conclusion
+
+AWS Lambda is a useful serverless computing service that allows developers to execute code without managing servers.
+
+Through this practical, I learned how to create a Python-based Lambda function, deploy code, pass JSON input, execute mathematical operations, monitor logs, and configure a Function URL.
+
+This practical helped me understand how serverless applications can be developed and integrated with AWS services for automated and scalable application execution.
+
+---
+
