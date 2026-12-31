@@ -1,4 +1,4 @@
-# Day 20 & Day 21 – Jenkins Pipeline and GitHub Webhooks
+# Day 20 & Day 21 – Jenkins Pipeline and Jenkins Webhooks
 
 **Name:** Giddalur Radhika  
 **Student ID:** STU-00059  
