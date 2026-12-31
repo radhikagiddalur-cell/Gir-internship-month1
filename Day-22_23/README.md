@@ -1,4 +1,4 @@
-# Day 22 & 23 – Jenkins Node & Docker Push
+# Day 22 & 23 – Jenkins Node Configuration and Docker Push
 
 **Name:** Giddalur Radhika  
 **ID:** STU-00059  
@@ -8,455 +8,836 @@
 
 ---
 
-## Introduction
+# Part A – Day 22: Jenkins Docker Push
 
-Jenkins is an open-source automation server used to build, test, and deploy applications. It automates software delivery through jobs and pipelines. Jenkins also supports distributed builds, allowing work to run on separate machines called agents.
+## 1. Introduction
 
-Docker packages an application and its dependencies into a container image. Jenkins can build an image and publish it to Docker Hub as part of a CI/CD pipeline.
+Jenkins is an open-source automation server used to automate software development activities such as building, testing and deploying applications.
 
-In this practical, I configured a Docker Push stage in a Jenkins pipeline and created a separate Amazon EC2 instance to configure as a Jenkins agent.
+Docker is a containerization platform that packages an application and its dependencies into a Docker image. Docker Hub is a cloud-based registry used to store and share Docker images.
 
-## Objectives
+In this practical session, I configured Docker Hub credentials in Jenkins, added a Docker Push stage to the Jenkins pipeline, executed the pipeline and verified the uploaded image in Docker Hub.
 
-- Understand Jenkins controllers, nodes, agents, and executors.
-- Configure Docker Hub credentials securely in Jenkins.
-- Build, tag, and push a Docker image from a Jenkins pipeline.
-- Create an EC2 instance for use as a Jenkins agent.
-- Configure the agent connection through SSH.
-- Prepare the agent with Docker and configure Maven and JDK tools in Jenkins.
+## 2. Objectives
 
-## Concepts
+- Understand Docker image publishing.
+- Configure Docker Hub credentials in Jenkins.
+- Add a Docker Push stage to a Jenkins pipeline.
+- Build and tag Docker images.
+- Push Docker images to Docker Hub.
+- Verify the uploaded Docker image.
+- Understand common Docker deployment errors.
 
-### Jenkins nodes
+## 3. Practical Implementation
 
-Jenkins uses a distributed architecture to execute build tasks across multiple machines.
+### Step 1: Allocating an Elastic IP Address
 
-- **Controller:** The main Jenkins service. It manages configuration, jobs, and build scheduling.
-- **Agent:** A machine that connects to the controller and runs assigned build tasks.
-- **Node:** A machine configured to participate in Jenkins build execution. The controller and agents are nodes.
-- **Executor:** A slot on a node that allows it to run a build task.
+I opened the AWS Management Console and navigated to the EC2 service.
 
-Agents help distribute workloads and keep build execution flexible.
+I allocated an Elastic IP address to maintain a consistent public IPv4 address for the EC2 instance.
 
-### Docker Push using Jenkins
+An Elastic IP address is a static public IPv4 address that can be associated with an EC2 instance. It helps maintain a consistent public address when an instance is stopped and started.
 
-Docker Push uploads a locally available Docker image to a registry such as Docker Hub. A typical pipeline process is:
+**Screenshot 01 – AWS EC2 dashboard**
 
-1. Store Docker Hub credentials in Jenkins.
-2. Build the application image.
-3. Tag the image with the registry username and repository name.
-4. Authenticate to Docker Hub using the stored Jenkins credential.
-5. Push the image to Docker Hub.
-6. Verify the repository and image tag.
+![Screenshot 01](./screenshots/screenshot-01.png)
 
----
+**Screenshot 02 – Elastic IP allocation**
 
-## Practical Implementation
+![Screenshot 02](./screenshots/screenshot-02.png)
 
-> **Screenshot instructions:** Add your own practical screenshots in the `screenshots/` folder, then replace each screenshot placeholder below with a Markdown image link. Example: `![Elastic IP allocation](screenshots/01-elastic-ip.png)`. You can also paste GitHub image URLs directly. Do not upload passwords, access keys, private keys, or other secrets.
+**Screenshot 03 – Allocated Elastic IP address**
 
-### Part A – Configure Docker Push in Jenkins
+![Screenshot 03](./screenshots/screenshot-03.png)
 
-#### Step 1: Allocate an Elastic IP address
+**Screenshot 04 – Elastic IP association details**
 
-1. Open the AWS Management Console and navigate to **EC2 → Elastic IP addresses**.
-2. Stop the existing EC2 instance if required by the practical.
-3. Choose **Allocate Elastic IP address** and complete the allocation.
-4. Associate the address with the intended EC2 instance when required.
+![Screenshot 04](./screenshots/screenshot-04.png)
 
-An Elastic IP is a static public IPv4 address that can be associated with an EC2 instance. It provides a consistent public address rather than relying on an automatically assigned public IP.
+**Screenshot 05 – EC2 instance details**
 
-**Screenshot:** Add the Elastic IP allocation and association screenshots here.
+![Screenshot 05](./screenshots/screenshot-05.png)
 
-#### Step 2: Check and remove the existing Docker image
+**Screenshot 06 – Elastic IP configuration verification**
 
-Connect to the EC2 instance and list the available Docker images:
+![Screenshot 06](./screenshots/screenshot-06.png)
+
+### Step 2: Checking Existing Docker Images
+
+I connected to the EC2 instance and checked the Docker images available on the machine.
+
+Command:
 
 ```bash
 sudo docker images
 ```
 
-If the old image `workshop-app:v1` is present and it is safe to remove, run:
+An existing image named `workshop-app:v1` was available.
+
+To remove the old image, I executed:
 
 ```bash
 sudo docker rmi -f workshop-app:v1
 ```
 
-Run `sudo docker images` again to verify the removal. Make sure no running container depends on the image before removing it.
+I checked the image list again:
 
-**Screenshot:** Add the terminal screenshot showing the image list and removal.
+```bash
+sudo docker images
+```
 
-#### Step 3: Add a Docker Push stage to the Jenkins pipeline
+This helped verify whether the old image had been removed.
 
-Open the Jenkins pipeline configuration and add a Docker Push stage after the image build stage. The stage should:
+**Screenshot 07 – Listing Docker images**
 
-- Use the Jenkins credential ID `docker-cred`.
-- Tag the image with the correct Docker Hub username and repository.
-- Push the tagged image to Docker Hub.
+![Screenshot 07](./screenshots/screenshot-07.png)
 
-Use your own Docker Hub username and repository name in the pipeline. Do not write a Docker Hub password or access token directly in the Jenkinsfile.
+### Step 3: Adding the Docker Push Stage in Jenkins
 
-**Illustrative Declarative Pipeline stage** (adjust the image name and tag to match your pipeline):
+I opened the Jenkins dashboard and selected the existing pipeline job.
+
+I edited the pipeline script and added a Docker Push stage.
+
+The stage is responsible for:
+
+1. Accessing the Docker Hub credentials stored in Jenkins.
+2. Tagging the Docker image with the Docker Hub repository name.
+3. Logging in securely.
+4. Pushing the image to Docker Hub.
+5. Logging out after the operation.
+
+Example Docker Push stage:
 
 ```groovy
 stage('Docker Push') {
     steps {
-        withCredentials([usernamePassword(
-            credentialsId: 'docker-cred',
-            usernameVariable: 'DOCKER_USER',
-            passwordVariable: 'DOCKER_PASS'
-        )]) {
-            sh '''
-                echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
-                docker tag workshop-app:v1 "$DOCKER_USER/workshop-app:v1"
-                docker push "$DOCKER_USER/workshop-app:v1"
-                docker logout
-            '''
+        script {
+            docker.withRegistry(
+                'https://index.docker.io/v1/',
+                'docker-cred'
+            ) {
+                def image = docker.image(
+                    'YOUR_DOCKERHUB_USERNAME/workshop-app:v1'
+                )
+                image.push()
+            }
         }
     }
 }
 ```
 
-**Screenshot:** Add the Jenkins pipeline script screenshot here.
+**Important:** This example uses the Jenkins Docker Pipeline plugin and assumes the Docker image has already been built and tagged with the same repository name. Replace `YOUR_DOCKERHUB_USERNAME` with your Docker Hub username.
 
-#### Step 4: Open Jenkins Credentials
+**Screenshot 08 – Editing Jenkins pipeline**
 
-1. Sign in to Jenkins.
-2. Open **Manage Jenkins**.
-3. Select **Credentials** under the Security section.
-4. Open the appropriate credentials store/domain.
+![Screenshot 08](./screenshots/screenshot-08.png)
 
-Jenkins Credentials securely stores authentication details used by jobs and pipelines.
+### Step 4: Opening Jenkins Credentials
 
-**Screenshot:** Add the Jenkins Credentials page screenshot here.
+To allow Jenkins to access Docker Hub, I opened:
 
-#### Step 5: Select the credential type
+**Manage Jenkins → Credentials**
 
-1. Select **Add Credentials**.
-2. Choose **Username with password** as the credential type.
+Jenkins credentials provide a secure way to store authentication information required by pipeline jobs.
 
-This type stores a username and password (or registry access token) as one credential.
+**Screenshot 09 – Manage Jenkins**
 
-**Screenshot:** Add the credential type selection screenshot here.
+![Screenshot 09](./screenshots/screenshot-09.png)
 
-#### Step 6: Enter Docker Hub credentials
+**Screenshot 10 – Jenkins Credentials section**
 
-Enter the Docker Hub username and a Docker Hub access token (recommended) in the password field.
+![Screenshot 10](./screenshots/screenshot-10.png)
 
-Use these values:
+**Screenshot 11 – Credentials configuration page**
 
-- **ID:** `docker-cred`
-- **Description:** `docker-credentials`
+![Screenshot 11](./screenshots/screenshot-11.png)
 
-Save the credential. The ID is referenced by the Jenkins pipeline. Never include the actual password or token in this README or a screenshot.
+### Step 5: Selecting the Credential Type
 
-**Screenshot:** Add the credential form screenshot after hiding sensitive values.
+I selected **Username with password** in the Add Credentials window.
 
-#### Step 7: Verify the credential
+This credential type stores the Docker Hub username and password or access token together.
 
-Return to the Credentials page and confirm that `docker-cred` appears in the credential list. The secret value should remain hidden.
+**Screenshot 12 – Selecting Username with password**
 
-**Screenshot:** Add the credentials list screenshot here.
+![Screenshot 12](./screenshots/screenshot-12.png)
 
-#### Step 8: Identify the Docker Deploy stage error
+### Step 6: Entering Docker Hub Credentials
 
-Trigger the Jenkins pipeline and inspect **Console Output** if the Docker Deploy stage fails.
+I entered the Docker Hub authentication details.
 
-In this practical, the error indicated that a container named `workshop-app` was already in use. Docker cannot create another container with the same name while the existing container still owns that name.
+The following configuration was used:
 
-**Screenshot:** Add the failed build and relevant Console Output screenshots here.
+| Field | Value |
+|---|---|
+| Kind | Username with password |
+| Username | Docker Hub username |
+| Password | Docker Hub access token |
+| ID | `docker-cred` |
+| Description | `docker-credentials` |
 
-#### Step 9: Update the Docker pipeline stages
+For better security, a Docker Hub access token can be used instead of the account password.
 
-Update the Docker Image and Docker Deploy stages to handle the existing image/container correctly.
+The credential ID `docker-cred` is referenced by the Jenkins pipeline.
 
-For example, before starting a container with a fixed name, check whether an old container exists and remove it if appropriate. Confirm that the image is rebuilt as `workshop-app:v1` and that the deployment uses the intended port, `8081`.
+**Screenshot 13 – Entering Docker Hub credentials**
 
-An example cleanup command is:
+![Screenshot 13](./screenshots/screenshot-13.png)
 
-```bash
-docker rm -f workshop-app || true
+### Step 7: Verifying Jenkins Credentials
+
+After saving the credential, I returned to the Credentials page.
+
+I checked whether the `docker-cred` credential was available in the credentials list.
+
+The actual password or access token should never be displayed or stored in the README file.
+
+**Screenshot 14 – Verifying Docker credentials**
+
+![Screenshot 14](./screenshots/screenshot-14.png)
+
+### Step 8: Identifying the Docker Deployment Error
+
+I triggered the Jenkins pipeline using **Build Now**.
+
+During execution, the Docker Deploy stage failed because the container name `workshop-app` was already in use.
+
+Docker does not allow two existing containers to use the same container name.
+
+I opened the Console Output to identify the error.
+
+**Screenshot 15 – Jenkins pipeline build result**
+
+![Screenshot 15](./screenshots/screenshot-15.png)
+
+**Screenshot 16 – Docker deployment error in Console Output**
+
+![Screenshot 16](./screenshots/screenshot-16.png)
+
+**Screenshot 17 – Container name conflict**
+
+![Screenshot 17](./screenshots/screenshot-17.png)
+
+### Step 9: Updating Docker Pipeline Stages
+
+I updated the Docker-related stages to handle the existing container and rebuild the application image.
+
+Example:
+
+```groovy
+stage('Docker Image') {
+    steps {
+        sh '''
+            docker build -t workshop-app:v1 .
+        '''
+    }
+}
+
+stage('Docker Deploy') {
+    steps {
+        sh '''
+            docker rm -f workshop-app || true
+
+            docker run -d \
+                --restart unless-stopped \
+                --name workshop-app \
+                -p 8081:8081 \
+                workshop-app:v1
+        '''
+    }
+}
 ```
 
-Only use this if replacing the existing container is intended. Then build and run the updated image using the commands or pipeline steps appropriate to your application.
+The deployment example assumes the application listens on port `8081` inside the container and that host port `8081` is available.
 
-**Screenshot:** Add the updated pipeline script screenshot here.
+The `docker rm -f ... || true` command removes the previous container if it exists and allows the pipeline to continue if it does not exist.
 
-#### Step 10: Run the Jenkins pipeline
+**Screenshot 18 – Updated Docker Image stage**
 
-1. Save the updated pipeline configuration.
-2. Select **Build Now**.
-3. Open the build details and inspect the stage view and Console Output.
-4. Confirm that the required stages, including Docker Push, complete successfully.
+![Screenshot 18](./screenshots/screenshot-18.png)
 
-**Screenshot:** Add the successful Jenkins pipeline screenshot here.
+### Step 10: Running the Jenkins Pipeline
 
-#### Step 11: Verify the Docker Hub repository
+After updating the pipeline script, I selected **Build Now** to execute the pipeline again.
 
-Open Docker Hub and check the repository and image tag. In this practical, the repository was `saiviharika/workshop-app`.
+I monitored the Console Output and checked the status of each stage.
 
-Verify that the expected image tag is present. Replace the example repository name with your own if it differs.
+The pipeline included activities such as:
 
-**Screenshot:** Add the Docker Hub repository screenshot here.
+- Git Checkout
+- Build and Test
+- Docker Image
+- Docker Deploy
+- Docker Push
+
+**Screenshot 19 – Starting the Jenkins pipeline**
+
+![Screenshot 19](./screenshots/screenshot-19.png)
+
+**Screenshot 20 – Successful Jenkins pipeline execution**
+
+![Screenshot 20](./screenshots/screenshot-20.png)
+
+### Step 11: Verifying the Docker Hub Repository
+
+After the Docker Push stage completed, I opened Docker Hub and checked the repository list.
+
+I verified that the application image was available in the expected repository.
+
+The image can be identified using the repository name and tag.
+
+Example:
+
+```bash
+docker pull YOUR_DOCKERHUB_USERNAME/workshop-app:v1
+```
+
+Replace the username with the actual Docker Hub account name.
+
+**Screenshot 21 – Docker Hub repository**
+
+![Screenshot 21](./screenshots/screenshot-21.png)
+
+**Screenshot 22 – Uploaded Docker image**
+
+![Screenshot 22](./screenshots/screenshot-22.png)
+
+## 4. Day 22 Result
+
+The Docker Push stage was configured in Jenkins, Docker Hub credentials were added, and the pipeline was used to publish the Docker image.
+
+This practical demonstrated how Jenkins can automate the process of building and publishing Docker images.
 
 ---
 
-### Part B – Create and configure a Jenkins agent
+# Part B – Day 23: Jenkins Node and Agent Configuration
 
-#### Step 12: Create a new EC2 instance
+## 5. Introduction to Jenkins Nodes
 
-1. Open **AWS Management Console → EC2 → Instances**.
-2. Select **Launch instance**.
-3. Set the instance name to `slave-1`.
-4. Select the Ubuntu Server image used in your lab.
+Jenkins supports distributed build execution through nodes and agents.
 
-The instance is intended to act as a Jenkins agent. Confirm the currently supported Ubuntu image and version in your AWS account before launching.
+Instead of executing every task on the Jenkins controller, Jenkins can assign build tasks to separate machines called agents.
 
-**Screenshot:** Add the EC2 instance launch configuration screenshot here.
+This helps distribute workloads and provides flexibility in CI/CD environments.
 
-#### Step 13: Select the instance type and key pair
+### Main Components
 
-Configure the instance with:
+- **Controller:** Manages Jenkins configuration, jobs and build scheduling.
+- **Agent:** Executes the build tasks assigned by the controller.
+- **Node:** A machine configured to participate in Jenkins execution.
+- **Executor:** A slot that allows a node to execute a build.
 
-- **Instance type:** `t3.small`
-- **Key pair:** `aws`
+## 6. Objectives
 
-The instance type determines the available compute resources. The key pair is used for secure SSH access. Keep the private key file private and do not add it to Git.
+- Understand Jenkins distributed architecture.
+- Create a new EC2 instance for an agent.
+- Add a permanent agent in Jenkins.
+- Configure SSH-based agent connectivity.
+- Install Docker on the agent machine.
+- Configure Maven and JDK tools.
+- Assign a pipeline to a particular Jenkins agent.
+- Understand agent connection troubleshooting.
 
-**Screenshot:** Add the instance type and key pair screenshot here.
+## 7. Practical Implementation
 
-#### Step 14: Configure networking and storage
+### Step 12: Creating a New EC2 Instance
 
-The practical used these settings:
+I opened the AWS Management Console and navigated to the EC2 service.
 
-- **VPC:** Default VPC
-- **Public IP:** Enabled
-- **Security group:** `launch-wizard-7`
-- **Storage:** 20 GiB
-- **Volume type:** `gp3`
+I selected **Launch Instance** and created a new EC2 instance named:
 
-Review the security group rules. Allow SSH only from trusted sources, and ensure the Jenkins controller can reach the agent on the required network path. Avoid exposing SSH broadly to the internet.
+`slave-1`
 
-**Screenshot:** Add the network and storage configuration screenshots here.
+This instance was intended to act as a Jenkins agent machine.
 
-#### Step 15: Open the Jenkins Nodes section
+**Screenshot 23 – Launching a new EC2 instance**
 
-In Jenkins, open **Manage Jenkins → Nodes**. This section is used to manage the controller and connected agents.
+![Screenshot 23](./screenshots/screenshot-23.png)
 
-**Screenshot:** Add the Jenkins Nodes page screenshot here.
+### Step 13: Selecting the Operating System and Instance Type
 
-#### Step 16: Add a new node
+I selected Ubuntu Server as the operating system.
 
-1. Select **New Node**.
-2. Enter the node name `slave-1`.
-3. Select **Permanent Agent**.
-4. Continue to the node configuration page.
+The configuration used in the reference practical was:
+
+| Setting | Selected Value |
+|---|---|
+| Instance name | `slave-1` |
+| Operating system | Ubuntu Server |
+| Instance type | `t3.small` |
+| Key pair | `aws` |
+
+The instance type determines the CPU and memory resources available to the agent.
+
+**Screenshot 24 – Selecting Ubuntu and instance type**
+
+![Screenshot 24](./screenshots/screenshot-24.png)
+
+### Step 14: Configuring Network and Storage
+
+I configured the networking and storage options.
+
+The settings used were:
+
+- Default VPC
+- Public IP enabled
+- Security Group: `launch-wizard-7`
+- Storage: 20 GiB
+- Volume type: gp3
+
+For SSH connectivity, the security group must allow inbound SSH traffic from the Jenkins controller's network or approved source address.
+
+After reviewing the settings, I launched the instance.
+
+**Screenshot 25 – EC2 network configuration**
+
+![Screenshot 25](./screenshots/screenshot-25.png)
+
+**Screenshot 26 – EC2 storage configuration**
+
+![Screenshot 26](./screenshots/screenshot-26.png)
+
+### Step 15: Opening the Jenkins Nodes Section
+
+I returned to the Jenkins dashboard.
+
+I opened:
+
+**Manage Jenkins → Nodes**
+
+The Nodes page displays the machines configured to participate in Jenkins build execution.
+
+**Screenshot 27 – Opening Jenkins Nodes**
+
+![Screenshot 27](./screenshots/screenshot-27.png)
+
+### Step 16: Adding a New Jenkins Node
+
+Initially, the Built-In Node was displayed.
+
+I selected **New Node** to create another node.
+
+I entered the new node name and selected **Permanent Agent** as the node type.
 
 A permanent agent remains configured in Jenkins and can be used whenever it is online and available.
 
-**Screenshot:** Add the New Node page screenshot here.
+**Screenshot 28 – Selecting New Node**
 
-#### Step 17: Configure the new node
+![Screenshot 28](./screenshots/screenshot-28.png)
 
-Enter the node configuration. The practical used the following values:
+### Step 17: Configuring the New Agent
 
-- **Node name:** `slave-1` (use the same exact name consistently)
-- **Type:** Permanent Agent
+I configured the agent with the following details:
 
-**Screenshot:** Add the node type configuration screenshot here.
+| Setting | Value |
+|---|---|
+| Node name | `slave-1` |
+| Node type | Permanent Agent |
+| Number of executors | `1` |
+| Remote root directory | `/home/ubuntu` |
+| Label | `slave-1` |
 
-#### Step 18: Configure agent details
+The remote root directory is the location where Jenkins stores agent-related files and workspaces.
 
-Set the following values:
+The label helps identify the agent when assigning pipeline jobs.
 
-- **Number of executors:** `1`
-- **Remote root directory:** `/home/ubuntu`
-- **Label:** `slave-1`
+**Screenshot 29 – Jenkins agent configuration**
 
-The remote root directory is the working directory on the agent. The label can be used by a pipeline to select this agent.
+![Screenshot 29](./screenshots/screenshot-29.png)
 
-**Screenshot:** Add the agent details screenshot here.
+### Step 18: Configuring SSH Connection
 
-#### Step 19: Configure the SSH connection
+I selected **Launch agents via SSH** as the launch method.
 
-1. Select **Launch agents via SSH**.
-2. Enter the agent's reachable IP address or hostname.
-3. Select the Jenkins SSH credential for the Ubuntu user.
-4. Configure the host key verification strategy.
-5. Save the node configuration.
+I entered the private IP address of the EC2 agent instance and selected the appropriate SSH credential.
 
-The original practical used the private IP `172.31.36.254` and the non-verifying host key strategy. Your agent's IP may be different. Prefer a secure host-key verification strategy in production; the non-verifying strategy weakens protection against host impersonation.
+The Jenkins controller uses this connection to start the agent process.
 
-**Screenshot:** Add the SSH launch configuration and credential selection screenshots here.
+For a secure setup, the SSH host key should be verified using a trusted host-key strategy rather than disabling host verification.
 
-#### Step 20: Check the added node
+The Jenkins controller must also be able to reach the agent through the configured network and SSH port.
 
-Return to the Nodes list and inspect `slave-1`. If system details show `N/A` or the node is offline, the SSH connection has not yet been established successfully.
+**Screenshot 30 – SSH launch configuration**
 
-**Screenshot:** Add the Nodes list screenshot here.
+![Screenshot 30](./screenshots/screenshot-30.png)
 
-#### Step 21: Identify the agent connection issue
+**Screenshot 31 – Selecting SSH credentials**
 
-Open the agent page and inspect its status and launch log. In this practical, the node was offline and Jenkins reported that it could not launch the agent process.
+![Screenshot 31](./screenshots/screenshot-31.png)
 
-Use the displayed log message to identify the cause. Common checks include SSH reachability, username and key credentials, permissions on the remote root directory, and the Java runtime on the agent.
+**Screenshot 32 – Agent connection settings**
 
-**Screenshot:** Add the offline status and agent log screenshots here.
+![Screenshot 32](./screenshots/screenshot-32.png)
 
-#### Step 22: Take the agent temporarily offline
+### Step 19: Checking the Agent Status
 
-Use the **Temporarily Offline** option when the agent needs maintenance or troubleshooting. Enter a short reason if the page provides a reason field.
+After saving the node configuration, I returned to the Jenkins Nodes page.
 
-After fixing the issue, bring the node back online and verify its status.
+I checked the newly created `slave-1` agent.
 
-**Screenshot:** Add the temporarily offline confirmation screenshots here.
+Initially, the agent was not fully connected and its system details were displayed as unavailable.
 
-#### Step 23: Update packages on the agent
+**Screenshot 33 – Jenkins Nodes list**
 
-Connect to the `slave-1` EC2 instance using SSH and update the package index:
+![Screenshot 33](./screenshots/screenshot-33.png)
+
+### Step 20: Identifying the Agent Connection Issue
+
+I opened the agent details page and checked the connection status.
+
+Jenkins displayed an error indicating that the agent process could not be launched.
+
+This meant that the SSH connection or the agent environment required further configuration.
+
+Possible areas to check include:
+
+- SSH connectivity between controller and agent.
+- Correct SSH username and credential.
+- Remote root directory permissions.
+- Java availability on the agent.
+- Security group rules.
+- Network connectivity.
+
+**Screenshot 34 – Jenkins agent offline status**
+
+![Screenshot 34](./screenshots/screenshot-34.png)
+
+### Step 21: Taking the Agent Temporarily Offline
+
+I opened the option to take the agent temporarily offline.
+
+This option is useful when an agent requires maintenance or troubleshooting.
+
+I used this option while checking the agent configuration.
+
+**Screenshot 35 – Taking the agent offline**
+
+![Screenshot 35](./screenshots/screenshot-35.png)
+
+### Step 22: Updating Packages on the Agent Machine
+
+I connected to the Ubuntu EC2 agent through the terminal.
+
+Before installing the required software, I updated the package list.
+
+Command:
 
 ```bash
 sudo apt update
 ```
 
-This refreshes the package information before installing the required software.
+This command refreshes the available package information.
 
-**Screenshot:** Add the terminal screenshot here.
+**Screenshot 36 – Updating Ubuntu packages**
 
-#### Step 24: Install Docker on the agent
+![Screenshot 36](./screenshots/screenshot-36.png)
 
-Install Docker using:
+### Step 23: Installing Docker on the Agent
+
+I installed Docker using the Ubuntu package manager.
+
+Command:
 
 ```bash
 sudo apt install docker.io -y
 ```
 
-Docker is needed on the agent because the pipeline performs Docker-related operations. Verify the installation:
+After installation, I checked the Docker version:
 
 ```bash
 docker --version
 ```
 
-**Screenshot:** Add the Docker installation screenshot here.
+I also checked the Docker service:
 
-#### Step 25: Add the Ubuntu user to the Docker group
+```bash
+sudo systemctl status docker
+```
 
-Run:
+If the service is not running, it can be started using:
+
+```bash
+sudo systemctl enable --now docker
+```
+
+**Screenshot 37 – Installing Docker**
+
+![Screenshot 37](./screenshots/screenshot-37.png)
+
+### Step 24: Configuring Docker Permissions
+
+I added the Ubuntu user to the Docker group.
+
+Command:
 
 ```bash
 sudo usermod -aG docker ubuntu
+```
+
+I checked the group membership:
+
+```bash
 groups ubuntu
 ```
 
-This adds `ubuntu` to the Docker group. Group membership normally takes effect in a new login session, so reconnect or start a new session before testing Docker without `sudo`.
+The user must start a new login session for the updated group membership to take effect.
 
-**Screenshot:** Add the Docker group membership screenshot here.
+**Security note:** Membership in the Docker group grants powerful control over the Docker daemon and can provide root-level access to the machine. Only trusted users should receive this permission.
 
-#### Step 26: Select the agent in the pipeline
+**Screenshot 38 – Docker group configuration**
 
-Return to the Jenkins pipeline configuration and set the agent label to `slave-1`, so the pipeline is scheduled on the configured agent.
+![Screenshot 38](./screenshots/screenshot-38.png)
 
-For a Declarative Pipeline, the agent section can look like:
+### Step 25: Assigning the Pipeline to the Agent
+
+I returned to the Jenkins pipeline configuration and updated the agent block.
+
+Example:
 
 ```groovy
 pipeline {
-    agent { label 'slave-1' }
+    agent {
+        label 'slave-1'
+    }
 
     stages {
-        // Add the pipeline stages here.
+        stage('Git Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/radhikagiddalur-cell/workshop_app.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean package -DskipTests'
+            }
+        }
     }
 }
 ```
 
-Keep the rest of your existing pipeline stages inside the `stages` block.
+The label `slave-1` tells Jenkins to execute the pipeline on an available agent with that label.
 
-**Screenshot:** Add the updated pipeline agent block screenshot here.
+The agent must have the required tools and permissions before the pipeline can execute successfully.
 
-#### Step 27: Configure Maven in Jenkins Tools
+**Screenshot 39 – Updating the Jenkins agent block**
 
-1. Open **Manage Jenkins → Tools**.
-2. Add a Maven installation.
-3. Set the name to `m1`.
-4. Enable automatic installation.
-5. Select the Apache Maven source and version `3.10.3` if it is available in your Jenkins installer list.
+![Screenshot 39](./screenshots/screenshot-39.png)
 
-Maven is a build automation tool commonly used to compile Java applications and manage dependencies.
+### Step 26: Configuring Maven in Jenkins Tools
 
-**Screenshot:** Add the Maven tool configuration screenshots here.
+I opened:
 
-#### Step 28: Add a JDK configuration
+**Manage Jenkins → Tools**
 
-In the same Tools section, add a JDK installation with the name `jdk25` and enable automatic installation.
+I added a Maven installation with the following configuration:
 
-A JDK is required to compile and run Java applications. Ensure that the selected JDK version is compatible with the project and the Jenkins agent environment.
+| Setting | Value |
+|---|---|
+| Name | `m1` |
+| Installation | Automatic installation |
+| Version | `3.10.3` |
 
-**Screenshot:** Add the JDK configuration screenshot here.
+Maven is used to compile Java applications, manage dependencies and create application packages.
 
-#### Step 29: Install the Eclipse Temurin plugin
+**Screenshot 40 – Maven configuration**
 
-1. Open **Manage Jenkins → Plugins → Available plugins**.
-2. Search for **Eclipse Temurin installer**.
-3. Select the plugin and install it using the available installation option.
-4. Restart Jenkins if the plugin installation process requires it.
+![Screenshot 40](./screenshots/screenshot-40.png)
 
-The plugin provides an installer option for configuring JDK distributions from Adoptium/Eclipse Temurin.
+### Step 27: Configuring JDK
 
-**Screenshot:** Add the plugin search and installation screenshots here.
+In the same Tools section, I added a JDK installation.
 
-#### Step 30: Select the JDK version
+The configuration was:
 
-Return to **Manage Jenkins → Tools** and edit the `jdk25` configuration.
+| Setting | Value |
+|---|---|
+| Name | `jdk25` |
+| Installation | Automatic installation |
 
-1. Select **Install from adoptium.net**.
-2. Choose `jdk-25.0.5.1+2` if that exact version is available in the installer list.
-3. Save the tool configuration.
+The JDK provides the Java compiler and runtime components required for building Java applications.
 
-This completes the JDK installation configuration described in the supplied practical notes.
+**Screenshot 41 – JDK configuration**
 
-**Screenshot:** Add the JDK version selection screenshot here.
+![Screenshot 41](./screenshots/screenshot-41.png)
 
----
+### Step 28: Installing the Eclipse Temurin Plugin
 
-## Important verification checklist
+I opened the Available Plugins section and searched for the Eclipse Temurin installer.
 
-- [ ] Jenkins credential `docker-cred` is configured without exposing its secret.
-- [ ] The pipeline builds the expected Docker image.
-- [ ] The Docker image is tagged with the correct Docker Hub repository.
-- [ ] The Docker Push stage completes successfully.
-- [ ] The image and tag are visible in Docker Hub.
-- [ ] The `slave-1` EC2 instance is running and reachable by SSH.
-- [ ] The Jenkins agent is online and has the expected label.
-- [ ] Docker is installed on the agent and the Ubuntu user has the required group membership.
-- [ ] Maven `m1` and JDK `jdk25` are configured in Jenkins Tools.
-- [ ] The pipeline is configured to use the intended agent.
+I selected the plugin and completed the installation process.
 
-## Result
+This plugin provides additional JDK installation options through Adoptium.
 
-The Jenkins pipeline was configured to build and push the Docker image to Docker Hub. A separate EC2 instance was created and configured as a Jenkins agent, and the required Docker, Maven, and JDK tool settings were prepared in Jenkins.
+**Screenshot 42 – Searching for Eclipse Temurin**
 
-**Note:** The supplied practical notes report that the agent initially showed an offline/launch error. Only describe the agent as successfully connected if your final Jenkins Nodes page confirms that it is online. Add your final verification screenshot if available.
+![Screenshot 42](./screenshots/screenshot-42.png)
 
-## Learning Outcomes
+**Screenshot 43 – Installing the plugin**
 
-- Learned how Jenkins credentials can be used for Docker Hub authentication.
-- Understood how Docker images are tagged and pushed through a Jenkins pipeline.
-- Learned how to create and configure an EC2 instance as a Jenkins agent.
-- Practised configuring SSH-based agent access.
-- Understood how Jenkins labels and executors help distribute pipeline workloads.
-- Learned how to configure Maven and JDK installations in Jenkins Tools.
+![Screenshot 43](./screenshots/screenshot-43.png)
 
----
+### Step 29: Selecting the JDK Version
 
-## Suggested Git repository structure
+After installing the required plugin, I returned to the JDK configuration.
 
-```text
-your-repository/
-├── README.md
-└── screenshots/
-    ├── 01-elastic-ip.png
-    ├── 02-docker-images.png
-    ├── 03-docker-push-stage.png
-    └── ...
+I selected the Adoptium installation option and configured the required JDK version.
+
+The version used in the reference practical was:
+
+`jdk-25.0.5.1+2`
+
+**Screenshot 44 – Selecting JDK version**
+
+![Screenshot 44](./screenshots/screenshot-44.png)
+
+### Step 30: Adding Maven and JDK to the Pipeline
+
+I returned to the pipeline script and added the tools block.
+
+Example:
+
+```groovy
+pipeline {
+    agent {
+        label 'slave-1'
+    }
+
+    tools {
+        maven 'm1'
+        jdk 'jdk25'
+    }
+
+    stages {
+        stage('Git Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/radhikagiddalur-cell/workshop_app.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean package -DskipTests'
+            }
+        }
+    }
+}
 ```
 
-Add your practical images to `screenshots/` and update the matching image links in this README. Use numbered filenames in the order the screenshots appear. Before pushing, check that no passwords, tokens, private keys, or sensitive AWS details are visible.
+The names in the tools block must match the installation names configured in Jenkins.
+
+**Screenshot 45 – Adding the tools block**
+
+![Screenshot 45](./screenshots/screenshot-45.png)
+
+### Step 31: Checking Jenkins Agent Status
+
+After completing the configuration, I returned to the Jenkins Nodes page.
+
+I checked the connection status of the `slave-1` agent.
+
+At the end of the practical session, the agent was still showing as offline and required additional troubleshooting.
+
+**Screenshot 46 – Final Jenkins agent status**
+
+![Screenshot 46](./screenshots/screenshot-46.png)
+
+**Screenshot 47 – Jenkins agent configuration details**
+
+![Screenshot 47](./screenshots/screenshot-47.png)
+
+**Screenshot 48 – Final pipeline configuration**
+
+![Screenshot 48](./screenshots/screenshot-48.png)
+
+---
+
+## 8. Important Troubleshooting Notes
+
+### Problem 1: Docker container name already in use
+
+**Reason:** A container with the same name already exists.
+
+**Solution:**
+
+```bash
+docker ps -a
+docker rm -f workshop-app
+```
+
+Then execute the deployment stage again.
+
+### Problem 2: Jenkins agent is offline
+
+**Possible reasons:**
+
+- SSH connection failure.
+- Incorrect SSH credentials.
+- Java is missing on the agent.
+- Incorrect remote root directory.
+- Security group or network restrictions.
+
+**Useful checks on the Ubuntu agent:**
+
+```bash
+java -version
+whoami
+hostname
+df -h
+```
+
+Check SSH connectivity from the Jenkins controller using the configured agent address and approved credentials.
+
+### Problem 3: Docker permission denied
+
+Check Docker service:
+
+```bash
+sudo systemctl status docker
+```
+
+Check user groups:
+
+```bash
+groups
+```
+
+After changing group membership, start a new login session and test Docker access again.
+
+### Problem 4: Maven or JDK tool not found
+
+Verify the configured tool names under:
+
+**Manage Jenkins → Tools**
+
+The names in the Jenkinsfile must exactly match the configured Maven and JDK installation names.
+
+---
+
+## 9. Learning Outcomes
+
+After completing Day 22 and Day 23, I learned:
+
+1. How to configure Docker Hub credentials in Jenkins.
+2. How to add a Docker Push stage to a pipeline.
+3. How to build and tag Docker images.
+4. How to push Docker images to Docker Hub.
+5. How to identify and resolve Docker container name conflicts.
+6. How Jenkins uses nodes and agents.
+7. How to create an EC2 instance for a Jenkins agent.
+8. How to configure SSH-based agent connectivity.
+9. How to install Docker on an Ubuntu machine.
+10. How to configure Maven and JDK in Jenkins.
+11. How to assign a pipeline to a specific Jenkins agent.
+12. How to identify common Jenkins agent connection issues.
+
+## 10. Conclusion
+
+In Day 22, I learned how to integrate Docker Hub with Jenkins by configuring credentials, building Docker images, adding a Docker Push stage and verifying the published image.
+
+In Day 23, I learned about Jenkins distributed architecture and configured a separate EC2 instance as a Jenkins agent. I also installed Docker and configured Maven and JDK tools.
+
+Although the agent was still offline at the end of the practical session, the implementation helped me understand Jenkins node configuration, agent connectivity, tool management and Docker integration in CI/CD pipelines.
+
