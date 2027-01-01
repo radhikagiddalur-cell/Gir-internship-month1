@@ -156,11 +156,14 @@ The pipeline used in our practical included the following stages:
 **Internship Pipeline job**
 <img width="1470" height="956" alt="Screenshot 2026-12-23 at 9 07 00 PM" src="https://github.com/user-attachments/assets/1a8e8d6a-e7b3-411b-b1ec-b5419954ed75" />
 
-**Screenshot 4 – Pipeline configuration page**
+**Pipeline configuration page**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/54492b3c-e84a-4846-951e-caf5fbfbdf6a" />
 
 ### Step 3 – Configure the Jenkinsfile
 
 The following is an example Declarative Pipeline for the `workshop_app` repository.
+<img width="1852" height="1007" alt="760846999-66d5c490-032a-420d-a9f3-12e3452f7ade" src="https://github.com/user-attachments/assets/3325a8aa-f120-4c34-9470-5981679dc0b7" />
+
 
 ```groovy
 pipeline {
@@ -200,6 +203,8 @@ pipeline {
 **Note:** This example assumes the Jenkins agent running the pipeline has Java, Maven and Docker available and has permission to use Docker. If your Jenkins job uses a specific agent label, configure the `agent` section to match that agent.
 
 ### Step 4 – Understand the Jenkinsfile
+<img width="1900" height="798" alt="image" src="https://github.com/user-attachments/assets/6956f435-8497-4f9f-9378-6ec9f66e301a" />
+<img width="1912" height="912" alt="image" src="https://github.com/user-attachments/assets/abfe63f4-20c0-4ca8-8015-b2e04a2fcc5b" />
 
 **A. Pipeline and Agent**
 
@@ -251,7 +256,7 @@ This command creates a Docker image using the Dockerfile in the current project 
 - `1.0` is the image tag.
 - `.` represents the current directory and Docker build context.
 
-**Screenshot 5 – Jenkinsfile with all pipeline stages**
+**Jenkinsfile with all pipeline stages**
 
 ### Step 5 – Execute the Pipeline
 
@@ -264,9 +269,9 @@ This command creates a Docker image using the Dockerfile in the current project 
 
 The Console Output displays commands, execution progress, errors and the final build status.
 
-**Screenshot 6 – First pipeline execution**
+**First pipeline execution**
 
-**Screenshot 7 – Pipeline stage results**
+**Pipeline stage results**
 
 ### Step 6 – Troubleshoot Maven Errors
 
@@ -277,6 +282,7 @@ Example error:
 ```text
 mvn: not found
 ```
+<img width="1911" height="886" alt="image" src="https://github.com/user-attachments/assets/fa2c53be-28d6-47a4-97b7-d259270ea850" />
 
 This means Maven is not installed or is not available in the environment used by the Jenkins agent.
 
@@ -292,6 +298,8 @@ If Maven is not installed, install it on the machine where the pipeline executes
 sudo apt update
 sudo apt install maven -y
 ```
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e7bff4df-8806-45f4-a8bc-4e5771cc33ce" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/c9397419-8c7d-4144-af7d-778af71a646a" />
 
 Verify the installation:
 
@@ -301,11 +309,15 @@ mvn -version
 
 If Maven is managed through Jenkins Global Tool Configuration, verify that the configured Maven tool name matches the name used in the Jenkinsfile.
 
-**Screenshot 8 – Maven error in Console Output**
+**Maven error**
+<img width="1913" height="877" alt="image" src="https://github.com/user-attachments/assets/a31b2a10-121a-4e6e-97f8-fe3307c0535e" />
+<img width="1900" height="877" alt="image" src="https://github.com/user-attachments/assets/fa928312-f85a-4fa5-b482-31b8a372d72f" />
 
-**Screenshot 9 – Maven installation**
+**Maven installation**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/7613ec9f-7f47-4ced-9239-61341f5a7fcc" />
 
-**Screenshot 10 – Maven version verification**
+**Maven version verification**
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 11 17 10 PM" src="https://github.com/user-attachments/assets/4dfd21df-1e58-48fb-835c-6b05cb2a9721" />
 
 ### Step 7 – Check Java Configuration
 
@@ -344,11 +356,15 @@ Also check the Java installation configured under:
 
 Make sure the configured JDK name matches the pipeline configuration.
 
-**Screenshot 11 – Java version**
+**Java version**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/0b93f9fa-11c8-4af1-8abc-dedadc3e76ec" />
 
-**Screenshot 12 – Java compiler version**
+**Java compiler version**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/031a3bd8-6f9d-4d6e-8be5-6b93cdcb6580" />
 
 ### Step 8 – Troubleshoot Docker Installation
+<img width="1902" height="965" alt="760860944-5edaf6fb-2f75-49e2-82a8-246632397b09" src="https://github.com/user-attachments/assets/bab6b864-a8b2-41b2-bfc8-5852685aa7ec" />
+<img width="1907" height="792" alt="760861899-2ffd3e9b-5aa3-4f52-8406-e7ade96c30ec" src="https://github.com/user-attachments/assets/b46d91b1-9cb0-4ad2-8fe4-dc5976292839" />
 
 After resolving the Maven and Java issues, the pipeline may reach the Docker Image stage and display a Docker-related error.
 
@@ -383,11 +399,14 @@ Enable Docker at system startup:
 sudo systemctl enable docker
 ```
 
-**Screenshot 13 – Docker installation**
+**Docker installation**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/d60f5258-108f-41f2-8ca3-8066cb989fba" />
 
-**Screenshot 14 – Docker service status**
+**Docker service status**
 
 ### Step 9 – Resolve Docker Permission Issues
+<img width="1782" height="946" alt="760864491-214f8f97-c41c-4f70-a963-dfb92138d816" src="https://github.com/user-attachments/assets/89f8190d-35cd-4648-8c24-11282de12f47" />
+<img width="1895" height="787" alt="760865974-5be6861f-65fe-4430-8836-12353c5f212d" src="https://github.com/user-attachments/assets/b54567f2-ff32-4cc3-925f-f60187fcfa4c" />
 
 During the practical, Docker access can fail with a permission-denied error when the Jenkins user cannot access the Docker socket.
 
@@ -423,9 +442,11 @@ groups jenkins
 
 **Important:** Membership in the Docker group grants powerful access to the host. Use this only on an appropriately secured lab or server and follow your organization's security policy.
 
-**Screenshot 15 – Jenkins group membership**
+**Jenkins group membership**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/41e00b73-94d8-4cf9-a955-83626e245011" />
 
-**Screenshot 16 – Docker permission troubleshooting**
+**Docker permission troubleshooting**
+<img width="1666" height="957" alt="760874616-560e01d8-9a64-4cfa-95de-9d777946ea4e" src="https://github.com/user-attachments/assets/08ac1c42-cc23-459c-975f-2df3a5202bdd" />
 
 ### Step 10 – Explore Jenkins Build Directories
 
@@ -485,9 +506,13 @@ ls -la
 
 The exact build number depends on your Jenkins job.
 
-**Screenshot 17 – Jenkins jobs directory**
+**Jenkins jobs directory**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/f31df437-a413-4872-88aa-e859f962cd0a" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/86eb466a-94b9-43cd-95aa-803318f32225" />
 
-**Screenshot 18 – Jenkins build directories**
+**Jenkins build directories**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e481c89f-d5ab-4b84-a897-f979eb2d0c33" />
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 11 19 38 PM" src="https://github.com/user-attachments/assets/29766d79-35c4-45ea-89df-a347d54e70c8" />
 
 ### Step 11 – Execute the Pipeline Again
 
@@ -508,7 +533,8 @@ The expected stages are:
 
 Record the actual result of each stage. If a stage fails, check its Console Output before proceeding.
 
-**Screenshot 19 – Successful pipeline execution**
+**Successful pipeline execution**
+<img width="1912" height="1007" alt="760875969-79183bc9-878a-4db6-902c-528a1f727754" src="https://github.com/user-attachments/assets/e5761769-2d8a-4992-a794-7022b759f00d" />
 
 ### Step 12 – Verify the Docker Image
 
@@ -525,8 +551,11 @@ workshop_app    1.0
 ```
 
 The output should match the image name and tag configured in your Jenkinsfile.
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/d2cf7e33-2660-46c0-a1e8-f84457a5ba93" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/ccb9fd8c-06e2-49d1-b771-66321ad8aa8a" />
 
-**Screenshot 20 – Docker image verification**
+**Docker image verification**
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 11 18 51 PM" src="https://github.com/user-attachments/assets/e06ca337-4d7c-4493-ac5d-f6271a19fb63" />
 
 ### Step 13 – Check the Jenkins Workspace
 
@@ -547,6 +576,7 @@ ls -la
 ```
 
 The workspace contains the project files retrieved from GitHub and files generated during the build.
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 9 18 25 PM" src="https://github.com/user-attachments/assets/b654f30a-0195-46a7-ba3b-97e3a99b7a71" />
 
 **Screenshot 21 – Jenkins workspace**
 
@@ -619,7 +649,7 @@ Repository:
 https://github.com/radhikagiddalur-cell/workshop_app
 ```
 
-**Screenshot 22 – workshop_app GitHub repository**
+**workshop_app GitHub repository**
 
 ### Step 2 – Open the Webhooks Section
 
@@ -629,9 +659,9 @@ https://github.com/radhikagiddalur-cell/workshop_app
 
 This opens the page used to configure a new webhook.
 
-**Screenshot 23 – GitHub Webhooks settings**
+**GitHub Webhooks settings**
 
-**Screenshot 24 – Add Webhook page**
+**Add Webhook page**
 
 ### Step 3 – Configure the GitHub Webhook
 
@@ -660,13 +690,15 @@ Click **Add webhook**.
 
 **Security note:** Prefer HTTPS for webhook communication. Do not expose Jenkins unnecessarily to the public internet. Restrict network access and protect the Jenkins server. If webhook secrets are configured in your integration, keep them private and never add them to screenshots or GitHub.
 
-**Screenshot 25 – Payload URL configuration**
+**Payload URL configuration**
 
-**Screenshot 26 – Webhook event selection**
+**Webhook event selection**
 
-**Screenshot 27 – Webhook created successfully**
+**Webhook created successfully**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/7beab715-4469-4b5a-ad44-1a0258c76a38" />
 
 ### Step 4 – Configure the Jenkins GitHub Build Trigger
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/c0a45bd2-8c6f-4aaa-91c2-391c4c5396a7" />
 
 After creating the webhook in GitHub, return to Jenkins.
 
@@ -685,7 +717,7 @@ GitHub hook trigger for GITScm polling
 
 This setting allows Jenkins to react to GitHub webhook notifications and check for repository changes.
 
-**Screenshot 28 – Jenkins Build Triggers section**
+**Jenkins Build Triggers section**
 
 ### Step 5 – Configure Build Retention
 
@@ -704,14 +736,18 @@ For example:
 ```text
 Max # of builds to keep: 2
 ```
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 9 34 50 PM" src="https://github.com/user-attachments/assets/4b5f6098-e55b-48cf-9540-a7575d2da2f5" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 9 36 07 PM" src="https://github.com/user-attachments/assets/beda727a-f48e-497c-8518-4adec1de0545" />
 
 This helps manage the storage used by older Jenkins build records.
 
 Click **Save** after completing the configuration.
 
-**Screenshot 29 – Discard old builds configuration**
+**Discard old builds configuration**
 
 ### Step 6 – Update the Pipeline for Docker Deployment
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 11 16 26 PM" src="https://github.com/user-attachments/assets/276aebf0-4eb8-42c8-b54e-22e1fc730ccd" />
 
 If the practical requires an additional Docker deployment stage, update the Jenkinsfile after confirming that the build agent has Docker access.
 
@@ -731,6 +767,7 @@ stage('Docker Deploy') {
     }
 }
 ```
+<img width="1006" height="805" alt="Screenshot 2027-01-01 at 2 40 49 PM" src="https://github.com/user-attachments/assets/0fa9c88a-09d8-4452-a5d1-be1e0d2c1e42" />
 
 This example assumes that:
 
@@ -743,7 +780,7 @@ If your application uses different ports, image names or container names, update
 
 Do not add a second copy of an existing Docker Deploy stage. Keep only one deployment stage in the Jenkinsfile.
 
-**Screenshot 30 – Docker Deploy stage in Jenkinsfile**
+**Docker Deploy stage in Jenkinsfile**
 
 ### Step 7 – Save and Execute the Updated Pipeline
 
@@ -754,7 +791,7 @@ Do not add a second copy of an existing Docker Deploy stage. Keep only one deplo
 5. Review the Console Output.
 6. Check whether all configured stages completed successfully.
 
-**Screenshot 31 – Updated pipeline execution**
+**Updated pipeline execution**
 
 ### Step 8 – Verify Docker Image and Container
 
@@ -778,9 +815,10 @@ sudo docker logs workshop_app
 
 Check that the container's port mapping matches the Jenkins deployment configuration.
 
-**Screenshot 32 – Docker image verification**
+**Docker image verification**
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 9 40 46 PM" src="https://github.com/user-attachments/assets/ad43deb3-788f-4b7d-b267-403927c8ef34" />
 
-**Screenshot 33 – Running Docker container**
+**Running Docker container**
 
 ### Step 9 – Verify the Application in the Browser
 
@@ -796,7 +834,7 @@ Make sure the EC2 security group permits access to the application port only as 
 
 The application should load in the browser if the container is running and the application is listening on the configured internal port.
 
-**Screenshot 34 – Application opened in the browser**
+**SApplication opened in the browser**
 
 ### Step 10 – Test Automatic Build Triggering Through GitHub
 
@@ -814,11 +852,16 @@ If the webhook is configured correctly, Jenkins should automatically start a new
 
 Open the latest build and check its Console Output and stage results.
 
-**Screenshot 35 – GitHub commit or push**
+**GitHub commit or push**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e5bcc4f6-458b-4cd3-aa43-2a0f75101a76" />
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 11 19 25 PM" src="https://github.com/user-attachments/assets/bc4a111e-2d6a-49b9-b258-606e69ec68df" />
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 11 19 38 PM" src="https://github.com/user-attachments/assets/5fbb3fbc-ef1f-47f1-a28b-fda22244c60b" />
 
-**Screenshot 36 – Jenkins automatically triggered build**
+**Jenkins automatically triggered build**
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 10 13 36 PM" src="https://github.com/user-attachments/assets/67f05611-810c-4ce8-8720-d446225666d9" />
 
 ### Step 11 – Verify Webhook Delivery in GitHub
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 7 11 25 PM" src="https://github.com/user-attachments/assets/a8e87413-3e6d-4c55-9cc3-a0224ff1657b" />
 
 To check webhook communication:
 
@@ -828,10 +871,15 @@ To check webhook communication:
 4. Open the **Recent Deliveries** section.
 5. Review the latest delivery.
 6. Check its response status and delivery details.
+<img width="1470" height="956" alt="Screenshot 2026-12-24 at 10 13 36 PM" src="https://github.com/user-attachments/assets/116425c9-c3bd-49b5-b2aa-f305037875db" />
 
 A successful delivery indicates that GitHub was able to send the webhook request and receive a response from the endpoint. Also verify that Jenkins actually started the expected job.
 
-**Screenshot 37 – GitHub webhook delivery status**
+**GitHub webhook delivery status**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/a1a40933-3853-4b90-8429-05c49457a260" />
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 57 29 PM" src="https://github.com/user-attachments/assets/1c0d9484-3564-488f-b8fa-f16305a34af6" />
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 59 00 PM" src="https://github.com/user-attachments/assets/c2f8c6a1-1501-4fee-9237-75124c392f91" />
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 6 59 17 PM" src="https://github.com/user-attachments/assets/5be2730b-7549-44fc-baec-5c34c77e9881" />
 
 ---
 
@@ -913,54 +961,4 @@ In the webhook practical, we connected the `workshop_app` GitHub repository with
 These activities helped us understand how Jenkins pipelines and GitHub webhooks work together in a CI/CD workflow.
 
 ---
-
-# 18. Practical Screenshots
-
-Upload your own practical screenshots in the same folder as this `README.md`, or create a `screenshots` folder and update the image paths accordingly.
-
-Suggested screenshot order:
-
-1. Jenkins EC2 instance and connection
-2. Jenkins dashboard
-3. Internship Pipeline job
-4. Pipeline configuration page
-5. Jenkinsfile with pipeline stages
-6. First pipeline execution
-7. Pipeline stage results
-8. Maven error
-9. Maven installation
-10. Maven version verification
-11. Java version
-12. Java compiler version
-13. Docker installation
-14. Docker service status
-15. Jenkins group membership
-16. Docker permission troubleshooting
-17. Jenkins jobs directory
-18. Jenkins build directories
-19. Successful pipeline execution
-20. Docker image verification
-21. Jenkins workspace
-22. workshop_app GitHub repository
-23. GitHub Webhooks settings
-24. Add Webhook page
-25. Payload URL configuration
-26. Webhook event selection
-27. Webhook created successfully
-28. Jenkins Build Triggers section
-29. Discard old builds configuration
-30. Docker Deploy stage
-31. Updated pipeline execution
-32. Docker image verification
-33. Running Docker container
-34. Application opened in browser
-35. GitHub commit or push
-36. Jenkins automatically triggered build
-37. GitHub webhook delivery status
-
-Example Markdown image syntax:
-
-```markdown
-![Jenkins Dashboard](screenshots/02-jenkins-dashboard.png)
-```
 
