@@ -91,7 +91,9 @@ This helped verify whether the old image had been removed.
 
 **Screenshot 07 – Listing Docker images**
 
-![Screenshot 07](./screenshots/screenshot-07.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/96eb552d-fbc5-40ee-a8ee-2a752bfbb475" />
+
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 8 17 25 PM" src="https://github.com/user-attachments/assets/02492098-0f61-460a-b36e-958e4644fbbc" />
 
 ### Step 3: Adding the Docker Push Stage in Jenkins
 
@@ -131,7 +133,7 @@ stage('Docker Push') {
 
 **Screenshot 08 – Editing Jenkins pipeline**
 
-![Screenshot 08](./screenshots/screenshot-08.png)
+<img width="1906" height="1026" alt="760948274-922dfb97-ada8-466d-9557-24fb744e7e37" src="https://github.com/user-attachments/assets/f6694969-7241-458d-95bf-040036d300df" />
 
 ### Step 4: Opening Jenkins Credentials
 
@@ -143,15 +145,15 @@ Jenkins credentials provide a secure way to store authentication information req
 
 **Screenshot 09 – Manage Jenkins**
 
-![Screenshot 09](./screenshots/screenshot-09.png)
+<img width="1896" height="982" alt="760948712-09925c4f-45fd-43de-88fa-4c35c320ecac" src="https://github.com/user-attachments/assets/d321d61b-2984-4d8b-bfb2-7fa372ee1481" />
 
 **Screenshot 10 – Jenkins Credentials section**
 
-![Screenshot 10](./screenshots/screenshot-10.png)
+<img width="1911" height="1026" alt="760967919-d5716cbd-5726-42ff-9a26-7a599d1e2e57" src="https://github.com/user-attachments/assets/494be48b-2d0c-49b4-9baf-9937ffed0225" />
 
 **Screenshot 11 – Credentials configuration page**
 
-![Screenshot 11](./screenshots/screenshot-11.png)
+<img width="1907" height="897" alt="761087625-f29335f1-08b2-4af4-b589-f4628c772cee" src="https://github.com/user-attachments/assets/16617ac5-7c38-4a92-a87c-dd4591e3deef" />
 
 ### Step 5: Selecting the Credential Type
 
@@ -161,7 +163,7 @@ This credential type stores the Docker Hub username and password or access token
 
 **Screenshot 12 – Selecting Username with password**
 
-![Screenshot 12](./screenshots/screenshot-12.png)
+<img width="690" height="762" alt="761088856-9c035a89-6285-4dd2-8e34-567b848e855b" src="https://github.com/user-attachments/assets/90eda963-b36e-4fc4-914b-e25ef7e2e037" />
 
 ### Step 6: Entering Docker Hub Credentials
 
@@ -183,7 +185,7 @@ The credential ID `docker-cred` is referenced by the Jenkins pipeline.
 
 **Screenshot 13 – Entering Docker Hub credentials**
 
-![Screenshot 13](./screenshots/screenshot-13.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 8 58 38 PM" src="https://github.com/user-attachments/assets/609c663f-ee15-44f2-9453-d971642547af" />
 
 ### Step 7: Verifying Jenkins Credentials
 
@@ -195,9 +197,9 @@ The actual password or access token should never be displayed or stored in the R
 
 **Screenshot 14 – Verifying Docker credentials**
 
-![Screenshot 14](./screenshots/screenshot-14.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 9 00 26 PM" src="https://github.com/user-attachments/assets/26c128e8-e6e0-4116-ac32-42597f5ad7f4" />
 
-### Step 8: Identifying the Docker Deployment Error
+Identifying the Docker Deployment Error
 
 I triggered the Jenkins pipeline using **Build Now**.
 
@@ -209,15 +211,15 @@ I opened the Console Output to identify the error.
 
 **Screenshot 15 – Jenkins pipeline build result**
 
-![Screenshot 15](./screenshots/screenshot-15.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/79fc00ff-6cf0-44b2-9b04-c2fe0379c33a" />
 
 **Screenshot 16 – Docker deployment error in Console Output**
 
-![Screenshot 16](./screenshots/screenshot-16.png)
+<img width="1885" height="892" alt="761090194-29516752-b988-469d-a29d-c77ef620a769" src="https://github.com/user-attachments/assets/c0aacf90-4530-45a2-b118-65f143599e4e" />
 
 **Screenshot 17 – Container name conflict**
 
-![Screenshot 17](./screenshots/screenshot-17.png)
+<img width="1905" height="822" alt="761090407-83e58786-0d53-402e-b236-c5eab8795b6c" src="https://github.com/user-attachments/assets/4d05d81a-3fe6-45d5-a2a1-8369e872f794" />
 
 ### Step 9: Updating Docker Pipeline Stages
 
@@ -255,7 +257,7 @@ The `docker rm -f ... || true` command removes the previous container if it exis
 
 **Screenshot 18 – Updated Docker Image stage**
 
-![Screenshot 18](./screenshots/screenshot-18.png)
+<img width="1868" height="1015" alt="761090539-8e3105ee-8cca-4bf7-8f18-b8632103e5ff" src="https://github.com/user-attachments/assets/2569bf5c-d6f5-4d94-aa9c-943c35e12b51" />
 
 ### Step 10: Running the Jenkins Pipeline
 
@@ -273,13 +275,14 @@ The pipeline included activities such as:
 
 **Screenshot 19 – Starting the Jenkins pipeline**
 
-![Screenshot 19](./screenshots/screenshot-19.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/866ebef2-f6c1-47a7-83b8-8ada89305f0c" />
 
 **Screenshot 20 – Successful Jenkins pipeline execution**
 
-![Screenshot 20](./screenshots/screenshot-20.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 8 05 42 PM" src="https://github.com/user-attachments/assets/df984d37-5905-437c-a5b2-161185e1612c" />
 
 ### Step 11: Verifying the Docker Hub Repository
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/a2e6b72f-1707-4ca0-ac2f-6d008b1ef56e" />
 
 After the Docker Push stage completed, I opened Docker Hub and checked the repository list.
 
@@ -297,11 +300,11 @@ Replace the username with the actual Docker Hub account name.
 
 **Screenshot 21 – Docker Hub repository**
 
-![Screenshot 21](./screenshots/screenshot-21.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-26 at 6 39 04 PM" src="https://github.com/user-attachments/assets/a4ff41e1-0afc-435d-bae3-42589b9ac7ae" />
 
 **Screenshot 22 – Uploaded Docker image**
 
-![Screenshot 22](./screenshots/screenshot-22.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/83315cb0-f3f6-4a3c-947a-2c797563d3a8" />
 
 ## 4. Day 22 Result
 
@@ -352,8 +355,7 @@ I selected **Launch Instance** and created a new EC2 instance named:
 This instance was intended to act as a Jenkins agent machine.
 
 **Screenshot 23 – Launching a new EC2 instance**
-
-![Screenshot 23](./screenshots/screenshot-23.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 9 17 05 PM" src="https://github.com/user-attachments/assets/fb5366ad-5b65-4d7a-91ab-92aba8c6530f" />
 
 ### Step 13: Selecting the Operating System and Instance Type
 
@@ -372,7 +374,8 @@ The instance type determines the CPU and memory resources available to the agent
 
 **Screenshot 24 – Selecting Ubuntu and instance type**
 
-![Screenshot 24](./screenshots/screenshot-24.png)
+<img width="1162" height="667" alt="761094506-1088626c-3d38-484d-87ea-87b689e4471d" src="https://github.com/user-attachments/assets/13c771a5-fc51-4f95-b129-a0f01065c2ba" />
+
 
 ### Step 14: Configuring Network and Storage
 
@@ -392,11 +395,12 @@ After reviewing the settings, I launched the instance.
 
 **Screenshot 25 – EC2 network configuration**
 
-![Screenshot 25](./screenshots/screenshot-25.png)
+<img width="1878" height="870" alt="761094859-216d7005-0ab4-4e26-9995-9379ac546279" src="https://github.com/user-attachments/assets/f8311429-7a85-45c1-b297-b5afa5636173" />
 
 **Screenshot 26 – EC2 storage configuration**
 
-![Screenshot 26](./screenshots/screenshot-26.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 9 17 53 PM" src="https://github.com/user-attachments/assets/714d2d85-153d-4ec9-a661-d3600afb96d9" />
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 9 18 00 PM" src="https://github.com/user-attachments/assets/41749a35-6413-4560-be85-0c4cc654ea37" />
 
 ### Step 15: Opening the Jenkins Nodes Section
 
@@ -410,7 +414,9 @@ The Nodes page displays the machines configured to participate in Jenkins build 
 
 **Screenshot 27 – Opening Jenkins Nodes**
 
-![Screenshot 27](./screenshots/screenshot-27.png)
+<img width="1896" height="982" alt="image" src="https://github.com/user-attachments/assets/8a647047-7ae3-48e3-814f-c6abcf26d2fe" />
+
+<img width="1842" height="676" alt="761092998-a0b18b03-4005-4d10-a3bb-e9515b164f78" src="https://github.com/user-attachments/assets/17ed5963-36d8-4ea1-aca0-81ca65e9843b" />
 
 ### Step 16: Adding a New Jenkins Node
 
@@ -424,7 +430,7 @@ A permanent agent remains configured in Jenkins and can be used whenever it is o
 
 **Screenshot 28 – Selecting New Node**
 
-![Screenshot 28](./screenshots/screenshot-28.png)
+<img width="1897" height="597" alt="761093326-438aded1-7c23-45f6-918d-4ac0a3134342" src="https://github.com/user-attachments/assets/e752fe1c-eaf4-4973-a7b4-8727c972d6b9" />
 
 ### Step 17: Configuring the New Agent
 
@@ -444,7 +450,7 @@ The label helps identify the agent when assigning pipeline jobs.
 
 **Screenshot 29 – Jenkins agent configuration**
 
-![Screenshot 29](./screenshots/screenshot-29.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/64525d16-af3e-4c07-9309-136868fd2989" />
 
 ### Step 18: Configuring SSH Connection
 
@@ -460,15 +466,18 @@ The Jenkins controller must also be able to reach the agent through the configur
 
 **Screenshot 30 – SSH launch configuration**
 
-![Screenshot 30](./screenshots/screenshot-30.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 9 21 55 PM" src="https://github.com/user-attachments/assets/a2564685-2f87-4c13-8359-e920d1137ca4" />
 
 **Screenshot 31 – Selecting SSH credentials**
 
-![Screenshot 31](./screenshots/screenshot-31.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 9 22 42 PM" src="https://github.com/user-attachments/assets/b9b2deeb-0e68-4983-8924-4bea866af0cf" />
 
 **Screenshot 32 – Agent connection settings**
 
-![Screenshot 32](./screenshots/screenshot-32.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/93633344-270b-41c6-9bae-bb46702c8ceb" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/fe13918e-c4d1-4d52-ad78-74a86fbcfb05" />
+<img width="1887" height="948" alt="image" src="https://github.com/user-attachments/assets/0164c1c2-85d7-4b35-81d9-1fb3278e6175" />
+<img width="1901" height="978" alt="761101355-a3455cc0-7a28-4445-9fdd-2465d84e5bba" src="https://github.com/user-attachments/assets/8bbda5c0-b97e-4e90-a269-fdb21e99c938" />
 
 ### Step 19: Checking the Agent Status
 
@@ -479,8 +488,8 @@ I checked the newly created `slave-1` agent.
 Initially, the agent was not fully connected and its system details were displayed as unavailable.
 
 **Screenshot 33 – Jenkins Nodes list**
+<img width="1752" height="591" alt="761102027-3f4ccd92-a4e1-4fca-ba30-8b95f5b70457" src="https://github.com/user-attachments/assets/bbe3af1b-42a2-4b95-9786-a93df8ef002c" />
 
-![Screenshot 33](./screenshots/screenshot-33.png)
 
 ### Step 20: Identifying the Agent Connection Issue
 
@@ -500,8 +509,8 @@ Possible areas to check include:
 - Network connectivity.
 
 **Screenshot 34 – Jenkins agent offline status**
+<img width="1903" height="631" alt="image" src="https://github.com/user-attachments/assets/203c256c-b487-429f-9823-c0ffd704f5f2" />
 
-![Screenshot 34](./screenshots/screenshot-34.png)
 
 ### Step 21: Taking the Agent Temporarily Offline
 
@@ -512,8 +521,8 @@ This option is useful when an agent requires maintenance or troubleshooting.
 I used this option while checking the agent configuration.
 
 **Screenshot 35 – Taking the agent offline**
+<img width="1915" height="567" alt="image" src="https://github.com/user-attachments/assets/83282dcb-f636-41f7-adc9-a3629056686b" />
 
-![Screenshot 35](./screenshots/screenshot-35.png)
 
 ### Step 22: Updating Packages on the Agent Machine
 
@@ -531,7 +540,7 @@ This command refreshes the available package information.
 
 **Screenshot 36 – Updating Ubuntu packages**
 
-![Screenshot 36](./screenshots/screenshot-36.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e1e3044f-1361-4b9a-a5cf-0593953c8c3f" />
 
 ### Step 23: Installing Docker on the Agent
 
@@ -562,8 +571,9 @@ sudo systemctl enable --now docker
 ```
 
 **Screenshot 37 – Installing Docker**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/8b4ef06e-49a4-40c3-ac7e-5b0efd614e2e" />
 
-![Screenshot 37](./screenshots/screenshot-37.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e9886a88-3d51-440d-b6bf-005a0c192a16" />
 
 ### Step 24: Configuring Docker Permissions
 
@@ -587,7 +597,7 @@ The user must start a new login session for the updated group membership to take
 
 **Screenshot 38 – Docker group configuration**
 
-![Screenshot 38](./screenshots/screenshot-38.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/30188884-40f5-4860-895e-53e37bb75840" />
 
 ### Step 25: Assigning the Pipeline to the Agent
 
@@ -644,7 +654,7 @@ Maven is used to compile Java applications, manage dependencies and create appli
 
 **Screenshot 40 – Maven configuration**
 
-![Screenshot 40](./screenshots/screenshot-40.png)
+<img width="1871" height="392" alt="image" src="https://github.com/user-attachments/assets/82805ad5-bb0f-46a4-a837-802127a74655" />
 
 ### Step 27: Configuring JDK
 
@@ -661,7 +671,7 @@ The JDK provides the Java compiler and runtime components required for building 
 
 **Screenshot 41 – JDK configuration**
 
-![Screenshot 41](./screenshots/screenshot-41.png)
+<img width="1592" height="927" alt="image" src="https://github.com/user-attachments/assets/fce3de06-41ad-402b-bdbe-46d69ea7b8e7" />
 
 ### Step 28: Installing the Eclipse Temurin Plugin
 
@@ -673,11 +683,12 @@ This plugin provides additional JDK installation options through Adoptium.
 
 **Screenshot 42 – Searching for Eclipse Temurin**
 
-![Screenshot 42](./screenshots/screenshot-42.png)
+<img width="1901" height="336" alt="image" src="https://github.com/user-attachments/assets/bec7593e-f902-4951-b7f6-31ac24f4585d" />
 
 **Screenshot 43 – Installing the plugin**
 
-![Screenshot 43](./screenshots/screenshot-43.png)
+<img width="1902" height="557" alt="image" src="https://github.com/user-attachments/assets/6dc6e291-bd11-49d6-a001-977f48f15bd9" />
+<img width="1901" height="590" alt="761106112-a745b1d1-3f63-4046-8f83-3dcd890e924f" src="https://github.com/user-attachments/assets/67592730-84c3-4fd0-a477-eae98cc70eb6" />
 
 ### Step 29: Selecting the JDK Version
 
@@ -691,7 +702,7 @@ The version used in the reference practical was:
 
 **Screenshot 44 – Selecting JDK version**
 
-![Screenshot 44](./screenshots/screenshot-44.png)
+<img width="1637" height="656" alt="image" src="https://github.com/user-attachments/assets/11276835-cd0a-47c7-9ebd-2ef59a260b5a" />
 
 ### Step 30: Adding Maven and JDK to the Pipeline
 
@@ -731,7 +742,7 @@ The names in the tools block must match the installation names configured in Jen
 
 **Screenshot 45 – Adding the tools block**
 
-![Screenshot 45](./screenshots/screenshot-45.png)
+<img width="817" height="632" alt="761106467-4bb8fd1f-2fa1-49be-bd96-a1f7c7d8e25d" src="https://github.com/user-attachments/assets/28e87e9e-3c68-476b-b7be-4b2d103a43f2" />
 
 ### Step 31: Checking Jenkins Agent Status
 
@@ -743,15 +754,7 @@ At the end of the practical session, the agent was still showing as offline and 
 
 **Screenshot 46 – Final Jenkins agent status**
 
-![Screenshot 46](./screenshots/screenshot-46.png)
-
-**Screenshot 47 – Jenkins agent configuration details**
-
-![Screenshot 47](./screenshots/screenshot-47.png)
-
-**Screenshot 48 – Final pipeline configuration**
-
-![Screenshot 48](./screenshots/screenshot-48.png)
+<img width="1911" height="807" alt="image" src="https://github.com/user-attachments/assets/ffd11928-7d66-4cea-9df1-e905984fbe79" />
 
 ---
 
