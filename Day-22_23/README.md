@@ -31,6 +31,7 @@ In this practical session, I configured Docker Hub credentials in Jenkins, added
 ## 3. Practical Implementation
 
 ### Step 1: Allocating an Elastic IP Address
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/815964ad-ee21-45f5-b4a2-c119b9b51ab4" />
 
 I opened the AWS Management Console and navigated to the EC2 service.
 
@@ -40,27 +41,27 @@ An Elastic IP address is a static public IPv4 address that can be associated wit
 
 **Screenshot 01 – AWS EC2 dashboard**
 
-![Screenshot 01](./screenshots/screenshot-01.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e6db4678-f652-473f-b13c-4ee9be077700" />
 
 **Screenshot 02 – Elastic IP allocation**
 
-![Screenshot 02](./screenshots/screenshot-02.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 8 08 51 PM" src="https://github.com/user-attachments/assets/b2ad2356-887f-4632-9272-4d71877a871f" />
 
 **Screenshot 03 – Allocated Elastic IP address**
 
-![Screenshot 03](./screenshots/screenshot-03.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 8 09 16 PM" src="https://github.com/user-attachments/assets/1a05009f-0a59-48bc-83a7-f01778533ec2" />
 
 **Screenshot 04 – Elastic IP association details**
 
-![Screenshot 04](./screenshots/screenshot-04.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-25 at 8 09 31 PM" src="https://github.com/user-attachments/assets/969020df-daa9-4c6d-b395-70eba0f89c6d" />
 
 **Screenshot 05 – EC2 instance details**
 
-![Screenshot 05](./screenshots/screenshot-05.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/30fff44d-bcc2-4ff0-8cb7-116cfb173f8b" />
 
 **Screenshot 06 – Elastic IP configuration verification**
 
-![Screenshot 06](./screenshots/screenshot-06.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/7960790f-a693-42d5-b7dd-37476d0cbdd0" />
 
 ### Step 2: Checking Existing Docker Images
 
