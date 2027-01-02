@@ -708,6 +708,7 @@ Check the messages related to:
 
 The final build status should show **Finished: SUCCESS**.
 
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 7 27 37 PM" src="https://github.com/user-attachments/assets/ce2283d5-39ac-4fae-9883-d7a150ba43ca" />
 
 ---
 
