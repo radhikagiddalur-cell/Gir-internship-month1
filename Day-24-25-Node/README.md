@@ -1,4 +1,5 @@
-# Day 24 – Parameterized Jenkins Pipeline and Post Actions & Day 25 -  
+# Day 24 – Parameterized Jenkins Pipeline and Post Actions & Day 25 - Node.js and Nexus Repository Manager
+ 
 
 **Name:** Giddalur Radhika  
 **Student ID:** STU-00059  
