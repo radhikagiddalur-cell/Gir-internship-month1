@@ -992,7 +992,7 @@ whoami
 cat /etc/os-release
 ```
 
-**Screenshot 1 – SSH connection to Ubuntu machine**
+**SSH connection to Ubuntu machine**
 
 Save your screenshot as:
 
@@ -1016,7 +1016,7 @@ sudo apt upgrade -y
 
 5. Check that the command completes without repository or network errors.
 
-**Screenshot 2 – Ubuntu package update**
+**Ubuntu package update**
 
 `![Ubuntu package update](Day24_25_files/02-apt-update.png)`
 
@@ -1046,7 +1046,7 @@ npm --version
 6. Confirm that both commands return version numbers.
 7. If the terminal reports `command not found`, review the installation output and PATH configuration.
 
-**Screenshot 3 – Node.js and npm installation**
+**Node.js and npm installation**
 
 `![Node and npm installation](Day24_25_files/03-node-npm-install.png)`
 
@@ -1065,7 +1065,7 @@ pwd
 4. The `pwd` command should show the project directory.
 5. Keep the source files for this practical inside this folder.
 
-**Screenshot 4 – Node.js project directory**
+**Node.js project directory**
 
 `![Project directory](Day24_25_files/04-project-directory.png)`
 
@@ -1087,7 +1087,7 @@ cat package.json
 
 5. Review fields such as `name`, `version`, `description`, and `scripts`.
 
-**Screenshot 5 – npm init and package.json**
+**npm init and package.json**
 
 `![Package JSON](Day24_25_files/05-package-json.png)`
 
@@ -1123,7 +1123,7 @@ server.listen(port, hostname, () => {
 5. It listens on port `3000` unless another port is supplied through the `PORT` environment variable.
 6. When a request reaches the server, it responds with a short message.
 
-**Screenshot 6 – Node.js application source code**
+**Node.js application source code**
 
 `![Node application code](Day24_25_files/06-app-code.png)`
 
@@ -1153,7 +1153,7 @@ Hello from Node.js application!
 7. If you want to access the app from another machine, configure the appropriate inbound network rule for port `3000` only from a trusted source. Do not expose development services publicly without a security requirement.
 8. Stop the application with `Ctrl + C` when testing is complete.
 
-**Screenshot 7 – Node.js server running**
+**Node.js server running**
 
 `![Node server running](Day24_25_files/07-node-server-running.png)`
 
@@ -1170,13 +1170,13 @@ Useful command:
 ss -ltnp | grep 3000
 ```
 
-**Screenshot 8 – Successful Node.js response**
+**Successful Node.js response**
 
 `![Node response](Day24_25_files/08-node-response.png)`
 
 ---
 
-# Practical Implementation – Day 25: Nexus Repository Manager
+#  Day 25: Nexus Repository Manager
 
 ## Prerequisites
 
@@ -1203,7 +1203,7 @@ http://<NEXUS-SERVER-IP>:8081
 7. After successful login, the Nexus dashboard is displayed.
 8. Locate the navigation options for repositories and administration.
 
-**Screenshot 9 – Nexus Repository Manager dashboard**
+**Nexus Repository Manager dashboard**
 
 `![Nexus dashboard](Day24_25_files/09-nexus-dashboard.png)`
 
@@ -1215,7 +1215,7 @@ http://<NEXUS-SERVER-IP>:8081
 4. Identify the repository formats and names.
 5. For this practical, you need an npm hosted repository for publishing and an npm proxy or group repository for package consumption.
 
-**Screenshot 10 – Nexus repository list**
+**Nexus repository list**
 
 `![Nexus repositories](Day24_25_files/10-nexus-repository-list.png)`
 
@@ -1235,7 +1235,7 @@ npm-hosted
 7. Click **Create repository**.
 8. Confirm that `npm-hosted` appears in the repository list.
 
-**Screenshot 11 – npm hosted repository creation**
+**npm hosted repository creation**
 
 `![npm hosted setup](Day24_25_files/11-npm-hosted-create.png)`
 
@@ -1259,7 +1259,7 @@ https://registry.npmjs.org
 6. Click **Create repository**.
 7. If an npm proxy repository already exists, note its name and URL instead of creating a duplicate.
 
-**Screenshot 12 – npm proxy repository**
+**npm proxy repository**
 
 `![npm proxy repository](Day24_25_files/12-npm-proxy.png)`
 
@@ -1280,7 +1280,7 @@ npm-group
 
 A group repository can provide one endpoint for downloading packages from both the internal hosted repository and the remote proxy repository.
 
-**Screenshot 13 – npm group repository configuration**
+**npm group repository configuration**
 
 `![npm group repository](Day24_25_files/13-npm-group.png)`
 
@@ -1300,7 +1300,7 @@ Hosted: http://<NEXUS-SERVER-IP>:8081/repository/npm-hosted/
 Group:  http://<NEXUS-SERVER-IP>:8081/repository/npm-group/
 ```
 
-**Screenshot 14 – Hosted and group repository URLs**
+**Hosted and group repository URLs**
 
 `![Nexus npm URLs](Day24_25_files/14-npm-repository-urls.png)`
 
@@ -1335,7 +1335,7 @@ npm ping
 7. If authentication is required, configure an npm access token or credentials using the method supported by your Nexus version and organization. Avoid putting passwords directly in command history or committing credential files to Git.
 8. If your Nexus server uses HTTPS with a trusted certificate, use the HTTPS repository URL.
 
-**Screenshot 15 – npm registry configured to Nexus**
+**npm registry configured to Nexus**
 
 `![npm registry configuration](Day24_25_files/15-npm-registry-config.png)`
 
@@ -1360,7 +1360,7 @@ cat package.json
 6. The package should appear in the dependencies section of `package.json`, and npm should create or update `package-lock.json`.
 7. If installation fails, check the repository URL, network access, repository status, and authentication settings.
 
-**Screenshot 16 – npm package installed through Nexus**
+**npm package installed through Nexus**
 
 `![Package install through Nexus](Day24_25_files/16-npm-package-install.png)`
 
@@ -1429,7 +1429,7 @@ node index.js
 
 10. Confirm that the greeting message is displayed.
 
-**Screenshot 17 – Sample npm package files**
+**Sample npm package files**
 
 `![Sample npm package](Day24_25_files/17-npm-package-files.png)`
 
@@ -1452,7 +1452,7 @@ node_modules/
 
 7. Confirm that authentication succeeds before attempting to publish.
 
-**Screenshot 18 – npm authentication with Nexus**
+**npm authentication with Nexus**
 
 `![Nexus npm authentication](Day24_25_files/18-npm-authentication.png)`
 
@@ -1481,7 +1481,7 @@ npm publish --registry=http://<NEXUS-SERVER-IP>:8081/repository/npm-hosted/
 6. If publishing fails, check the package name, version, credentials, deployment policy, and user permissions.
 7. npm package versions are normally immutable in release repositories. If you need to publish an updated package, increase the version in `package.json` before publishing again.
 
-**Screenshot 19 – npm publish command and success output**
+**npm publish command and success output**
 
 `![npm publish](Day24_25_files/19-npm-publish.png)`
 
@@ -1495,7 +1495,7 @@ npm publish --registry=http://<NEXUS-SERVER-IP>:8081/repository/npm-hosted/
 6. Confirm that the uploaded package metadata and files are visible.
 7. This confirms that the package was published to the Nexus hosted repository.
 
-**Screenshot 20 – Published npm package in Nexus**
+**Published npm package in Nexus**
 
 `![Published package in Nexus](Day24_25_files/20-package-in-nexus.png)`
 
@@ -1526,41 +1526,13 @@ npm list --depth=0
 
 6. This verifies that the package can be retrieved from Nexus.
 
-**Screenshot 21 – Package installed from Nexus**
+**Package installed from Nexus**
 
 `![Package installed from Nexus](Day24_25_files/21-package-install-from-nexus.png)`
 
 ---
 
-## Verification Checklist
 
-###  Node.js
-
-- [ ] Connected to the Ubuntu machine using SSH.
-- [ ] Updated the package index.
-- [ ] Installed Node.js and npm.
-- [ ] Verified Node.js and npm versions.
-- [ ] Created a Node.js project directory.
-- [ ] Initialized the project using `npm init`.
-- [ ] Created the `app.js` application.
-- [ ] Started the Node.js server.
-- [ ] Tested the server response successfully.
-
-###  Nexus Repository Manager
-
-- [ ] Opened and signed in to Nexus Repository Manager.
-- [ ] Reviewed the repository list.
-- [ ] Created or identified an npm hosted repository.
-- [ ] Created or identified an npm proxy repository.
-- [ ] Created or identified an npm group repository.
-- [ ] Copied the correct repository URLs.
-- [ ] Configured npm to use the Nexus group repository.
-- [ ] Installed a package through Nexus.
-- [ ] Created a sample npm package.
-- [ ] Configured authentication securely.
-- [ ] Published the package to the npm hosted repository.
-- [ ] Verified the package in Nexus.
-- [ ] Installed the published package from Nexus.
 
 ## Security Best Practices
 
@@ -1594,34 +1566,5 @@ In Day 25, Nexus Repository Manager was explored and configured for npm package 
 
 ---
 
-## Practical Screenshot Folder
 
-Add your own practical screenshots manually to the `Day24_25_files` folder. The image paths in this README are placeholders. Use the filenames below, or change the image links in the README to match your own filenames.
-
-```text
-day-24-25-node-nexus/
-├── README.md
-└── Day24_25_files/
-    ├── 01-ssh-ubuntu.png
-    ├── 02-apt-update.png
-    ├── 03-node-npm-install.png
-    ├── 04-project-directory.png
-    ├── 05-package-json.png
-    ├── 06-app-code.png
-    ├── 07-node-server-running.png
-    ├── 08-node-response.png
-    ├── 09-nexus-dashboard.png
-    ├── 10-nexus-repository-list.png
-    ├── 11-npm-hosted-create.png
-    ├── 12-npm-proxy.png
-    ├── 13-npm-group.png
-    ├── 14-npm-repository-urls.png
-    ├── 15-npm-registry-config.png
-    ├── 16-npm-package-install.png
-    ├── 17-npm-package-files.png
-    ├── 18-npm-authentication.png
-    ├── 19-npm-publish.png
-    ├── 20-package-in-nexus.png
-    └── 21-package-install-from-nexus.png
-```
 
