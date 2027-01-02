@@ -87,8 +87,9 @@ Replace the example key name and host with your own values. Never add your priva
 
 **Practical screenshot 1 – SSH connection**
 
-<!-- Add screenshot: images/step-01-ssh-connection.png -->
-![SSH connection](images/step-01-ssh-connection.png)
+
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/69eee264-16d1-44fb-bf78-515561f0075f" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/6028e8bc-f562-49d8-8e0b-78a8d38fffe8" />
 
 ### Step 2: Locate both project directories
 
@@ -102,8 +103,7 @@ If the projects are elsewhere, navigate to their parent directory first.
 
 **Practical screenshot 2 – Project directories**
 
-<!-- Add screenshot: images/step-02-project-directories.png -->
-![Project directories](images/step-02-project-directories.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/0c68eeea-269c-48da-9bc4-0a1f0db14f6c" />
 
 ### Step 3: Download GitLeaks
 
@@ -120,8 +120,7 @@ curl -L -o gitleaks.tar.gz \
 
 **Practical screenshot 3 – GitLeaks download**
 
-<!-- Add screenshot: images/step-03-download.png -->
-![GitLeaks download](images/step-03-download.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-29 at 9 06 24 PM" src="https://github.com/user-attachments/assets/a453a063-bb27-4397-a028-4f8d4ef2916d" />
 
 ### Step 4: Extract, install, and verify
 
@@ -136,8 +135,7 @@ gitleaks --help
 
 **Practical screenshot 4 – Installation and version**
 
-<!-- Add screenshot: images/step-04-installation.png -->
-![GitLeaks installation](images/step-04-installation.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-29 at 9 06 24 PM" src="https://github.com/user-attachments/assets/1a192d59-1b73-470e-8c7c-90aa19262e5e" />
 
 ## 9. Scan the workshop_app Repository
 
@@ -155,8 +153,8 @@ If `git status` says the directory is not a Git repository, check the path befor
 
 **Practical screenshot 5 – workshop_app directory**
 
-<!-- Add screenshot: images/step-05-workshop-directory.png -->
-![workshop_app directory](images/step-05-workshop-directory.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/bf659129-aa07-49ca-a827-b8c94c2cf908" />
+
 
 ### Step 6: Scan workshop_app
 
@@ -167,11 +165,6 @@ gitleaks git . --redact --verbose
 ```
 
 Review the exit status and findings. A non-zero exit status can indicate findings; it does not automatically mean every finding is a genuine active credential.
-
-**Practical screenshot 6 – workshop_app scan**
-
-<!-- Add screenshot: images/step-06-workshop-scan.png -->
-![workshop_app scan](images/step-06-workshop-scan.png)
 
 ### Step 7: Review workshop_app findings
 
@@ -186,8 +179,19 @@ If a finding is genuine, follow Section 11. Deleting a value from the latest fil
 
 **Practical screenshot 7 – Redacted findings**
 
-<!-- Add screenshot with secret values hidden: images/step-07-workshop-findings.png -->
-![Redacted workshop_app findings](images/step-07-workshop-findings.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/d6dca17a-9528-453e-a230-3977cefd41d3" />
+<img width="1470" height="956" alt="Screenshot 2026-12-29 at 9 06 44 PM" src="https://github.com/user-attachments/assets/11131670-0971-4b4b-b636-e28982baa38b" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/d69c73a1-eee3-43ec-92e7-b2e817fc9848" />
+
+
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/3858aead-aec2-4697-9ab3-660852e916e1" />
+
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/a495f37b-4a1b-4ab5-9cdb-11d3dadc0582" />
+
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/375464e9-3d0b-4960-b3f1-d7069e270f26" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/8a7ea426-9a8e-4679-a028-51709516f140" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/5c5ce0b5-ea8a-477e-84b6-4368c646d288" />
+<img width="1470" height="956" alt="Screenshot 2026-12-29 at 9 07 15 PM" src="https://github.com/user-attachments/assets/357bd051-5d4f-4430-8453-04d1fcf238bc" />
 
 ## 10. Scan the hackathon_app Repository
 
@@ -203,8 +207,7 @@ Use the actual path on your instance. If both repositories are in a common paren
 
 **Practical screenshot 8 – hackathon_app directory**
 
-<!-- Add screenshot: images/step-08-hackathon-directory.png -->
-![hackathon_app directory](images/step-08-hackathon-directory.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-29 at 10 53 31 PM" src="https://github.com/user-attachments/assets/bb6eb49c-42ff-4e5a-a503-359cbeec4155" />
 
 ### Step 9: Scan hackathon_app
 
@@ -216,17 +219,25 @@ This scans the Git repository, including its history. Review the reported file p
 
 **Practical screenshot 9 – hackathon_app scan**
 
-<!-- Add screenshot: images/step-09-hackathon-scan.png -->
-![hackathon_app scan](images/step-09-hackathon-scan.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/0045f052-d79c-4583-b987-b66aa1deb6fd" />
+<img width="1470" height="956" alt="Screenshot 2026-12-29 at 10 54 27 PM" src="https://github.com/user-attachments/assets/f6a58ba7-28d5-475e-9cf2-0f938d97c015" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/4c2ab4ff-3bbd-4da3-87ae-392b0717e9a0" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/6127b1cf-59c5-4151-9609-ec858d687863" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/15d599cc-91e2-4eff-b055-803cb0fb0c9e" />
 
 ### Step 10: Review hackathon_app findings
 
 Classify each result as a genuine secret, a test/example value, or a false positive. Record only safe details such as the rule ID and file path.
 
 **Practical screenshot 10 – Redacted findings**
+<img width="2580" height="426" alt="image" src="https://github.com/user-attachments/assets/1fd80e96-ce97-454f-b384-a9ebafa08103" />
 
-<!-- Add screenshot with secret values hidden: images/step-10-hackathon-findings.png -->
-![Redacted hackathon_app findings](images/step-10-hackathon-findings.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/a84970a4-d7e4-4caa-9622-c738c30226d9" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/3d2e35a6-df09-4fd9-a094-2e6488f4f8ee" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/9aee02e7-98aa-4bb5-8dd8-90dc4652edc7" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/322872a2-f59e-445e-bc08-388a1f290bc9" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/25bc8d4b-cf00-4642-a169-00715f7e7535" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/68e25d0b-8fa1-46a5-a3e8-924c6e8b9a98" />
 
 ## 11. Remediation of Detected Secrets
 
@@ -269,8 +280,7 @@ Keep `.env.example` limited to variable names and safe placeholders. Do not igno
 
 **Practical screenshot 11 – Safe configuration changes**
 
-<!-- Add screenshot: images/step-11-remediation.png -->
-![Safe configuration changes](images/step-11-remediation.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/72abb2ba-2224-453f-9419-eb96130d7bc5" />
 
 ### Step 13: Scan both repositories again
 
@@ -294,13 +304,11 @@ If findings remain, investigate them. A clean scan is useful evidence, but it do
 
 **Practical screenshot 12 – Final workshop_app scan**
 
-<!-- Add screenshot: images/step-12-workshop-final-scan.png -->
-![Final workshop_app scan](images/step-12-workshop-final-scan.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/780ed030-8c51-4d07-ba9e-f9ce50305329" />
 
 **Practical screenshot 13 – Final hackathon_app scan**
 
-<!-- Add screenshot: images/step-13-hackathon-final-scan.png -->
-![Final hackathon_app scan](images/step-13-hackathon-final-scan.png)
+<img width="1836" height="608" alt="image" src="https://github.com/user-attachments/assets/f7bf34fe-cb18-4f2f-96b3-b731a622a705" />
 
 ## 12. Useful GitLeaks Commands
 
