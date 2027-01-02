@@ -82,7 +82,8 @@ The `/opt` directory is commonly used for installing optional third-party softwa
 
 **Screenshot 01 – Connecting to the EC2 instance**
 
-![Screenshot 01](./Day26_files/image001.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e8a8b099-3370-4a6f-84a5-b825f31dc815" />
+<img width="1470" height="956" alt="Screenshot 2026-12-14 at 9 17 38 PM" src="https://github.com/user-attachments/assets/0b196d2e-0fe5-4b81-ac0d-91d3422323fe" />
 
 ## Step 2: Update Ubuntu Packages
 
@@ -96,7 +97,9 @@ This command refreshes the package lists available from the configured repositor
 
 **Screenshot 02 – Updating Ubuntu packages**
 
-![Screenshot 02](./Day26_files/image002.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/658ba056-9653-4375-898c-7b02d8ac5810" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e25ea604-2d97-4a8e-85fd-229f7ae72054" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/3f5684fb-84a2-4d25-be34-a60c98231ca7" />
 
 ## Step 3: Download the Nexus Archive
 
@@ -108,7 +111,7 @@ The download URL and Nexus version should match the distribution selected for th
 
 **Screenshot 03 – Downloading Nexus**
 
-![Screenshot 03](./Day26_files/image003.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/9989bf1e-6b2b-4d44-a8f5-b779e791a5a1" />
 
 ## Step 4: Verify the Downloaded Archive
 
@@ -122,7 +125,7 @@ I verified that the Nexus archive was available before extracting it.
 
 **Screenshot 04 – Checking the downloaded archive**
 
-![Screenshot 04](./Day26_files/image004.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/485c25a8-c823-4c21-bda4-744575bef19b" />
 
 ## Step 5: Extract the Nexus Archive
 
@@ -142,7 +145,7 @@ ls -l
 
 **Screenshot 05 – Extracting Nexus**
 
-![Screenshot 05](./Day26_files/image005.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 06 12 PM" src="https://github.com/user-attachments/assets/aa6a2321-69b0-4099-9a8e-dcd4d0e238c6" />
 
 ## Step 6: Rename the Nexus Directory
 
@@ -162,7 +165,7 @@ ls -l /opt
 
 **Screenshot 06 – Renaming the Nexus directory**
 
-![Screenshot 06](./Day26_files/image006.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/8912f129-524e-478d-9deb-72418ed2c2ec" />
 
 ## Step 7: Create a Dedicated Nexus User
 
@@ -183,7 +186,7 @@ A dedicated service account helps separate the application from other system pro
 
 **Screenshot 07 – Creating the Nexus service user**
 
-![Screenshot 07](./Day26_files/image007.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/437b36c5-d7d7-4e57-9271-d63ae237f6d9" />
 
 ## Step 8: Configure Nexus VM Options
 
@@ -211,7 +214,7 @@ Save using:
 
 **Screenshot 08 – Editing Nexus VM options**
 
-![Screenshot 08](./Day26_files/image008.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/a4f6351a-b734-4356-b2db-907c9bc7932c" />
 
 ## Step 9: Configure Nexus to Run as the Service User
 
@@ -231,7 +234,7 @@ This tells the Nexus startup script to run under the dedicated Nexus account.
 
 **Screenshot 09 – Configuring the Nexus service user**
 
-![Screenshot 09](./Day26_files/image009.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/240ab6da-f544-4f6a-9b62-8c90ea688918" />
 
 ## Step 10: Create a systemd Service File
 
@@ -266,7 +269,8 @@ The service file defines how systemd starts, stops, and monitors Nexus.
 
 **Screenshot 10 – Creating the Nexus service file**
 
-![Screenshot 10](./Day26_files/image010.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 2 32 41 PM" src="https://github.com/user-attachments/assets/5f51dd8b-c386-48b6-95e4-459822bf5e51" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 06 38 PM" src="https://github.com/user-attachments/assets/6f0a9ca4-0bd2-4d24-9c4d-25fd3a42cfd2" />
 
 ## Step 11: Save and Reload the Service Configuration
 
@@ -284,7 +288,7 @@ sudo systemctl enable nexus
 
 **Screenshot 11 – Reloading systemd and enabling Nexus**
 
-![Screenshot 11](./Day26_files/image011.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 07 57 PM" src="https://github.com/user-attachments/assets/8fed2fea-eca9-480d-88b5-168f9d4295fd" />
 
 ## Step 12: Start and Check the Nexus Service
 
@@ -314,7 +318,8 @@ Nexus startup may take some time, depending on the EC2 instance resources.
 
 **Screenshot 12 – Starting and checking Nexus**
 
-![Screenshot 12](./Day26_files/image012.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/2d15c47e-7806-464b-b748-b211eb46c16f" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/867f00ab-d796-4714-8e2d-b0e04d4a9c28" />
 
 ## Step 13: Configure the EC2 Security Group
 
@@ -328,7 +333,11 @@ I avoided opening the management interface to all internet traffic.
 
 **Screenshot 13 – EC2 security group configuration**
 
-![Screenshot 13](./Day26_files/image013.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/81859037-3b33-47a2-b49a-4d85ae01b5bc" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 03 57 PM" src="https://github.com/user-attachments/assets/9bdb30b6-5502-42df-80fe-503ceaac1bbd" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 06 04 PM" src="https://github.com/user-attachments/assets/3b0b0abe-ee44-4b4d-bac4-2ec782e81495" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 06 17 PM" src="https://github.com/user-attachments/assets/c2ace99a-2a07-4963-96d5-800ec901772c" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/aa8f7426-fc61-4e34-9709-a4a412c2a44c" />
 
 ## Step 14: Open the Nexus Web Interface
 
@@ -342,7 +351,7 @@ The Nexus login page appeared after the application completed startup.
 
 **Screenshot 14 – Nexus login page**
 
-![Screenshot 14](./Day26_files/image014.png)
+<img width="1380" height="635" alt="767564455-bd116e2f-df6c-4114-9822-35fa99d7778f" src="https://github.com/user-attachments/assets/482f8796-df7f-47d1-b7bc-7dd866ea0a91" />
 
 ## Step 15: Retrieve the Initial Admin Password
 
@@ -363,8 +372,8 @@ The initial password was entered into the Nexus login page.
 The password should be kept private and must not be uploaded to GitHub.
 
 **Screenshot 15 – Retrieving the initial admin password**
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 25 11 PM" src="https://github.com/user-attachments/assets/ca91ca10-1ab9-4e14-8902-74b3177a83ec" />
 
-![Screenshot 15](./Day26_files/image015.png)
 
 ## Step 16: Complete the Initial Setup
 
@@ -374,13 +383,22 @@ I created a new administrator password and reviewed the anonymous-access setting
 
 Anonymous access should only be enabled when it is appropriate for the repository's security requirements.
 
-**Screenshot 16 – Changing the administrator password**
+**Changing the administrator password**
 
-![Screenshot 16](./Day26_files/image016.png)
 
 **Screenshot 17 – Completing the initial setup**
 
-![Screenshot 17](./Day26_files/image017.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 25 28 PM" src="https://github.com/user-attachments/assets/e206f827-8cf1-4a26-bfb9-f29ea205a8b0" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 25 51 PM" src="https://github.com/user-attachments/assets/876dc96b-aa84-40e0-b836-538c89da0a30" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 26 00 PM" src="https://github.com/user-attachments/assets/dfb63054-fac4-4b97-9bd7-d3def2fa09b8" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 27 20 PM" src="https://github.com/user-attachments/assets/cfeb37d6-9c84-4e16-846e-593b11c5b73a" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 27 28 PM" src="https://github.com/user-attachments/assets/f3debc92-11b9-4158-836b-4fc1a69ae161" />
+
+
+**Nexus Dashboard**
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 28 14 PM" src="https://github.com/user-attachments/assets/c1a10ae6-8c8f-4767-9a35-d1b73d2ae6fc" />
+
+
 
 ## Step 17: Open the Browse Section
 
@@ -390,9 +408,8 @@ The Browse section displays the repositories configured in Nexus.
 
 I reviewed the available Maven repositories.
 
-**Screenshot 18 – Nexus Browse section**
+**Nexus Browse section**
 
-![Screenshot 18](./Day26_files/image018.png)
 
 ## Step 18: Check Maven Release and Snapshot Repositories
 
@@ -409,11 +426,11 @@ If these repositories are not available, they must be created using the appropri
 
 **Screenshot 19 – Maven repositories in Nexus**
 
-![Screenshot 19](./Day26_files/image019.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 29 02 PM" src="https://github.com/user-attachments/assets/06814e0e-2bea-42dd-8dd6-639277d17302" />
 
 **Screenshot 20 – Repository configuration**
 
-![Screenshot 20](./Day26_files/image020.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 29 26 PM" src="https://github.com/user-attachments/assets/48a0b65f-d4fc-4be9-982d-76c8d28738c9" />
 
 ---
 
@@ -447,7 +464,7 @@ For a production environment, use HTTPS and a trusted network connection.
 
 **Screenshot 21 – Updating pom.xml**
 
-![Screenshot 21](./Day26_files/image021.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e9f3cf37-1779-4075-90ae-3d351ed9b420" />
 
 ## Step 20: Configure Maven settings.xml
 
@@ -492,11 +509,11 @@ I replaced the placeholders with the appropriate Nexus authentication details.
 
 **Screenshot 22 – Configuring Maven settings.xml**
 
-![Screenshot 22](./Day26_files/image022.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/fe9ee1cb-fa55-4f23-a478-1fe481c161d9" />
 
 **Screenshot 23 – Adding Maven server credentials**
 
-![Screenshot 23](./Day26_files/image023.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 40 45 PM" src="https://github.com/user-attachments/assets/2ff25080-0a98-4e6b-a349-668767150e71" />
 
 ## Step 21: Verify Maven Configuration
 
@@ -510,7 +527,7 @@ I also verified that the repository IDs in `pom.xml` matched the server IDs in `
 
 **Screenshot 24 – Verifying Maven settings**
 
-![Screenshot 24](./Day26_files/image024.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 3 40 36 PM" src="https://github.com/user-attachments/assets/cb6f4eca-2d86-460a-9118-12a20cdc9593" />
 
 ## Step 22: Build and Deploy the Maven Project
 
@@ -536,7 +553,7 @@ This command:
 
 **Screenshot 25 – Running Maven clean deploy**
 
-![Screenshot 25](./Day26_files/image025.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/efe3f271-a6fc-4446-88a4-21ab43bc678f" />
 
 ## Step 23: Verify the Maven Deployment Output
 
@@ -547,8 +564,10 @@ A successful deployment should show a successful build result and an upload oper
 If the deployment fails, I checked the error message to identify whether it was caused by authentication, repository configuration, connectivity, or build issues.
 
 **Screenshot 26 – Maven deployment output**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/fdda64ec-7f12-4f5f-9b3e-72726fcaaef4" />
 
-![Screenshot 26](./Day26_files/image026.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 01 26 PM" src="https://github.com/user-attachments/assets/88fd1430-9836-4b8b-8027-501520866574" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/a651812d-b7cb-4e71-95d5-7e91b4e966a3" />
 
 ## Step 24: Verify the Deployed Artifact in Nexus
 
@@ -560,11 +579,17 @@ I checked whether the generated artifact and its version were available.
 
 **Screenshot 27 – Maven build result**
 
-![Screenshot 27](./Day26_files/image027.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/5c83504f-d511-49ed-9d83-b9af27979e7f" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 08 35 PM" src="https://github.com/user-attachments/assets/8ac32fa4-6612-4b5a-8bc3-7c82cf4ec472" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 08 50 PM" src="https://github.com/user-attachments/assets/9fbd675a-23d4-46ac-a56a-d54e17c374f3" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 09 05 PM" src="https://github.com/user-attachments/assets/aaa10c49-62a7-4f2c-841d-37988f7cad2b" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/9ae8360d-4234-44bd-8683-4dc327f9b34e" />
 
 **Screenshot 28 – Artifact available in Nexus**
 
-![Screenshot 28](./Day26_files/image028.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/7cc5244b-4fa6-4809-91c8-0cae10b3b962" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 09 28 PM" src="https://github.com/user-attachments/assets/9777e394-4bb3-4706-8454-9498155c7869" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 4 01 26 PM" src="https://github.com/user-attachments/assets/85a64218-34fc-4c23-9e45-16c4c864ac61" />
 
 ---
 
