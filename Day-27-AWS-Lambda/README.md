@@ -80,6 +80,7 @@ Examples of AWS Lambda applications:
 # 7. Practical Implementation – AWS Lambda
 
 ## Practical 1: Creating an AWS Lambda Function
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 8 18 08 PM" src="https://github.com/user-attachments/assets/b5603924-a4e0-45b2-a3ba-2b2dd50e908b" />
 
 ### Step 1: Open AWS Management Console
 
@@ -93,7 +94,7 @@ Examples of AWS Lambda applications:
 
 **Screenshot 01 – AWS Management Console and Lambda service**
 
-![AWS Lambda service](screenshots/screenshot-01.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 8 18 19 PM" src="https://github.com/user-attachments/assets/f839ef79-daf2-4c1f-bc89-00211e626d00" />
 
 ### Step 2: Start Creating a Lambda Function
 
@@ -105,7 +106,7 @@ Examples of AWS Lambda applications:
 
 **Screenshot 02 – Create Lambda Function**
 
-![Create Lambda Function](screenshots/screenshot-02.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 8 19 04 PM" src="https://github.com/user-attachments/assets/df71563b-06db-49fd-8eb1-409ffb39161f" />
 
 ### Step 3: Configure Function Details
 
@@ -118,7 +119,7 @@ Examples of AWS Lambda applications:
 
 **Screenshot 03 – Lambda Function Configuration**
 
-![Lambda configuration](screenshots/screenshot-03.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 8 19 31 PM" src="https://github.com/user-attachments/assets/f2beb97d-005f-4ce9-ab12-07ccf0721add" />
 
 ### Step 4: Open the Function Code Editor
 
@@ -133,7 +134,7 @@ The handler name must match the configured handler in the Runtime settings.
 
 **Screenshot 04 – Lambda Code Editor**
 
-![Lambda code editor](screenshots/screenshot-04.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/0fc8786f-3dff-4624-812d-851bb21f9fb1" />
 
 ### Step 5: Save and Deploy the Code
 
@@ -145,7 +146,7 @@ The handler name must match the configured handler in the Runtime settings.
 
 **Screenshot 05 – Save and Deploy Lambda Code**
 
-![Deploy Lambda code](screenshots/screenshot-05.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/fe9c1060-4928-4887-9af7-8a00cd83fe70" />
 
 ### Step 6: Open the Test Section
 
@@ -157,7 +158,8 @@ The handler name must match the configured handler in the Runtime settings.
 
 **Screenshot 06 – Create Test Event**
 
-![Create test event](screenshots/screenshot-06.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/9af30dd5-e716-459f-a8d9-3ed9150a422f" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e18c17f2-5acf-4986-949c-6093f0151639" />
 
 ### Step 7: Enter JSON Test Event
 
@@ -180,7 +182,7 @@ The function receives these values through the `event` parameter.
 
 **Screenshot 07 – JSON Test Event Input**
 
-![JSON test event](screenshots/screenshot-07.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 8 28 52 PM" src="https://github.com/user-attachments/assets/8faf6b44-98da-45b1-bcf7-5579fc5c45af" />
 
 ### Step 8: Execute the Lambda Function
 
@@ -191,7 +193,7 @@ The function receives these values through the `event` parameter.
 
 **Screenshot 08 – Lambda Function Execution**
 
-![Lambda execution](screenshots/screenshot-08.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/1d99ef67-4f2c-4141-a410-da98217390e7" />
 
 ### Step 9: Verify the Execution Result
 
@@ -204,7 +206,8 @@ For the sample addition input, the expected calculation result is `30`.
 
 **Screenshot 09 – Lambda Execution Result**
 
-![Lambda result](screenshots/screenshot-09.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/278c0a6a-ad54-4acf-bd6c-867dca36b137" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/f0e148ca-22c7-4670-ac7b-917c7a9c9e1d" />
 
 ### Step 10: Monitor Lambda Execution Logs
 
@@ -219,7 +222,7 @@ CloudWatch Logs help identify problems such as missing event fields, invalid inp
 
 **Screenshot 10 – CloudWatch Execution Logs**
 
-![CloudWatch logs](screenshots/screenshot-10.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/939d9f44-4d9d-4f4f-a7a6-44ffa6019cda" />
 
 ---
 
@@ -239,7 +242,7 @@ It is useful when an application or HTTP client needs to send requests to a Lamb
 
 **Screenshot 11 – Function URL Configuration**
 
-![Function URL configuration](screenshots/screenshot-11.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/468c5491-40be-477f-9842-f86b6eb782bb" />
 
 ### Step 12: Select Authentication Type
 
@@ -254,7 +257,7 @@ It is useful when an application or HTTP client needs to send requests to a Lamb
 
 **Screenshot 12 – Function URL Authentication**
 
-![Function URL authentication](screenshots/screenshot-12.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/f22d5c94-c4e5-4da7-a495-72acbc5c478a" />
 
 ### Step 13: Generate and Verify Function URL
 
@@ -267,11 +270,11 @@ It is useful when an application or HTTP client needs to send requests to a Lamb
 
 **Screenshot 13 – Generated Lambda Function URL**
 
-![Generated Function URL](screenshots/screenshot-13.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 8 32 36 PM" src="https://github.com/user-attachments/assets/e5e71e9d-5a56-40ef-9934-1a2467cd9ef4" />
 
 **Screenshot 14 – Function URL Details**
 
-![Function URL details](screenshots/screenshot-14.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/8b4846c7-5c61-419b-bf2c-716158099276" />
 
 ---
 
@@ -316,7 +319,7 @@ Expected result:
 
 **Screenshot 15 – Calculator Task and Input**
 
-![Calculator task](screenshots/screenshot-15.png)
+<img width="1091" height="602" alt="image" src="https://github.com/user-attachments/assets/7714801b-a9b0-400e-9466-bed51e275e0e" />
 
 ## Step 15: Write the Python Calculator Code
 
@@ -392,7 +395,7 @@ def lambda_handler(event, context):
 
 **Screenshot 16 – Python Calculator Code**
 
-![Python calculator code](screenshots/screenshot-16.png)
+<img width="1123" height="592" alt="image" src="https://github.com/user-attachments/assets/a52b14e9-d0f0-41af-b924-f4cbba5e3917" />
 
 ## Step 16: Deploy the Calculator Code
 
@@ -404,8 +407,9 @@ def lambda_handler(event, context):
 6. Open the Test tab to test the calculator.
 
 **Screenshot 17 – Deploy Calculator Code**
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/db28566d-bfdd-481f-b70e-5a2c900cd24e" />
 
-![Deploy calculator](screenshots/screenshot-17.png)
+<img width="1097" height="586" alt="image" src="https://github.com/user-attachments/assets/aff7da9d-8dea-4127-a1b8-759945be26e5" />
 
 ## Step 17: Test Addition
 
@@ -428,9 +432,8 @@ Expected result:
 }
 ```
 
-**Screenshot 18 – Addition Test Result**
+**Addition Test Result**
 
-![Addition result](screenshots/screenshot-18.png)
 
 ## Step 18: Test Subtraction
 
@@ -446,9 +449,8 @@ Enter the following JSON event:
 
 Expected result: `10`.
 
-**Screenshot 19 – Subtraction Test Result**
+**Subtraction Test Result**
 
-![Subtraction result](screenshots/screenshot-19.png)
 
 ## Step 19: Test Multiplication
 
@@ -464,9 +466,8 @@ Enter the following JSON event:
 
 Expected result: `200`.
 
-**Screenshot 20 – Multiplication Test Result**
+**Multiplication Test Result**
 
-![Multiplication result](screenshots/screenshot-20.png)
 
 ## Step 20: Test Division
 
@@ -484,7 +485,7 @@ Expected result: `2`.
 
 **Screenshot 21 – Division Test Result**
 
-![Division result](screenshots/screenshot-21.png)
+<img width="1092" height="392" alt="image" src="https://github.com/user-attachments/assets/44533c16-eb48-4e37-ab57-2faa060b002d" />
 
 ## Step 21: Test Square Operation
 
@@ -499,9 +500,9 @@ Enter the following JSON event:
 
 Expected result: `25`.
 
-**Screenshot 22 – Square Operation Result**
+**Test Result**
 
-![Square result](screenshots/screenshot-22.png)
+<img width="1097" height="586" alt="image" src="https://github.com/user-attachments/assets/49e71f2b-b979-47e8-9b16-714f9f22171f" />
 
 ## Step 22: Test Invalid Input
 
@@ -526,9 +527,6 @@ Expected response:
 }
 ```
 
-**Screenshot 23 – Invalid Operation Test**
-
-![Invalid operation](screenshots/screenshot-23.png)
 
 ## Step 23: Test Division by Zero
 
@@ -555,7 +553,7 @@ This test verifies that the function handles invalid division safely instead of 
 
 **Screenshot 24 – Division by Zero Error Handling**
 
-![Division by zero](screenshots/screenshot-24.png)
+<img width="1162" height="596" alt="767608864-49ca5e7d-0ba6-4312-b747-907502a2441b" src="https://github.com/user-attachments/assets/583fff04-1c13-45ab-9fd9-acb03f9f5fe2" />
 
 ---
 
@@ -585,11 +583,11 @@ The Lambda handler must read the JSON data from `event["body"]` for Function URL
 
 **Screenshot 25 – Function URL Calculator Request**
 
-![Function URL request](screenshots/screenshot-25.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/44e72ee1-a534-430e-ac98-d7240b8d804d" />
 
 **Screenshot 26 – Function URL Calculator Response**
 
-![Function URL response](screenshots/screenshot-26.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/082c5881-a1d3-49e4-ad1a-7a16228a36d8" />
 
 ---
 
