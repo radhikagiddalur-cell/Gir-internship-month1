@@ -99,7 +99,7 @@ The EC2 instance provides the virtual machine environment where Jenkins is insta
 5. Verify that the instance is running.
 6. Check the instance's public IP or public DNS when connecting remotely.
 
-![Screenshot 1 – Jenkins Master EC2 Instance](screenshots/screenshot-01.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/627f896f-dc94-4e1d-996a-85e1c0e7a447" />
 
 ### Screenshot 2 – Connect to the EC2 Instance
 
@@ -120,7 +120,7 @@ ssh -i "Aws.pem" ubuntu@YOUR_EC2_PUBLIC_DNS
 
 Replace `YOUR_EC2_PUBLIC_DNS` with the public DNS of your own instance.
 
-![Screenshot 2 – SSH Connection](screenshots/screenshot-02.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/9d9d2493-a75a-45ff-9fe3-66a91113f3c7" />
 
 ### Screenshot 3 – Verify the Server Hostname
 
@@ -134,7 +134,7 @@ whoami
 
 These commands help confirm the connected server and current Linux user.
 
-![Screenshot 3 – Verify Hostname](screenshots/screenshot-03.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/727d3bed-17f3-4542-97fc-a7e930f3ad8d" />
 
 ### Screenshot 4 – Update Ubuntu Packages
 
@@ -151,7 +151,8 @@ sudo apt upgrade -y
 - `apt update` refreshes package information.
 - `apt upgrade -y` installs available package updates and automatically confirms the installation.
 
-![Screenshot 4 – Ubuntu Package Update](screenshots/screenshot-04.png)
+<img width="2688" height="1400" alt="image" src="https://github.com/user-attachments/assets/5419b33b-0bec-4ec9-83a5-b9d2b4d06598" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/ef2f1482-b3dc-4956-bfb0-a312d3d4f7bd" />
 
 ### Screenshot 5 – Install Java
 
@@ -169,7 +170,7 @@ java -version
 
 **Note:** Use the Java version supported by the Jenkins version installed on your server. If your lab uses JDK 25, configure that version consistently in Jenkins and on the agent.
 
-![Screenshot 5 – Java Installation](screenshots/screenshot-05.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/aa174370-11ef-4f65-909e-ce925b11a15c" />
 
 ### Screenshot 6 – Install Jenkins
 
@@ -196,7 +197,8 @@ If the service is not running, start it:
 sudo systemctl enable --now jenkins
 ```
 
-![Screenshot 6 – Jenkins Installation](screenshots/screenshot-06.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/825ec31d-d9c1-4ecb-9546-15e7850a72dc" />
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/5a99ad32-60b4-4181-84a0-bdef7067cb33" />
 
 ### Screenshot 7 – Access the Jenkins Dashboard
 
@@ -218,7 +220,7 @@ Copy the password into the Jenkins setup page and complete the initial configura
 
 **Security:** Do not publish the administrator password or other credentials in screenshots or GitHub.
 
-![Screenshot 7 – Jenkins Dashboard](screenshots/screenshot-07.png)
+<img width="1532" height="986" alt="757628691-6cbad8d9-a609-4324-b908-ab40fd07cb24" src="https://github.com/user-attachments/assets/2f0c9be8-0494-4756-9d7f-2e774894c321" />
 
 ### Screenshot 8 – Jenkins Home Dashboard
 
@@ -233,7 +235,7 @@ The dashboard provides access to:
 - Nodes
 - Pipeline jobs
 
-![Screenshot 8 – Jenkins Home Dashboard](screenshots/screenshot-08.png)
+<img width="1898" height="880" alt="757632685-d63d22c8-81f6-410d-bc80-92d0083fcf76" src="https://github.com/user-attachments/assets/fd2153cf-fa56-442d-b893-5c9fcf4ddf5d" />
 
 ---
 
@@ -251,7 +253,7 @@ The dashboard provides access to:
 
 The Pipeline project type allows us to define the complete CI/CD workflow using a Jenkinsfile.
 
-![Screenshot 9 – Create Pipeline Job](screenshots/screenshot-09.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/18c60ac1-59b8-4657-9033-4bf89d87e459" />
 
 ### Screenshot 10 – Configure Pipeline Parameters
 
@@ -269,7 +271,7 @@ Open the job configuration page.
 
 The parameters allow users to select the Docker image name and version before starting a build.
 
-![Screenshot 10 – Configure Parameters](screenshots/screenshot-10.png)
+<img width="452" height="199" alt="image005" src="https://github.com/user-attachments/assets/1d9d4d32-70bf-4c16-95a9-49923cbeec62" />
 
 ### Screenshot 11 – Configure the Pipeline Section
 
@@ -281,7 +283,7 @@ For this practical, the Pipeline Script option is used to enter the Jenkins decl
 
 Click **Save** after entering the pipeline script.
 
-![Screenshot 11 – Pipeline Configuration](screenshots/screenshot-11.png)
+<img width="452" height="210" alt="image014" src="https://github.com/user-attachments/assets/4b3cad9d-a663-4226-9ad1-61e74a6bc312" />
 
 ---
 
@@ -301,7 +303,7 @@ The following example includes:
 
 ### Screenshot 12 – Write the Parameterized Jenkinsfile
 
-Paste the following pipeline into the Pipeline Script section.
+<img width="933" height="490" alt="21" src="https://github.com/user-attachments/assets/8a9c6c08-b945-49b0-9aab-ae52521c9939" />
 
 **Important:** Update the Git repository URL, Jenkins tool names, agent label, and Docker Hub credential ID to match your Jenkins configuration. Store Docker Hub credentials in Jenkins Credentials; never write passwords or tokens directly in the Jenkinsfile.
 
@@ -446,7 +448,6 @@ pipeline {
 - The Jenkins agent must have Docker installed and permission to run Docker commands.
 - If your Jenkins agent is a separate node, verify that the Docker commands execute on the correct agent.
 
-![Screenshot 12 – Jenkinsfile Script](screenshots/screenshot-12.png)
 
 ### Screenshot 13 – Save the Pipeline Configuration
 
