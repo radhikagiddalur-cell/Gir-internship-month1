@@ -461,7 +461,7 @@ After entering the Jenkinsfile:
 
 The pipeline job is now configured.
 
-![Screenshot 13 – Save Pipeline](screenshots/screenshot-13.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/c78c84a4-7aac-433a-832f-f4dc55797b23" />
 
 ---
 
@@ -476,7 +476,7 @@ Return to the Jenkins dashboard.
 3. Check the Build History section.
 4. Select **Build with Parameters**.
 
-![Screenshot 14 – Pipeline Job](screenshots/screenshot-14.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 9 55 42 AM" src="https://github.com/user-attachments/assets/cb14ba04-0364-4238-b2d8-cd576ce72d67" />
 
 ### Screenshot 15 – Build with Parameters
 
@@ -493,7 +493,8 @@ Enter the required values and click **Build**.
 
 Jenkins uses these values during the Docker image creation and deployment stages.
 
-![Screenshot 15 – Build with Parameters](screenshots/screenshot-15.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 10 08 21 AM" src="https://github.com/user-attachments/assets/cf52e0f0-04cf-4b05-8240-98ef26a38b83" />
+
 
 ### Screenshot 16 – Monitor the Pipeline Build
 
@@ -506,7 +507,7 @@ After starting the build:
 
 The pipeline executes the stages in the order defined in the Jenkinsfile.
 
-![Screenshot 16 – Pipeline Build Execution](screenshots/screenshot-16.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 8 05 42 PM" src="https://github.com/user-attachments/assets/4d2f0589-6548-40e0-8f37-3c1f082d03fc" />
 
 ### Screenshot 17 – Git Checkout Stage
 
@@ -520,7 +521,7 @@ git clone https://github.com/radhikagiddalur-cell/workshop_app.git
 
 Jenkins checks out the configured branch, which is `main` in this example.
 
-![Screenshot 17 – Git Checkout Stage](screenshots/screenshot-17.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 10 52 25 AM" src="https://github.com/user-attachments/assets/ff624ab3-2a20-42cf-98fc-58e0fb85c218" />
 
 ### Screenshot 18 – Test Stage
 
@@ -534,7 +535,7 @@ Maven compiles the test code and runs the available test cases.
 
 If the tests fail, Jenkins marks the stage as failed and normally stops the remaining stages.
 
-![Screenshot 18 – Maven Test Stage](screenshots/screenshot-18.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 9 43 14 AM" src="https://github.com/user-attachments/assets/550ae12e-6d0e-4f6e-87b0-551ab0e4a15f" />
 
 ### Screenshot 19 – Build Stage
 
@@ -548,7 +549,6 @@ The generated JAR file is generally available in the `target` directory.
 
 This artifact is used to build the Docker image.
 
-![Screenshot 19 – Maven Build Stage](screenshots/screenshot-19.png)
 
 ### Screenshot 20 – Docker Image Stage
 
@@ -568,7 +568,6 @@ Verify the image:
 docker images
 ```
 
-![Screenshot 20 – Docker Image Creation](screenshots/screenshot-20.png)
 
 ### Screenshot 21 – Docker Deploy Stage
 
@@ -592,7 +591,7 @@ docker ps
 
 The application is exposed through the configured host port.
 
-![Screenshot 21 – Docker Deployment](screenshots/screenshot-21.png)
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/750769a9-b8e5-4889-a7f3-f0e6df88c88d" />
 
 ### Screenshot 22 – Docker Container Conflict
 
@@ -627,8 +626,8 @@ docker rm -f workshop_app
 5. Run the pipeline again.
 
 **Note:** Do not remove a container until you verify that it is the intended old deployment. The cleanup command in the sample Jenkinsfile handles this name conflict automatically.
+<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/b92479a7-01a3-41c9-a2aa-2d40f9db2124" />
 
-![Screenshot 22 – Docker Container Conflict](screenshots/screenshot-22.png)
 
 ### Screenshot 23 – Verify the Docker Container on the Agent
 
@@ -652,7 +651,7 @@ curl -I http://localhost:8081
 
 If the application uses a different endpoint, test the appropriate application URL.
 
-![Screenshot 23 – Verify Docker Container](screenshots/screenshot-23.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 9 07 39 AM" src="https://github.com/user-attachments/assets/c47b0a37-e8e0-46a7-be4b-b59f293be471" />
 
 ---
 
@@ -675,7 +674,7 @@ ImageName: workshop_app
 ImageTag: 1.0
 ```
 
-![Screenshot 24 – Start New Parameterized Build](screenshots/screenshot-24.png)
+<img width="1470" height="743" alt="Screenshot 2026-12-27 at 12 06 26 PM" src="https://github.com/user-attachments/assets/6c48bcfa-2db9-44b5-9ddc-6c0bed248310" />
 
 ### Screenshot 25 – Verify Successful Pipeline Stages
 
@@ -692,7 +691,6 @@ The following stages should complete successfully:
 
 A green stage indicates successful execution.
 
-![Screenshot 25 – Successful Pipeline Stages](screenshots/screenshot-25.png)
 
 ### Screenshot 26 – Verify Console Output
 
@@ -710,7 +708,6 @@ Check the messages related to:
 
 The final build status should show **Finished: SUCCESS**.
 
-![Screenshot 26 – Successful Console Output](screenshots/screenshot-26.png)
 
 ---
 
@@ -767,7 +764,7 @@ Pipeline completed successfully!
 Application deployment and Docker push completed.
 ```
 
-![Screenshot 27 – Post Success Action](screenshots/screenshot-27.png)
+
 
 ### Screenshot 28 – Verify Post Failure Action
 
@@ -784,7 +781,6 @@ Check the Console Output for error details.
 
 This helps identify unsuccessful builds and makes troubleshooting easier.
 
-![Screenshot 28 – Post Failure Action](screenshots/screenshot-28.png)
 
 ### Screenshot 29 – Verify Post Always Action
 
@@ -798,7 +794,7 @@ Pipeline execution has finished.
 
 This section is useful for final messages and cleanup operations.
 
-![Screenshot 29 – Post Always Action](screenshots/screenshot-29.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 11 09 42 AM" src="https://github.com/user-attachments/assets/9c2863c7-689c-4a63-a794-f4f367b9e755" />
 
 ---
 
@@ -840,7 +836,7 @@ DOCKERHUB_USERNAME/workshop_app:1.0
 
 Open Docker Hub and verify that the repository contains the expected image tag.
 
-![Screenshot 30 – Application and Docker Hub Verification](screenshots/screenshot-30.png)
+<img width="1470" height="956" alt="Screenshot 2026-12-27 at 10 49 20 AM" src="https://github.com/user-attachments/assets/f660350d-0a7d-4e79-9694-8a156957da55" />
 
 ---
 
@@ -957,6 +953,10 @@ For Node.js projects, Nexus can be configured with npm repositories.
 ---
 
 # Practical Implementation – Day 24: Node.js
+<img width="452" height="211" alt="image003" src="https://github.com/user-attachments/assets/1e84d733-6592-4800-9295-f42639af2fd0" />
+
+<img width="452" height="225" alt="image009" src="https://github.com/user-attachments/assets/8c09616c-3e49-4036-9d7f-7dc14fb9792c" />
+<img width="451" height="217" alt="image011" src="https://github.com/user-attachments/assets/24a9daa0-2dfb-4860-bc43-eed6042b66ba" />
 
 ## Prerequisites
 
