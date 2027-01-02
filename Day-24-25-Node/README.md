@@ -1,4 +1,890 @@
-# Day 24 & 25 – Node.js and Nexus Repository Manager
+# Day 24 – Parameterized Jenkins Pipeline and Post Actions & Day 25 -  
+
+**Name:** Giddalur Radhika  
+**Student ID:** STU-00059  
+**Internship:** DevSecOps  
+**Organization:** GIR Technologies  
+**Topic:** Parameterized Jenkins Pipeline and Post Actions
+
+---
+# Part - A
+# Day 24 – Parameterized Jenkins Pipeline and Post Actions
+## 1. Introduction
+
+Jenkins is an open-source automation server used to implement Continuous Integration and Continuous Delivery (CI/CD).
+
+In this practical, I learned how to create a **Parameterized Jenkins Pipeline** and configure **Post Actions** to automate application building, testing, Docker image creation, deployment, and cleanup.
+
+A parameterized pipeline allows users to provide values when starting a build. Instead of manually changing the Jenkinsfile every time, we can pass parameters such as the Docker image name and image tag.
+
+The Jenkins `post` block executes specific actions after the pipeline finishes. It can display success or failure messages and perform cleanup operations.
+
+## 2. Objectives
+
+- Understand parameterized Jenkins pipelines.
+- Configure Jenkins build parameters.
+- Create a Jenkinsfile using declarative pipeline syntax.
+- Automate Git checkout, testing, and Maven build.
+- Build and deploy a Docker image.
+- Configure Docker Hub authentication using Jenkins credentials.
+- Understand Jenkins `post` actions.
+- Handle pipeline failures and Docker container conflicts.
+- Verify successful deployment and application availability.
+
+## 3. Tools and Technologies Used
+
+| Tool | Purpose |
+|---|---|
+| Jenkins | CI/CD automation |
+| AWS EC2 | Hosting Jenkins |
+| Ubuntu Linux | Operating system |
+| Git and GitHub | Source code management |
+| Java JDK | Java application execution |
+| Maven | Build and test automation |
+| Docker | Containerization |
+| Docker Hub | Docker image repository |
+| SSH | Remote server connection |
+
+---
+
+## 4. Understanding a Parameterized Jenkins Pipeline
+
+A parameterized pipeline accepts user-defined inputs before a build starts.
+
+For this practical, two parameters are used:
+
+1. `ImageName` – Specifies the Docker image name.
+2. `ImageTag` – Specifies the version or tag of the Docker image.
+
+Example:
+
+```groovy
+parameters {
+    string(
+        name: 'ImageName',
+        defaultValue: 'workshop_app',
+        description: 'Enter Docker image name'
+    )
+
+    string(
+        name: 'ImageTag',
+        defaultValue: '1.0',
+        description: 'Enter Docker image tag'
+    )
+}
+```
+
+When the user selects **Build with Parameters**, Jenkins displays these input fields.
+
+The entered values are accessed using:
+
+```groovy
+params.ImageName
+params.ImageTag
+```
+
+### Screenshot 1 – Jenkins Master EC2 Instance
+
+The first screenshot shows the AWS EC2 instance used for the Jenkins master server.
+
+The EC2 instance provides the virtual machine environment where Jenkins is installed and configured.
+
+**Steps:**
+
+1. Open the AWS Management Console.
+2. Navigate to the EC2 service.
+3. Open the Instances section.
+4. Identify the Jenkins master instance.
+5. Verify that the instance is running.
+6. Check the instance's public IP or public DNS when connecting remotely.
+
+![Screenshot 1 – Jenkins Master EC2 Instance](screenshots/screenshot-01.png)
+
+### Screenshot 2 – Connect to the EC2 Instance
+
+SSH is used to connect to the Ubuntu EC2 instance from the Mac Terminal.
+
+**Steps:**
+
+1. Open Terminal on the Mac.
+2. Navigate to the folder containing the `.pem` key.
+3. Set the private key permission.
+4. Connect to the Ubuntu instance using SSH.
+
+```bash
+cd ~/Downloads
+chmod 400 Aws.pem
+ssh -i "Aws.pem" ubuntu@YOUR_EC2_PUBLIC_DNS
+```
+
+Replace `YOUR_EC2_PUBLIC_DNS` with the public DNS of your own instance.
+
+![Screenshot 2 – SSH Connection](screenshots/screenshot-02.png)
+
+### Screenshot 3 – Verify the Server Hostname
+
+After connecting to the EC2 instance, verify the hostname and operating system.
+
+```bash
+hostname
+hostnamectl
+whoami
+```
+
+These commands help confirm the connected server and current Linux user.
+
+![Screenshot 3 – Verify Hostname](screenshots/screenshot-03.png)
+
+### Screenshot 4 – Update Ubuntu Packages
+
+Update the Ubuntu package information and install available updates.
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+```
+
+**Explanation:**
+
+- `sudo` executes the command with administrator privileges.
+- `apt update` refreshes package information.
+- `apt upgrade -y` installs available package updates and automatically confirms the installation.
+
+![Screenshot 4 – Ubuntu Package Update](screenshots/screenshot-04.png)
+
+### Screenshot 5 – Install Java
+
+Jenkins requires Java to run. Install the Java version supported by your Jenkins release.
+
+```bash
+sudo apt install fontconfig openjdk-21-jre -y
+```
+
+Verify the Java installation:
+
+```bash
+java -version
+```
+
+**Note:** Use the Java version supported by the Jenkins version installed on your server. If your lab uses JDK 25, configure that version consistently in Jenkins and on the agent.
+
+![Screenshot 5 – Java Installation](screenshots/screenshot-05.png)
+
+### Screenshot 6 – Install Jenkins
+
+Add the official Jenkins package repository and install Jenkins.
+
+Follow the current official Jenkins Linux installation instructions for the supported Ubuntu release.
+
+After configuring the repository, run:
+
+```bash
+sudo apt update
+sudo apt install jenkins -y
+```
+
+Check the Jenkins service:
+
+```bash
+sudo systemctl status jenkins
+```
+
+If the service is not running, start it:
+
+```bash
+sudo systemctl enable --now jenkins
+```
+
+![Screenshot 6 – Jenkins Installation](screenshots/screenshot-06.png)
+
+### Screenshot 7 – Access the Jenkins Dashboard
+
+Open a browser and access Jenkins using the EC2 public IP and Jenkins port.
+
+```text
+http://YOUR_EC2_PUBLIC_IP:8080
+```
+
+For the initial setup, Jenkins asks for an administrator password.
+
+Retrieve it from the EC2 terminal:
+
+```bash
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+```
+
+Copy the password into the Jenkins setup page and complete the initial configuration.
+
+**Security:** Do not publish the administrator password or other credentials in screenshots or GitHub.
+
+![Screenshot 7 – Jenkins Dashboard](screenshots/screenshot-07.png)
+
+### Screenshot 8 – Jenkins Home Dashboard
+
+After completing the initial setup and logging in, the Jenkins dashboard is displayed.
+
+The dashboard provides access to:
+
+- New Item
+- Build History
+- Manage Jenkins
+- Credentials
+- Nodes
+- Pipeline jobs
+
+![Screenshot 8 – Jenkins Home Dashboard](screenshots/screenshot-08.png)
+
+---
+
+## 5. Create a Parameterized Pipeline Job
+
+### Screenshot 9 – Create a New Pipeline Job
+
+**Steps:**
+
+1. Open the Jenkins dashboard.
+2. Click **New Item**.
+3. Enter the job name `Internship-pipeline`.
+4. Select **Pipeline**.
+5. Click **OK**.
+
+The Pipeline project type allows us to define the complete CI/CD workflow using a Jenkinsfile.
+
+![Screenshot 9 – Create Pipeline Job](screenshots/screenshot-09.png)
+
+### Screenshot 10 – Configure Pipeline Parameters
+
+Open the job configuration page.
+
+1. Find the General section.
+2. Enable **This project is parameterized**.
+3. Add a String Parameter.
+4. Set the name to `ImageName`.
+5. Enter `workshop_app` as the default value.
+6. Add another String Parameter.
+7. Set the name to `ImageTag`.
+8. Enter `1.0` as the default value.
+9. Save the configuration.
+
+The parameters allow users to select the Docker image name and version before starting a build.
+
+![Screenshot 10 – Configure Parameters](screenshots/screenshot-10.png)
+
+### Screenshot 11 – Configure the Pipeline Section
+
+Scroll to the Pipeline section in the job configuration.
+
+Select the appropriate pipeline definition.
+
+For this practical, the Pipeline Script option is used to enter the Jenkins declarative pipeline directly.
+
+Click **Save** after entering the pipeline script.
+
+![Screenshot 11 – Pipeline Configuration](screenshots/screenshot-11.png)
+
+---
+
+## 6. Jenkinsfile – Parameterized Pipeline
+
+The Jenkinsfile defines the stages and instructions that Jenkins executes.
+
+The following example includes:
+
+1. Git Checkout
+2. Test
+3. Build
+4. Docker Image
+5. Docker Deploy
+6. Docker Push
+7. Post Actions
+
+### Screenshot 12 – Write the Parameterized Jenkinsfile
+
+Paste the following pipeline into the Pipeline Script section.
+
+**Important:** Update the Git repository URL, Jenkins tool names, agent label, and Docker Hub credential ID to match your Jenkins configuration. Store Docker Hub credentials in Jenkins Credentials; never write passwords or tokens directly in the Jenkinsfile.
+
+```groovy
+pipeline {
+    agent any
+
+    tools {
+        jdk 'jdk25'
+        maven 'm3'
+    }
+
+    parameters {
+        string(
+            name: 'ImageName',
+            defaultValue: 'workshop_app',
+            description: 'Enter Docker image name'
+        )
+
+        string(
+            name: 'ImageTag',
+            defaultValue: '1.0',
+            description: 'Enter Docker image tag'
+        )
+    }
+
+    environment {
+        DOCKER_IMAGE = "${params.ImageName}:${params.ImageTag}"
+        DOCKER_CREDENTIALS = 'docker-cred'
+        DOCKER_REPOSITORY = 'radhika0815'
+        CONTAINER_NAME = 'workshop_app'
+        APP_PORT = '8081'
+    }
+
+    stages {
+
+        stage('Git Checkout') {
+            steps {
+                echo 'Checking out source code from GitHub'
+
+                git branch: 'main',
+                    url: 'https://github.com/radhikagiddalur-cell/workshop_app.git'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running Maven tests'
+
+                sh 'mvn clean test'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building the application'
+
+                sh 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('Docker Image') {
+            steps {
+                echo 'Building Docker image'
+
+                sh '''
+                    docker build \
+                    -t "$ImageName:$ImageTag" .
+                '''
+            }
+        }
+
+        stage('Docker Deploy') {
+            steps {
+                echo 'Deploying Docker container'
+
+                sh '''
+                    docker rm -f "$CONTAINER_NAME" || true
+
+                    docker run -d \
+                    --restart unless-stopped \
+                    --name "$CONTAINER_NAME" \
+                    -p "$APP_PORT:8081" \
+                    "$ImageName:$ImageTag"
+                '''
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                echo 'Pushing Docker image to Docker Hub'
+
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'docker-cred',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        echo "$DOCKER_TOKEN" | docker login \
+                        -u "$DOCKER_USER" --password-stdin
+
+                        docker tag \
+                        "$ImageName:$ImageTag" \
+                        "$DOCKER_USER/$ImageName:$ImageTag"
+
+                        docker push \
+                        "$DOCKER_USER/$ImageName:$ImageTag"
+
+                        docker logout
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+            echo 'Application deployment and Docker push completed.'
+        }
+
+        failure {
+            echo 'Pipeline execution failed.'
+            echo 'Check the Console Output for error details.'
+        }
+
+        always {
+            echo 'Pipeline execution has finished.'
+        }
+    }
+}
+```
+
+**Important configuration notes:**
+
+- The `jdk25` and `m3` names must match the names configured under Jenkins Global Tool Configuration.
+- The Docker credential ID `docker-cred` must exist in Jenkins Credentials and contain the Docker Hub username and access token.
+- The example assumes the application listens on container port `8081`. Change this if your application uses a different port.
+- The `docker rm -f` command removes the container with the configured name before deployment. Use a unique container name or verify that the existing container is safe to replace.
+- The Jenkins agent must have Docker installed and permission to run Docker commands.
+- If your Jenkins agent is a separate node, verify that the Docker commands execute on the correct agent.
+
+![Screenshot 12 – Jenkinsfile Script](screenshots/screenshot-12.png)
+
+### Screenshot 13 – Save the Pipeline Configuration
+
+After entering the Jenkinsfile:
+
+1. Review the pipeline syntax.
+2. Verify the parameter names.
+3. Verify the GitHub repository URL.
+4. Verify the Docker credential ID.
+5. Click **Save**.
+
+The pipeline job is now configured.
+
+![Screenshot 13 – Save Pipeline](screenshots/screenshot-13.png)
+
+---
+
+## 7. Execute the Pipeline and Troubleshoot
+
+### Screenshot 14 – Open the Pipeline Job
+
+Return to the Jenkins dashboard.
+
+1. Open `Internship-pipeline`.
+2. Verify that the job is available.
+3. Check the Build History section.
+4. Select **Build with Parameters**.
+
+![Screenshot 14 – Pipeline Job](screenshots/screenshot-14.png)
+
+### Screenshot 15 – Build with Parameters
+
+The Build with Parameters page displays the parameters defined in the Jenkinsfile.
+
+Example values:
+
+| Parameter | Value |
+|---|---|
+| ImageName | workshop_app |
+| ImageTag | 1.0 |
+
+Enter the required values and click **Build**.
+
+Jenkins uses these values during the Docker image creation and deployment stages.
+
+![Screenshot 15 – Build with Parameters](screenshots/screenshot-15.png)
+
+### Screenshot 16 – Monitor the Pipeline Build
+
+After starting the build:
+
+1. Open the build number.
+2. Check the stage view.
+3. Observe the execution of each stage.
+4. Open Console Output to view detailed logs.
+
+The pipeline executes the stages in the order defined in the Jenkinsfile.
+
+![Screenshot 16 – Pipeline Build Execution](screenshots/screenshot-16.png)
+
+### Screenshot 17 – Git Checkout Stage
+
+The Git Checkout stage downloads the source code from the configured GitHub repository.
+
+The command used by Jenkins is equivalent to:
+
+```bash
+git clone https://github.com/radhikagiddalur-cell/workshop_app.git
+```
+
+Jenkins checks out the configured branch, which is `main` in this example.
+
+![Screenshot 17 – Git Checkout Stage](screenshots/screenshot-17.png)
+
+### Screenshot 18 – Test Stage
+
+The Test stage executes Maven tests.
+
+```bash
+mvn clean test
+```
+
+Maven compiles the test code and runs the available test cases.
+
+If the tests fail, Jenkins marks the stage as failed and normally stops the remaining stages.
+
+![Screenshot 18 – Maven Test Stage](screenshots/screenshot-18.png)
+
+### Screenshot 19 – Build Stage
+
+The Build stage packages the Java application.
+
+```bash
+mvn clean package -DskipTests
+```
+
+The generated JAR file is generally available in the `target` directory.
+
+This artifact is used to build the Docker image.
+
+![Screenshot 19 – Maven Build Stage](screenshots/screenshot-19.png)
+
+### Screenshot 20 – Docker Image Stage
+
+The Docker Image stage builds an image using the project's Dockerfile.
+
+Example:
+
+```bash
+docker build -t workshop_app:1.0 .
+```
+
+The image contains the application and the environment required to run it.
+
+Verify the image:
+
+```bash
+docker images
+```
+
+![Screenshot 20 – Docker Image Creation](screenshots/screenshot-20.png)
+
+### Screenshot 21 – Docker Deploy Stage
+
+The Docker Deploy stage runs the image as a container.
+
+Example:
+
+```bash
+docker run -d \
+  --restart unless-stopped \
+  --name workshop_app \
+  -p 8081:8081 \
+  workshop_app:1.0
+```
+
+Verify the running container:
+
+```bash
+docker ps
+```
+
+The application is exposed through the configured host port.
+
+![Screenshot 21 – Docker Deployment](screenshots/screenshot-21.png)
+
+### Screenshot 22 – Docker Container Conflict
+
+During deployment, a container-name conflict may occur if a container with the same name already exists.
+
+Example error:
+
+```text
+Conflict. The container name is already in use.
+```
+
+**Reason:**
+
+Docker does not allow two containers to use the same container name at the same time.
+
+**Troubleshooting steps:**
+
+1. Connect to the Jenkins agent where the Docker command runs.
+2. List all containers.
+
+```bash
+docker ps -a
+```
+
+3. Check the container name and status.
+4. If the old container belongs to this deployment and is safe to replace, remove it.
+
+```bash
+docker rm -f workshop_app
+```
+
+5. Run the pipeline again.
+
+**Note:** Do not remove a container until you verify that it is the intended old deployment. The cleanup command in the sample Jenkinsfile handles this name conflict automatically.
+
+![Screenshot 22 – Docker Container Conflict](screenshots/screenshot-22.png)
+
+### Screenshot 23 – Verify the Docker Container on the Agent
+
+After troubleshooting, verify the container on the Jenkins agent.
+
+```bash
+docker ps -a
+```
+
+Check the container logs if necessary:
+
+```bash
+docker logs workshop_app
+```
+
+Check whether the application is responding:
+
+```bash
+curl -I http://localhost:8081
+```
+
+If the application uses a different endpoint, test the appropriate application URL.
+
+![Screenshot 23 – Verify Docker Container](screenshots/screenshot-23.png)
+
+---
+
+## 8. Successful Pipeline Execution
+
+### Screenshot 24 – Run Build with Parameters Again
+
+Return to the Jenkins pipeline job.
+
+1. Click **Build with Parameters**.
+2. Enter the required image name.
+3. Enter the image tag.
+4. Click **Build**.
+5. Open the newly created build number.
+
+For example:
+
+```text
+ImageName: workshop_app
+ImageTag: 1.0
+```
+
+![Screenshot 24 – Start New Parameterized Build](screenshots/screenshot-24.png)
+
+### Screenshot 25 – Verify Successful Pipeline Stages
+
+Monitor the new pipeline execution.
+
+The following stages should complete successfully:
+
+- Git Checkout
+- Test
+- Build
+- Docker Image
+- Docker Deploy
+- Docker Push
+
+A green stage indicates successful execution.
+
+![Screenshot 25 – Successful Pipeline Stages](screenshots/screenshot-25.png)
+
+### Screenshot 26 – Verify Console Output
+
+Open the Console Output of the successful build.
+
+Check the messages related to:
+
+- Git checkout completion.
+- Maven test execution.
+- Maven package creation.
+- Docker image creation.
+- Docker container deployment.
+- Docker Hub image push.
+- Post-action execution.
+
+The final build status should show **Finished: SUCCESS**.
+
+![Screenshot 26 – Successful Console Output](screenshots/screenshot-26.png)
+
+---
+
+## 9. Jenkins Post Actions
+
+The `post` block is used to execute actions after the pipeline has completed.
+
+It can be configured inside a declarative Jenkins pipeline.
+
+### Main Post Conditions
+
+| Post condition | Purpose |
+|---|---|
+| `success` | Executes when the pipeline succeeds |
+| `failure` | Executes when the pipeline fails |
+| `always` | Executes regardless of the pipeline result |
+| `unstable` | Executes when the pipeline is marked unstable |
+| `changed` | Executes when the pipeline result changes from the previous build |
+
+Example:
+
+```groovy
+post {
+    success {
+        echo 'Pipeline completed successfully!'
+    }
+
+    failure {
+        echo 'Pipeline failed. Check the logs.'
+    }
+
+    always {
+        echo 'Pipeline execution finished.'
+    }
+}
+```
+
+**Explanation:**
+
+- `success` displays a success message after a successful pipeline.
+- `failure` displays a failure message when a stage fails.
+- `always` runs after the pipeline finishes, whether it succeeds or fails.
+
+### Screenshot 27 – Verify Post Success Action
+
+When all stages complete successfully, the `success` section executes.
+
+The Console Output displays the success message.
+
+Example:
+
+```text
+Pipeline completed successfully!
+Application deployment and Docker push completed.
+```
+
+![Screenshot 27 – Post Success Action](screenshots/screenshot-27.png)
+
+### Screenshot 28 – Verify Post Failure Action
+
+If a pipeline stage fails, the `failure` section executes.
+
+The Console Output displays the failure message.
+
+Example:
+
+```text
+Pipeline execution failed.
+Check the Console Output for error details.
+```
+
+This helps identify unsuccessful builds and makes troubleshooting easier.
+
+![Screenshot 28 – Post Failure Action](screenshots/screenshot-28.png)
+
+### Screenshot 29 – Verify Post Always Action
+
+The `always` condition executes after the pipeline finishes, regardless of whether the build was successful or failed.
+
+Example:
+
+```text
+Pipeline execution has finished.
+```
+
+This section is useful for final messages and cleanup operations.
+
+![Screenshot 29 – Post Always Action](screenshots/screenshot-29.png)
+
+---
+
+## 10. Final Application and Docker Hub Verification
+
+### Screenshot 30 – Verify Application and Docker Hub Image
+
+After successful pipeline execution, verify the application and the Docker image.
+
+**Application verification:**
+
+1. Open a browser.
+2. Enter the public IP or DNS of the server where the application is deployed.
+3. Add the configured application port.
+
+Example:
+
+```text
+http://YOUR_SERVER_PUBLIC_IP:8081
+```
+
+If the application is deployed on a separate Jenkins agent, use that agent's reachable address instead of the Jenkins master address.
+
+**Docker image verification:**
+
+Run the following command on the Docker host:
+
+```bash
+docker images
+```
+
+Check the Docker Hub repository for the pushed image and tag.
+
+The expected image format is:
+
+```text
+DOCKERHUB_USERNAME/workshop_app:1.0
+```
+
+Open Docker Hub and verify that the repository contains the expected image tag.
+
+![Screenshot 30 – Application and Docker Hub Verification](screenshots/screenshot-30.png)
+
+---
+
+## 11. Result
+
+Successfully created and configured a parameterized Jenkins pipeline.
+
+The pipeline accepts Docker image name and tag as input parameters and automates the following operations:
+
+1. GitHub source code checkout.
+2. Maven testing.
+3. Maven application build.
+4. Docker image creation.
+5. Docker container deployment.
+6. Docker image push to Docker Hub.
+7. Jenkins post-action execution.
+
+I also learned how to identify and troubleshoot Docker container-name conflicts and verify successful pipeline execution through Jenkins Console Output.
+
+## 12. Key Learnings
+
+- Understood the purpose of Jenkins build parameters.
+- Learned how to use `params` in a Jenkinsfile.
+- Practiced declarative pipeline syntax.
+- Automated application testing and packaging with Maven.
+- Built and deployed Docker containers through Jenkins.
+- Learned to store Docker Hub credentials securely in Jenkins.
+- Understood the `success`, `failure`, and `always` post conditions.
+- Learned how to troubleshoot pipeline failures.
+- Verified Docker images and application deployment.
+
+## 13. Conclusion
+
+This practical helped me understand how parameterized Jenkins pipelines make CI/CD automation more flexible and reusable.
+
+By using build parameters, the same pipeline can build different image names and versions without modifying the Jenkinsfile for every build.
+
+The Jenkins `post` block also helps manage pipeline completion, display build status, and perform final actions. Overall, this practical improved my understanding of Jenkins automation, Docker integration, and CI/CD deployment workflows.
+
+---
+
+**End of Day 24**
+
+
+# Part - B
+# Day 25 – Node.js and Nexus Repository Manager
 
 **Name:** Giddalur Radhika  
 **ID:** STU-00059  
@@ -646,7 +1532,7 @@ npm list --depth=0
 
 ## Verification Checklist
 
-### Day 24 – Node.js
+###  Node.js
 
 - [ ] Connected to the Ubuntu machine using SSH.
 - [ ] Updated the package index.
@@ -658,7 +1544,7 @@ npm list --depth=0
 - [ ] Started the Node.js server.
 - [ ] Tested the server response successfully.
 
-### Day 25 – Nexus Repository Manager
+###  Nexus Repository Manager
 
 - [ ] Opened and signed in to Nexus Repository Manager.
 - [ ] Reviewed the repository list.
@@ -700,7 +1586,7 @@ npm list --depth=0
 
 ## Conclusion
 
-In Day 24, Node.js and npm were installed and verified on an Ubuntu machine. A basic Node.js HTTP application was created, executed, and tested to understand how JavaScript can run outside a browser.
+In this session, Node.js and npm were installed and verified on an Ubuntu machine. A basic Node.js HTTP application was created, executed, and tested to understand how JavaScript can run outside a browser.
 
 In Day 25, Nexus Repository Manager was explored and configured for npm package management. Hosted, proxy, and group repository concepts were covered. npm was configured to communicate with Nexus, a sample package was published to the hosted repository, and the package was verified and installed. These practicals demonstrate how Node.js development can be combined with centralized artifact management in a DevSecOps workflow.
 
@@ -737,4 +1623,3 @@ day-24-25-node-nexus/
     └── 21-package-install-from-nexus.png
 ```
 
-*Screenshots are not included in this ZIP. Add your own screenshots after extracting the folder.*
