@@ -8,6 +8,105 @@ Date: 14 December 2026**
 **Focus:** Identity management and permission-based access to AWS resources
 
 ---
+## 1. Understanding the IAM access model
+
+IAM identities make requests to AWS. AWS evaluates applicable permissions before allowing or denying access.
+
+![IAM access model](images/01_iam_access_model.png)
+
+**Explanation**
+1. An IAM user or assumed role makes a request.
+2. AWS evaluates the policies that apply to the identity and request.
+3. The request is allowed only when the applicable authorization rules permit it. An explicit deny overrides an allow.
+
+## 2. IAM users and groups
+
+An **IAM user** represents an identity that can be assigned credentials and permissions. An **IAM group** is a collection of IAM users. Policies attached to a group help manage common permissions for its members.
+
+![IAM users and groups](images/02_users_groups.png)
+
+**Practical workflow (AWS Console)**
+1. Sign in to an AWS training account you are authorized to use.
+2. Search for **IAM** and open the IAM service.
+3. Open **Users** and choose **Create user**.
+4. Enter a practice username and follow the console prompts.
+5. Create or select a suitable group if group-based access is part of the lab.
+6. Add the practice user to the group.
+7. Review the permissions and verify the user's group membership.
+
+**Remember:** Give each person an individual identity. Avoid sharing one IAM user's credentials.
+
+## 3. IAM roles
+
+An **IAM role** is an identity with permissions that can be assumed temporarily by a trusted principal, such as an AWS service or authorized user. Roles are commonly used to let an EC2 instance access another AWS service without storing long-term access keys on the instance.
+
+![IAM roles](images/03_roles.png)
+
+**Practical workflow (AWS Console)**
+1. In IAM, open **Roles** and choose **Create role**.
+2. Select the trusted entity type used in the trainer's exercise.
+3. Select the intended service or use case.
+4. Attach only the policy required for the exercise.
+5. Enter a clear role name and review the trust and permission details.
+6. Create the role.
+7. If the lab uses EC2, attach the role to the intended instance by following the trainer's steps.
+8. Verify that the service can perform only the permitted task.
+
+## 4. IAM policies
+
+An **IAM policy** is a document that defines permissions. A policy statement commonly includes:
+- **Effect:** `Allow` or `Deny`.
+- **Action:** The operation being requested.
+- **Resource:** The AWS resource the statement applies to.
+- **Condition (optional):** Additional requirements for the permission.
+
+![IAM policy structure](images/04_policy_structure.png)
+
+**Illustrative policy — read-only access to one named S3 bucket**
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::example-training-bucket"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::example-training-bucket/*"
+    }
+  ]
+}
+```
+
+Replace `example-training-bucket` with a bucket created for your own lab. This example allows listing and reading objects in that bucket; it does not grant upload or delete access.
+**Practical workflow (AWS Console)**
+1. Open **IAM → Policies**.
+2. Choose **Create policy**.
+3. Use the visual editor or JSON editor as demonstrated by the trainer.
+4. Specify the required service, actions and resource scope.
+5. Review the policy carefully.
+6. Give the policy a meaningful name and create it.
+7. Attach it to the intended user, group or role.
+8. Recheck the permissions summary.
+
+## 5. Principle of least privilege
+
+Least privilege means granting only the permissions needed to complete a task, and no more.
+
+![Least privilege workflow](images/05_least_privilege.png)
+
+**How to apply it**
+1. Identify the exact task the identity must perform.
+2. List only the actions needed for that task.
+3. Limit the policy to the required resource or resources.
+4. Avoid broad permissions such as `Action: "*"` and `Resource: "*"`, unless there is a clearly justified administrative requirement.
+5. Test access with the intended identity.
+6. Review permissions regularly and remove access that is no longer needed.
+
 
 ## 1. Introduction to AWS IAM
 
@@ -522,13 +621,6 @@ The IAM user now has permission to request the specific role, subject to the rol
 ---
 
 ## 5. Switch Role and Test S3 Permissions
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/517d3806-266a-4eb5-89fb-f074b5766ea9" />
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/e46a63d3-6c45-4315-9e87-ccd98b0774b9" />
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/39cf2800-b33d-46ac-bee6-73007eb8431a" />
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/1c7c17fa-8fc1-4299-be49-660faea64768" />
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/456d8690-4095-458c-8b57-99065cf07c45" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 33 03 PM" src="https://github.com/user-attachments/assets/02aaea1f-1d06-451c-b865-ef56dbcf5637" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 33 18 PM" src="https://github.com/user-attachments/assets/e54ca5f5-cbc8-4c5c-9cb9-1ad3248dae9d" />
 
 ### Screenshot 19 – Enter Switch Role Details
 
@@ -545,7 +637,6 @@ Return to the IAM user session and open the Switch Role form.
 **Explanation:**
 
 AWS checks whether the user is authorized to assume the role and whether the role trust policy permits the request.
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 35 05 PM" src="https://github.com/user-attachments/assets/15aa94bb-fff6-42ac-9e19-cf2e1a41bca1" />
 
 ---
 
@@ -563,12 +654,6 @@ After a successful role switch, the AWS Console indicates that the session is op
 **Explanation:**
 
 The assumed role provides temporary credentials for the session. The actual permissions available are determined by the role's attached policies and any applicable restrictions.
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 35 45 PM" src="https://github.com/user-attachments/assets/a09096b9-d560-4393-80e3-642b84a9ee51" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 35 54 PM" src="https://github.com/user-attachments/assets/a290f328-8218-4f97-bc45-79aec325443b" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 37 13 PM" src="https://github.com/user-attachments/assets/220e5318-984b-4ef7-bdd0-5fca31bb35ae" />
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/75d65b7b-5bf1-4601-9928-5fe30315fa31" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 38 13 PM" src="https://github.com/user-attachments/assets/6b1fadab-7b09-4b57-8acc-121eaaec6a53" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 38 28 PM" src="https://github.com/user-attachments/assets/fedee585-76d0-438b-9956-d342814d4458" />
 
 ---
 
@@ -592,7 +677,6 @@ Example bucket name:
 **Explanation:**
 
 S3 bucket names must be globally unique across the AWS partition. Use a name that is not already taken.
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/7b4b0b82-8610-4e13-9155-68071dbd8d78" />
 
 
 ### Screenshot 22 – Configure S3 Bucket Settings
@@ -611,7 +695,6 @@ Review the bucket configuration before creating it.
 **Explanation:**
 
 Blocking public access helps prevent accidental exposure of bucket contents. Versioning can be enabled when multiple versions of objects need to be preserved.
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 39 44 PM" src="https://github.com/user-attachments/assets/8181f834-4bc8-4f91-9cc4-75869f3ca912" />
 
 
 ### Screenshot 23 – Verify S3 Bucket Creation
@@ -629,11 +712,6 @@ After selecting Create bucket, AWS displays the bucket in the S3 bucket list.
 **Explanation:**
 
 Successful bucket creation confirms that the assumed role has the required S3 permissions for this operation.
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 40 31 PM" src="https://github.com/user-attachments/assets/3d5c351c-e9d5-40ac-965b-08d272b103f5" />
-
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 40 37 PM" src="https://github.com/user-attachments/assets/9e7cb64e-35da-4520-9180-18bcf05177dd" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 41 13 PM" src="https://github.com/user-attachments/assets/689cdbbf-43ce-4de2-9b53-e3128ad9a39e" />
-<img width="1470" height="956" alt="Screenshot 2026-12-22 at 4 41 34 PM" src="https://github.com/user-attachments/assets/218106b4-4734-4974-81ab-770381352b2b" />
 
 
 ### Screenshot 24 – Verify Least Privilege Using EC2 Access Denied
@@ -658,149 +736,6 @@ The role has the S3 permissions configured for the practical, but it does not ha
 
 This demonstrates the principle of **Least Privilege**: an identity should receive only the permissions required to perform its intended tasks.
 
-![Screenshot 24 – EC2 Access Denied and Least Privilege](Images/24.png)
-
----
-
-## 6. Learning Outcomes
-
-After completing this practical, I learned:
-
-1. The purpose of AWS IAM and its role in cloud security.
-2. The difference between authentication and authorization.
-3. The functions of IAM users, groups, policies, and roles.
-4. How to create an IAM user and review its permissions.
-5. How to understand access-denied errors.
-6. How to create an IAM role with an appropriate trusted entity.
-7. How to attach an S3 permissions policy to a role.
-8. How to configure the `sts:AssumeRole` permission.
-9. How to switch from an IAM user session into an IAM role.
-10. How to verify S3 access using the assumed role.
-11. How to apply the principle of least privilege.
-
-## 7. Conclusion
-
-In this practical, I learned how to use AWS IAM to manage access to AWS resources.
-
-I created an IAM user, examined the default access restrictions, created an IAM role, and configured the permissions required to assume that role through AWS STS.
-
-After switching into the role, I tested Amazon S3 access by creating a bucket. I also checked EC2 access to understand how permissions can be restricted to specific services.
-
-This practical improved my understanding of AWS identity management, temporary role-based access, IAM policies, and the principle of least privilege.
-
-**End of Day 15 – AWS IAM Practical Report**
-## Overview
-In this session, the trainer explained AWS IAM concepts and demonstrated their practical implementation. IAM helps control **who can access AWS resources and which actions they can perform**.
-
-## By the end of this class, I learnt:
-- Create IAM users and groups.
-- Understand IAM roles and policies.
-- Apply the principle of least privilege.
-
-## Topics covered
-IAM users · Groups · Roles · Policies · Least privilege
-
----
-
-## 1. Understanding the IAM access model
-
-IAM identities make requests to AWS. AWS evaluates applicable permissions before allowing or denying access.
-
-![IAM access model](images/01_iam_access_model.png)
-
-**Explanation**
-1. An IAM user or assumed role makes a request.
-2. AWS evaluates the policies that apply to the identity and request.
-3. The request is allowed only when the applicable authorization rules permit it. An explicit deny overrides an allow.
-
-## 2. IAM users and groups
-
-An **IAM user** represents an identity that can be assigned credentials and permissions. An **IAM group** is a collection of IAM users. Policies attached to a group help manage common permissions for its members.
-
-![IAM users and groups](images/02_users_groups.png)
-
-**Practical workflow (AWS Console)**
-1. Sign in to an AWS training account you are authorized to use.
-2. Search for **IAM** and open the IAM service.
-3. Open **Users** and choose **Create user**.
-4. Enter a practice username and follow the console prompts.
-5. Create or select a suitable group if group-based access is part of the lab.
-6. Add the practice user to the group.
-7. Review the permissions and verify the user's group membership.
-
-**Remember:** Give each person an individual identity. Avoid sharing one IAM user's credentials.
-
-## 3. IAM roles
-
-An **IAM role** is an identity with permissions that can be assumed temporarily by a trusted principal, such as an AWS service or authorized user. Roles are commonly used to let an EC2 instance access another AWS service without storing long-term access keys on the instance.
-
-![IAM roles](images/03_roles.png)
-
-**Practical workflow (AWS Console)**
-1. In IAM, open **Roles** and choose **Create role**.
-2. Select the trusted entity type used in the trainer's exercise.
-3. Select the intended service or use case.
-4. Attach only the policy required for the exercise.
-5. Enter a clear role name and review the trust and permission details.
-6. Create the role.
-7. If the lab uses EC2, attach the role to the intended instance by following the trainer's steps.
-8. Verify that the service can perform only the permitted task.
-
-## 4. IAM policies
-
-An **IAM policy** is a document that defines permissions. A policy statement commonly includes:
-- **Effect:** `Allow` or `Deny`.
-- **Action:** The operation being requested.
-- **Resource:** The AWS resource the statement applies to.
-- **Condition (optional):** Additional requirements for the permission.
-
-![IAM policy structure](images/04_policy_structure.png)
-
-**Illustrative policy — read-only access to one named S3 bucket**
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": ["s3:ListBucket"],
-      "Resource": "arn:aws:s3:::example-training-bucket"
-    },
-    {
-      "Effect": "Allow",
-      "Action": ["s3:GetObject"],
-      "Resource": "arn:aws:s3:::example-training-bucket/*"
-    }
-  ]
-}
-```
-
-Replace `example-training-bucket` with a bucket created for your own lab. This example allows listing and reading objects in that bucket; it does not grant upload or delete access.
-
-**Practical workflow (AWS Console)**
-1. Open **IAM → Policies**.
-2. Choose **Create policy**.
-3. Use the visual editor or JSON editor as demonstrated by the trainer.
-4. Specify the required service, actions and resource scope.
-5. Review the policy carefully.
-6. Give the policy a meaningful name and create it.
-7. Attach it to the intended user, group or role.
-8. Recheck the permissions summary.
-
-## 5. Principle of least privilege
-
-Least privilege means granting only the permissions needed to complete a task, and no more.
-
-![Least privilege workflow](images/05_least_privilege.png)
-
-**How to apply it**
-1. Identify the exact task the identity must perform.
-2. List only the actions needed for that task.
-3. Limit the policy to the required resource or resources.
-4. Avoid broad permissions such as `Action: "*"` and `Resource: "*"`, unless there is a clearly justified administrative requirement.
-5. Test access with the intended identity.
-6. Review permissions regularly and remove access that is no longer needed.
 
 
 ## 6. Practical Implementation :-
@@ -870,6 +805,43 @@ Least privilege means granting only the permissions needed to complete a task, a
 | 6 | Test access and review permissions | Required action works; unrelated access is not granted |
 
 > **Lab safety:** Use only an AWS account you are authorized to use. Never commit passwords, access keys, secret keys or personal access tokens. Remove or blur account IDs, email addresses and personal details from screenshots before uploading them.
+## 6. Learning Outcomes
+
+After completing this practical, I learned:
+
+1. The purpose of AWS IAM and its role in cloud security.
+2. The difference between authentication and authorization.
+3. The functions of IAM users, groups, policies, and roles.
+4. How to create an IAM user and review its permissions.
+5. How to understand access-denied errors.
+6. How to create an IAM role with an appropriate trusted entity.
+7. How to attach an S3 permissions policy to a role.
+8. How to configure the `sts:AssumeRole` permission.
+9. How to switch from an IAM user session into an IAM role.
+10. How to verify S3 access using the assumed role.
+11. How to apply the principle of least privilege.
+
+## 7. Conclusion
+
+In this practical, I learned how to use AWS IAM to manage access to AWS resources.
+
+I created an IAM user, examined the default access restrictions, created an IAM role, and configured the permissions required to assume that role through AWS STS.
+
+After switching into the role, I tested Amazon S3 access by creating a bucket. I also checked EC2 access to understand how permissions can be restricted to specific services.
+
+This practical improved my understanding of AWS identity management, temporary role-based access, IAM policies, and the principle of least privilege.
+
+**End of Day 15 – AWS IAM Practical Report**
+## Overview
+In this session, the trainer explained AWS IAM concepts and demonstrated their practical implementation. IAM helps control **who can access AWS resources and which actions they can perform**.
+
+## By the end of this class, I learnt:
+- Create IAM users and groups.
+- Understand IAM roles and policies.
+- Apply the principle of least privilege.
+
+## Topics covered
+IAM users · Groups · Roles · Policies · Least privilege
 
 ## 8. Key takeaways
 - IAM controls access to AWS resources.
